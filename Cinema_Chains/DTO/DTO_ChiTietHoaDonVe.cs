@@ -6,11 +6,7 @@ using System.Threading.Tasks;
 
 namespace DTO
 {
-    public class DTO_ChiTietHoaDonVe
+    internal class DTO_ChiTietHoaDonVe
     {
-        public int MaCTVe { get; set; }
-        public string CTVID { get; set; }
-        public int MaHDVe { get; set; }
-        public string Ghe { get; set; }
     }
 }

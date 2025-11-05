@@ -87,23 +87,6 @@ namespace BUL
         {
             return dalPhim.KiemTraTenPhimTrung(tenPhim, maPhim);
         }
-
-
-        // ===============================
-        //  Lấy toàn bộ lịch chiếu theo phim
-        // ===============================
-        public List<sp_LayLichChieuTheoPhimResult> LayLichChieuTheoPhim(int maPhim)
-        {
-            return dalPhim.LayLichChieuTheoPhim(maPhim).ToList();
-        }
-
-        // ===============================
-        //  Lấy lịch chiếu theo phim và ngày
-        // ===============================
-        public List<sp_LayLichChieuTheoPhim_TheoNgayResult> LayLichChieuTheoPhimTheoNgay(int maPhim, DateTime ngay)
-        {
-            return dalPhim.LayLichChieuTheoPhimTheoNgay(maPhim, ngay).ToList();
-        }
     }
 }
 

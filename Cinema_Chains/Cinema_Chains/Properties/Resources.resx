@@ -139,20 +139,17 @@
   <data name="P10" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\P10.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="pexels-jplenio-1103970" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\pexels-jplenio-1103970.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="P08" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\P08.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="pngfind1" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\pngfind.com-copyright-png-9380501.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="pngfind.com-user-icon-png-1760995" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\pngfind.com-user-icon-png-1760995.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="pngfind.com-search-icon-png-545559" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\pngfind.com-search-icon-png-545559.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="pngfind.com-logout-button-png-3396821" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\pngfind.com-logout-button-png-3396821.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Best-Website-Background-Images14" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Best-Website-Background-Images14.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="P09" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\P09.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -163,13 +160,13 @@
   <data name="pngfind.com-copyright-png-938050" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\pngfind.com-copyright-png-938050.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="pexels-jplenio-1103970" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\pexels-jplenio-1103970.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="pngfind.com-user-icon-png-1760995" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\pngfind.com-user-icon-png-1760995.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="pngfind.com-search-icon-png-545559" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\pngfind.com-search-icon-png-545559.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="pngfind1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\pngfind.com-copyright-png-9380501.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="up" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\up1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Best-Website-Background-Images14" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Best-Website-Background-Images14.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>

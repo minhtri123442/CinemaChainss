@@ -19,7 +19,6 @@ namespace Cinema_Chains
         private readonly BUL_NhaCungCap bul = new BUL_NhaCungCap();
         private readonly DAL_NhaCungCap dal = new DAL_NhaCungCap();
         private string action = "";
-        int MaNCC = -1;
         public Frm_NhaCungCap()
         {
             InitializeComponent();
@@ -38,14 +37,11 @@ namespace Cinema_Chains
                 .Select(x => new
                 {
                     x.MaNCC,
-                    x.CCID,
                     x.TenNCC,
                     x.DiaChi,
                     x.DienThoai,
                     x.Email
                 }).ToList();
-            dgvNhaCC.Columns["MaNCC"].Visible = false;
-
 
         }
         private void LamMoi()
@@ -74,12 +70,9 @@ namespace Cinema_Chains
         {
             LamMoi();
             action = "them";
-            txtMaNCC.Text = bul.TaoMaNCCMoi();
             SetEnableTextBox(true);
             btnThem.BackColor = Color.LightGreen;
             btnSua.BackColor = Color.Gainsboro;
-            btnThem.Enabled = false;
-            btnSua.Enabled = true;
         }
 
         private void btnSua_Click(object sender, EventArgs e)
@@ -92,8 +85,6 @@ namespace Cinema_Chains
             action = "sua";
             btnSua.BackColor = Color.LightGreen;
             btnThem.BackColor = Color.Gainsboro;
-            btnThem.Enabled = true;
-            btnSua.Enabled = false;
             SetEnableTextBox(true);
         }
 
@@ -101,8 +92,7 @@ namespace Cinema_Chains
         {
             DTO_NhaCungCap ncc = new DTO_NhaCungCap
             {
-                MaNCC = (action == "them") ? 0 : MaNCC,
-                CCID = txtMaNCC.Text,
+                MaNCC = string.IsNullOrEmpty(txtMaNCC.Text) ? 0 : int.Parse(txtMaNCC.Text),
                 TenNCC = txtTenNCC.Text,
                 DiaChi = txtDiaChi.Text,
                 DienThoai = txtDienThoai.Text,
@@ -168,10 +158,7 @@ namespace Cinema_Chains
             // ====== 5️⃣ Thực hiện thêm hoặc sửa ======
             bool result = false;
             if (action == "them")
-            {
-                ncc.CCID = bul.TaoMaNCCMoi();
                 result = bul.ThemNCC(ncc);
-            }
             else if (action == "sua")
                 result = bul.SuaNCC(ncc);
 
@@ -195,9 +182,9 @@ namespace Cinema_Chains
                 return;
             }
 
-            int mancc = MaNCC;
+            int MaNCC = int.Parse(txtMaNCC.Text);
 
-            if (bul.KiemTraNCCCoPhieuNhap(mancc))
+            if (bul.KiemTraNCCCoPhieuNhap(MaNCC))
             {
                 MessageBox.Show("Không thể xóa! Nhà cung cấp này đã có phiếu nhập hàng.");
                 return;
@@ -205,7 +192,7 @@ namespace Cinema_Chains
 
             if (MessageBox.Show("Bạn có chắc muốn xóa nhà cung cấp này?", "Xác nhận", MessageBoxButtons.YesNo) == DialogResult.Yes)
             {
-                int maNCC = MaNCC;
+                int maNCC = int.Parse(txtMaNCC.Text);
                 if (bul.XoaNCC(maNCC))
                 {
                     MessageBox.Show("Xóa thành công!");
@@ -227,8 +214,7 @@ namespace Cinema_Chains
         {
             if (e.RowIndex >= 0)
             {
-                MaNCC = int.Parse(dgvNhaCC.Rows[e.RowIndex].Cells["MaNCC"].Value.ToString());
-                txtMaNCC.Text = dgvNhaCC.Rows[e.RowIndex].Cells["CCID"].Value.ToString();
+                txtMaNCC.Text = dgvNhaCC.Rows[e.RowIndex].Cells["MaNCC"].Value.ToString();
                 txtTenNCC.Text = dgvNhaCC.Rows[e.RowIndex].Cells["TenNCC"].Value.ToString();
                 txtDiaChi.Text = dgvNhaCC.Rows[e.RowIndex].Cells["DiaChi"].Value.ToString();
                 txtDienThoai.Text = dgvNhaCC.Rows[e.RowIndex].Cells["DienThoai"].Value.ToString();

@@ -114,7 +114,7 @@
             this.linklb_QuenMK.Location = new System.Drawing.Point(613, 216);
             this.linklb_QuenMK.Name = "linklb_QuenMK";
             this.linklb_QuenMK.Size = new System.Drawing.Size(103, 16);
-            this.linklb_QuenMK.TabIndex = 4;
+            this.linklb_QuenMK.TabIndex = 2;
             this.linklb_QuenMK.TabStop = true;
             this.linklb_QuenMK.Text = "Quên mật khẩu?";
             this.linklb_QuenMK.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linklb_QuenMK_LinkClicked_1);

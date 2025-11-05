@@ -42,5 +42,15 @@ namespace BUL
         {
             return dalNPP.KiemTraTrungTen(tenNPP);
         }
+
+        public bool KiemTraTrungTenKhac(string tenNPP, int ma)
+        {
+            return dalNPP.KiemTraTrungTenKhac(tenNPP, ma);
+        }
+
+        public string TaoMaPPIDTuDong()
+        {
+            return dalNPP.TaoMaPPIDTuDong();
+        }
     }
 }

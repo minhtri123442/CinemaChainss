@@ -95,11 +95,11 @@
     <Compile Include="Frm_DoAnNuocUong.Designer.cs">
       <DependentUpon>Frm_DoAnNuocUong.cs</DependentUpon>
     </Compile>
-    <Compile Include="Frm_HienThiDSPhim.cs">
+    <Compile Include="Frm_HienThiLichChieu.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Frm_HienThiDSPhim.Designer.cs">
-      <DependentUpon>Frm_HienThiDSPhim.cs</DependentUpon>
+    <Compile Include="Frm_HienThiLichChieu.Designer.cs">
+      <DependentUpon>Frm_HienThiLichChieu.cs</DependentUpon>
     </Compile>
     <Compile Include="Frm_BinhLuan.cs">
       <SubType>Form</SubType>
@@ -178,12 +178,6 @@
     </Compile>
     <Compile Include="Frm_QuanLyGiayPhep.Designer.cs">
       <DependentUpon>Frm_QuanLyGiayPhep.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Frm_QuanLyKho.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Frm_QuanLyKho.Designer.cs">
-      <DependentUpon>Frm_QuanLyKho.cs</DependentUpon>
     </Compile>
     <Compile Include="Frm_QuanLyKhuyenMai.cs">
       <SubType>Form</SubType>
@@ -268,8 +262,8 @@
     <EmbeddedResource Include="Frm_DoAnNuocUong.resx">
       <DependentUpon>Frm_DoAnNuocUong.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Frm_HienThiDSPhim.resx">
-      <DependentUpon>Frm_HienThiDSPhim.cs</DependentUpon>
+    <EmbeddedResource Include="Frm_HienThiLichChieu.resx">
+      <DependentUpon>Frm_HienThiLichChieu.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Frm_BinhLuan.resx">
       <DependentUpon>Frm_BinhLuan.cs</DependentUpon>
@@ -309,9 +303,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Frm_QuanLyGiayPhep.resx">
       <DependentUpon>Frm_QuanLyGiayPhep.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Frm_QuanLyKho.resx">
-      <DependentUpon>Frm_QuanLyKho.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Frm_QuanLyKhuyenMai.resx">
       <DependentUpon>Frm_QuanLyKhuyenMai.cs</DependentUpon>
@@ -380,8 +371,6 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Resources\anime.gif" />
-    <Content Include="Resources\up.png" />
-    <None Include="Resources\up1.png" />
     <None Include="Resources\Best-Website-Background-Images14.jpg" />
     <Content Include="Resources\giphy.gif" />
     <None Include="Resources\pexels-jplenio-1103970.jpg" />

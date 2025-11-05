@@ -16,15 +16,5 @@ namespace BUL
         {
             return dalPhong.GetAll();
         }
-
-        public PhongChieu LayPhongTheoMa(int maPhong)
-        {
-            return dalPhong.LayPhongTheoMa(maPhong);
-        }
-
-        public PhongChieu LayThongTinPhongTheoLichChieu(int maLichChieu)
-        {
-            return dalPhong.LayThongTinPhongTheoLichChieu(maLichChieu);
-        }
     }
 }

@@ -14,13 +14,11 @@ namespace DTO
         public int? ThoiLuong { get; set; }
         public string TrangThai { get; set; }
         public string HinhAnh { get; set; }
-        public string DaoDien { get; set; }
-        public string DienVien { get; set; }
+        public string MoTa { get; set; }
 
         public DTO_Phim() { }
 
-        public DTO_Phim(int maPhim, string pmid, string tenPhim, int? thoiLuong,
-                        string trangThai, string hinhAnh, string daoDien, string dienVien)
+        public DTO_Phim(int maPhim, string pmid, string tenPhim, int thoiLuong, string trangThai, string hinhAnh, string moTa)
         {
             MaPhim = maPhim;
             PMID = pmid;
@@ -28,8 +26,7 @@ namespace DTO
             ThoiLuong = thoiLuong;
             TrangThai = trangThai;
             HinhAnh = hinhAnh;
-            DaoDien = daoDien;
-            DienVien = dienVien;
+            MoTa = moTa;
         }
     }
 }

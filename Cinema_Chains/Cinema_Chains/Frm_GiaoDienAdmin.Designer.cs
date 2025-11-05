@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             this.panel1 = new System.Windows.Forms.Panel();
-            this.btnNhaCC = new System.Windows.Forms.Button();
             this.btnDangXuat = new System.Windows.Forms.Button();
             this.btnCombo = new System.Windows.Forms.Button();
             this.btnGiayPhep = new System.Windows.Forms.Button();
@@ -51,6 +50,7 @@
             this.panelMain = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.btnNhaCC = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
@@ -86,19 +86,6 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(212, 465);
             this.panel1.TabIndex = 1;
-            // 
-            // btnNhaCC
-            // 
-            this.btnNhaCC.Font = new System.Drawing.Font("Microsoft Sans Serif", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnNhaCC.Location = new System.Drawing.Point(0, 1525);
-            this.btnNhaCC.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.btnNhaCC.Name = "btnNhaCC";
-            this.btnNhaCC.Size = new System.Drawing.Size(191, 92);
-            this.btnNhaCC.TabIndex = 18;
-            this.btnNhaCC.Text = "NHÀ CUNG CẤP";
-            this.btnNhaCC.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnNhaCC.UseVisualStyleBackColor = true;
-            this.btnNhaCC.Click += new System.EventHandler(this.btnNhaCC_Click);
             // 
             // btnDangXuat
             // 
@@ -141,7 +128,6 @@
             // 
             // btnPPPHIM
             // 
-            this.btnPPPHIM.BackColor = System.Drawing.Color.White;
             this.btnPPPHIM.Font = new System.Drawing.Font("Microsoft Sans Serif", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnPPPHIM.Location = new System.Drawing.Point(0, 1349);
             this.btnPPPHIM.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -150,7 +136,7 @@
             this.btnPPPHIM.TabIndex = 15;
             this.btnPPPHIM.Text = "PHÂN PHỐI PHIM";
             this.btnPPPHIM.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnPPPHIM.UseVisualStyleBackColor = false;
+            this.btnPPPHIM.UseVisualStyleBackColor = true;
             this.btnPPPHIM.Click += new System.EventHandler(this.btnPPPHIM_Click);
             // 
             // btnChamCong
@@ -364,12 +350,25 @@
             this.pictureBox1.BackColor = System.Drawing.Color.Gray;
             this.pictureBox1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pictureBox1.Location = new System.Drawing.Point(0, 0);
-            this.pictureBox1.Margin = new System.Windows.Forms.Padding(4);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(213, 197);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
+            // 
+            // btnNhaCC
+            // 
+            this.btnNhaCC.Font = new System.Drawing.Font("Microsoft Sans Serif", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnNhaCC.Location = new System.Drawing.Point(0, 1525);
+            this.btnNhaCC.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnNhaCC.Name = "btnNhaCC";
+            this.btnNhaCC.Size = new System.Drawing.Size(191, 92);
+            this.btnNhaCC.TabIndex = 18;
+            this.btnNhaCC.Text = "NHÀ CUNG CẤP";
+            this.btnNhaCC.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnNhaCC.UseVisualStyleBackColor = true;
+            this.btnNhaCC.Click += new System.EventHandler(this.btnNhaCC_Click);
             // 
             // Frm_GiaoDienAdmin
             // 

@@ -12,15 +12,15 @@ namespace BUL
     {
         private readonly DAL_NhanVien dal = new DAL_NhanVien();
 
+        public List<DTO_NhanVien> GetDanhSachNhanVien()
+        {
+            return dal.GetDanhSachNhanVien();
+        }
+
         // Lấy danh sách rạp
         public List<DTO_Rap> LayDanhSachRap()
         {
             return dal.LayDanhSachRap();
-        }
-        // Lấy danh sách rạp
-        public List<DTO_NhanVien> LayDanhSachNhanVien()
-        {
-            return dal.LayDanhSachNhanVien();
         }
 
         // Đăng nhập
@@ -34,5 +34,26 @@ namespace BUL
         {
             return dal.LayNhanVienTheoMa(maNV);
         }
+
+        public bool Insert(DTO_NhanVien dto)
+        {
+            return dal.Insert(dto);
+        }
+
+        public bool Update(DTO_NhanVien dto)
+        {
+            return dal.Update(dto);
+        }
+
+        public bool Delete(int ma)
+        {
+            return dal.Delete(ma);
+        }
+
+        public string TaoMaNVIDTuDong()
+        {
+            return dal.TaoMaNVIDTuDong();
+        }
+
     }
 }

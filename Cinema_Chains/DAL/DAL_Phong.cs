@@ -18,25 +18,10 @@ namespace DAL
                         {
                             maPhong = p.MaPhong,
                             tenPhong = p.TenPhong,
-                            sucChua = p.SucChua,
+                            sucChua = p.SuaChua,
                             maRap = p.MaRap
                         };
             return query.ToList();
-        }
-
-        public PhongChieu LayPhongTheoMa(int maPhong)
-        {
-            return db.PhongChieus.FirstOrDefault(p => p.MaPhong == maPhong);
-        }
-
-        public PhongChieu LayThongTinPhongTheoLichChieu(int maLichChieu)
-        {
-            var phong = (from lc in db.LichChieus
-                         join p in db.PhongChieus on lc.MaPhong equals p.MaPhong
-                         where lc.MaLichChieu == maLichChieu
-                         select p).FirstOrDefault();
-
-            return phong;
         }
     }
 }

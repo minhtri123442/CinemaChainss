@@ -18,6 +18,7 @@ namespace DAL
                      select new DTO_NhaPhanPhoi
                      {
                          MaNPP = n.MaNPP,
+                         PPId = n.PPID,
                          TenNPP = n.TenNPP,
                          DiaChi = n.DiaChi,
                          SoDienThoai = n.DienThoai
@@ -34,6 +35,7 @@ namespace DAL
             return new DTO_NhaPhanPhoi
             {
                 MaNPP = npp.MaNPP,
+                PPId = npp.PPID,
                 TenNPP = npp.TenNPP,
                 DiaChi = npp.DiaChi,
                 SoDienThoai = npp.DienThoai
@@ -47,6 +49,7 @@ namespace DAL
             {
                 NhaPhanPhoi npp = new NhaPhanPhoi
                 {
+                    PPID = dto.PPId,
                     TenNPP = dto.TenNPP,
                     DiaChi = dto.DiaChi,
                     DienThoai = dto.SoDienThoai
@@ -65,6 +68,7 @@ namespace DAL
             {
                 NhaPhanPhoi npp = db.NhaPhanPhois.FirstOrDefault(x => x.MaNPP == dto.MaNPP);
                 if (npp == null) return false;
+                npp.PPID = dto.PPId;
                 npp.TenNPP = dto.TenNPP;
                 npp.DiaChi = dto.DiaChi;
                 npp.DienThoai = dto.SoDienThoai;
@@ -92,6 +96,33 @@ namespace DAL
         public bool KiemTraTrungTen(string tenNPP)
         {
             return db.NhaPhanPhois.Any(n => n.TenNPP.ToLower() == tenNPP.ToLower());
+        }
+
+        public bool KiemTraTrungTenKhac(string ten, int maNPP)
+        {
+            return db.NhaPhanPhois.Any(npp => npp.TenNPP == ten && npp.MaNPP != maNPP);
+        }
+
+        public string TaoMaPPIDTuDong()
+        {
+            var last = db.NhaPhanPhois
+                         .OrderByDescending(pp => pp.PPID)
+                         .Select(pp => pp.PPID)
+                         .FirstOrDefault();
+
+            if (string.IsNullOrEmpty(last))
+                return "PP01";
+
+            // Lấy phần số trong mã (ví dụ NV09 -> 9)
+            string numberPart = new string(last.Where(char.IsDigit).ToArray());
+            int nextNum = 1;
+            if (int.TryParse(numberPart, out int currentNum))
+            {
+                nextNum = currentNum + 1;
+            }
+
+            // Tạo mã mới với 2 chữ số (D2)
+            return "PP" + nextNum.ToString("D2");
         }
     }
 }

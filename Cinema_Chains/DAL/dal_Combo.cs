@@ -45,7 +45,7 @@ namespace DAL
         {
             try
             {
-                bool daSuDung = db.HoaDonVes.Any(x => x.MaCombo == maCombo);
+                bool daSuDung = db.ChiTietHoaDonCombos.Any(x => x.MaCombo == maCombo);
 
                 var combo = db.Combos.FirstOrDefault(x => x.MaCombo == maCombo);
                 if (combo == null)

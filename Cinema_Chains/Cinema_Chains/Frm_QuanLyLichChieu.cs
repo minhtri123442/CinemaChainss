@@ -33,11 +33,15 @@ namespace Cinema_Chains
             LoadPhong();
             LoadData();
             LockInput();
+            LoadTrangThai();
         }
 
         private void LoadData()
         {
             dgvLichChieu.DataSource = bulLichChieu.GetAll();
+            dgvLichChieu.Columns["MaLichChieu"].Visible = false;
+            dgvLichChieu.Columns["gioBatDau"].DefaultCellStyle.Format = "hh:mm tt";
+            dgvLichChieu.Columns["gioKetThuc"].DefaultCellStyle.Format = "hh:mm tt";
         }
 
         private void LoadPhim()
@@ -56,15 +60,30 @@ namespace Cinema_Chains
             cboPhong.ValueMember = "MaPhong";
         }
 
+        private void LoadTrangThai()
+        {
+            var list = new List<object>()
+            {
+                new { Value = 1, Text = "Còn vé" },
+                new { Value = 0, Text = "Hết vé" },
+                // thêm trạng thái khác nếu cần
+            };
+
+            cboTrangThai.DataSource = list;
+            cboTrangThai.DisplayMember = "Text";
+            cboTrangThai.ValueMember = "Value";
+            cboTrangThai.SelectedIndex = -1;
+        }
 
         private void LockInput()
         {
             cboPhim.Enabled = false;
             cboPhong.Enabled = false;
+            txt_lichChieuID.Enabled = false;
             dtpNgayChieu.Enabled = false;
             dtpGioBatDau.Enabled = false;
             dtpGioKetThuc.Enabled = false;
-            txtTrangThai.Enabled = false;
+            cboTrangThai.Enabled = false;
             txtGiaVe.Enabled = false;
 
             btnXacNhan.Enabled = false;
@@ -74,10 +93,11 @@ namespace Cinema_Chains
         {
             cboPhim.Enabled = true;
             cboPhong.Enabled = true;
+            txt_lichChieuID.Enabled = true;
             dtpNgayChieu.Enabled = true;
             dtpGioBatDau.Enabled = true;
             dtpGioKetThuc.Enabled = true;
-            txtTrangThai.Enabled = true;
+            cboTrangThai.Enabled = true;
             txtGiaVe.Enabled = true;
 
             btnXacNhan.Enabled = true;
@@ -87,7 +107,8 @@ namespace Cinema_Chains
         {
             cboPhim.SelectedIndex = -1;
             cboPhong.SelectedIndex = -1;
-            txtTrangThai.Clear();
+            txt_lichChieuID.Clear();
+            cboTrangThai.SelectedIndex = -1;
             txtGiaVe.Clear();
         }
 
@@ -98,11 +119,9 @@ namespace Cinema_Chains
                 // Lấy và trim
                 var phimSelected = cboPhim.SelectedValue;
                 var phongSelected = cboPhong.SelectedValue;
-                string trangThai = txtTrangThai.Text?.Trim() ?? "";
+                string trangThai = cboTrangThai.Text;
+                string lcId = txt_lichChieuID.Text?.Trim() ?? "";
                 string giaVeText = txtGiaVe.Text?.Trim() ?? "";
-
-                // Regex: cho phép chữ (unicode), số, khoảng trắng, dấu .,,- (tuỳ bạn)
-                Regex rText = new Regex(@"^[\p{L}\d\s\.,\-]+$");
 
                 // Kiểm tra Selection của combobox
                 if (phimSelected == null || Convert.ToInt32(phimSelected) <= 0)
@@ -118,14 +137,34 @@ namespace Cinema_Chains
                     return null;
                 }
 
-                // Kiểm tra ngày giờ
+                // Kiểm tra rỗng
+                if (string.IsNullOrWhiteSpace(lcId))
+                {
+                    MessageBox.Show("Mã lịch chiếu không được để trống.", "Lỗi nhập liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txt_lichChieuID.Focus();
+                    return null;
+                }
+
+                // Regex: chỉ cho phép chữ cái, số, gạch dưới, gạch ngang
+                Regex rLcId = new Regex(@"^[a-zA-Z0-9_-]+$");
+                if (!rLcId.IsMatch(lcId))
+                {
+                    MessageBox.Show("Mã lịch chiếu không được chứa ký tự đặc biệt. Chỉ được dùng chữ, số, '-' hoặc '_'.", "Lỗi nhập liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txt_lichChieuID.Focus();
+                    return null;
+                }
+
                 DateTime ngay = dtpNgayChieu.Value.Date;
                 DateTime nowDate = DateTime.Now.Date;
-                if (ngay < nowDate)
+                if (action == "add" && ngay < nowDate)
                 {
-                    var res = MessageBox.Show("Ngày chiếu đang chọn là quá khứ.", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Question);
+                    MessageBox.Show("Ngày chiếu phải là tương lai!", "Lỗi nhập liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     dtpNgayChieu.Focus();
                     return null;
+                }
+                else if (action == "edit" && ngay < nowDate)
+                {
+                    MessageBox.Show("Bạn đang chỉnh sửa lịch chiếu trong quá khứ.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
 
                 DateTime gioBD = dtpGioBatDau.Value;
@@ -139,16 +178,10 @@ namespace Cinema_Chains
                 }
 
                 // Kiểm tra trạng thái (không rỗng, không toàn khoảng trắng, không ký tự lạ)
-                if (string.IsNullOrWhiteSpace(trangThai))
+                if (cboTrangThai.SelectedValue == null || Convert.ToInt32(phongSelected) <= 0)
                 {
-                    MessageBox.Show("Trạng thái không được để trống.", "Lỗi nhập liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    txtTrangThai.Focus();
-                    return null;
-                }
-                if (!rText.IsMatch(trangThai))
-                {
-                    MessageBox.Show("Trạng thái chứa ký tự không hợp lệ.", "Lỗi nhập liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    txtTrangThai.Focus();
+                    MessageBox.Show("Vui lòng chọn trạng thái.", "Lỗi nhập liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    cboPhong.Focus();
                     return null;
                 }
 
@@ -161,17 +194,30 @@ namespace Cinema_Chains
                     return null;
                 }
 
-                // Thử parse theo culture hiện tại (cho phép dấu '.' hoặc ',')
-                if (!decimal.TryParse(giaVeText, NumberStyles.Number, CultureInfo.CurrentCulture, out decimal giaVe))
+                if (string.IsNullOrWhiteSpace(giaVeText))
                 {
-                    // thử parse theo Invariant nếu người dùng dùng dấu chấm bất thường
-                    if (!decimal.TryParse(giaVeText, NumberStyles.Number, CultureInfo.InvariantCulture, out giaVe))
-                    {
-                        MessageBox.Show("Giá vé phải là một số hợp lệ (ví dụ: 50000 hoặc 50.000).", "Lỗi nhập liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        txtGiaVe.Focus();
-                        return null;
-                    }
+                    MessageBox.Show("Giá vé không được để trống.", "Lỗi nhập liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtGiaVe.Focus();
+                    return null;
                 }
+
+                if (!Regex.IsMatch(giaVeText, @"^\d+([.,]\d{1,2})?$"))
+                {
+                    MessageBox.Show("Giá vé chỉ được nhập số, ví dụ: 50000 hoặc 50.000", "Lỗi nhập liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtGiaVe.Focus();
+                    return null;
+                }
+
+                // Kiểm tra giá vé chỉ gồm tối đa 6 chữ số
+                if (!Regex.IsMatch(giaVeText, @"^\d{1,6}$"))
+                {
+                    MessageBox.Show("Giá vé chỉ được nhập số và tối đa 6 chữ số (ví dụ: 50000).",
+                        "Lỗi nhập liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtGiaVe.Focus();
+                    return null;
+                }
+
+                decimal giaVe = decimal.Parse(giaVeText.Replace(",", "."), CultureInfo.InvariantCulture);
 
                 if (giaVe < 0)
                 {
@@ -180,15 +226,21 @@ namespace Cinema_Chains
                     return null;
                 }
 
-
+                string trangThaiText = cboTrangThai.Text;
+                int ma = 0;
+                if (action == "edit" && dgvLichChieu.SelectedRows.Count > 0)
+                {
+                    ma = (int)dgvLichChieu.SelectedRows[0].Cells["MaLichChieu"].Value;
+                }
                 DTO_LichChieu a = new DTO_LichChieu(
-                    0,
+                    ma,
                     (int)cboPhim.SelectedValue,
                     (int)cboPhong.SelectedValue,
+                    txt_lichChieuID.Text,
                     dtpNgayChieu.Value,
                     dtpGioBatDau.Value,
                     dtpGioKetThuc.Value,
-                    txtTrangThai.Text,
+                    trangThaiText,
                     decimal.Parse(txtGiaVe.Text)
                 );
 
@@ -243,7 +295,8 @@ namespace Cinema_Chains
         private void btnXacNhan_Click(object sender, EventArgs e)
         {
             var lich = GetInput();
-
+            DateTime ngay = dtpNgayChieu.Value.Date;
+            DateTime nowDate = DateTime.Now.Date;
             if (lich == null) return;
 
             if (action == "add")
@@ -294,18 +347,39 @@ namespace Cinema_Chains
                 // Lấy dữ liệu và gán vào control
                 cboPhim.SelectedValue = Convert.ToInt32(row.Cells["MaPhim"].Value);
                 cboPhong.SelectedValue = Convert.ToInt32(row.Cells["MaPhong"].Value);
-                txtTrangThai.Text = row.Cells["TrangThai"].Value.ToString();
+                txt_lichChieuID.Text = row.Cells["lichChieuID"].Value.ToString();
+                
                 dtpNgayChieu.Value = Convert.ToDateTime(row.Cells["NgayChieu"].Value);
                 dtpGioBatDau.Value = Convert.ToDateTime(row.Cells["GioBatDau"].Value);
                 dtpGioKetThuc.Value = Convert.ToDateTime(row.Cells["GioKetThuc"].Value);
 
                 txtGiaVe.Text = row.Cells["GiaVe"].Value.ToString();
+                var trangThaiValue = row.Cells["TrangThai"].Value;
+                if (trangThaiValue != null && trangThaiValue != DBNull.Value)
+                {
+                    // Nếu cột TrangThai trong DB là int
+                    if (int.TryParse(trangThaiValue.ToString(), out int val))
+                    {
+                        cboTrangThai.SelectedValue = val;
+                    }
+                    else
+                    {
+                        // Nếu là chuỗi (VD: "Hoạt động", "Hủy")
+                        cboTrangThai.Text = trangThaiValue.ToString();
+                    }
+                }
+                else
+                {
+                    cboTrangThai.SelectedIndex = -1;
+                }
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Không thể hiển thị dữ liệu: " + ex.Message);
             }
         }
+           
+        }
     }
 
-}
+

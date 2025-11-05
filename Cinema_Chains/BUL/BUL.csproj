@@ -55,14 +55,12 @@
     <Compile Include="BUL_ChiTietHoaDonCombo.cs" />
     <Compile Include="BUL_ChiTietHoaDonDoAn.cs" />
     <Compile Include="BUL_ChiTietHoaDonVe.cs" />
-    <Compile Include="BUL_ChiTietPhieuNhap.cs" />
     <Compile Include="BUL_Combo.cs" />
     <Compile Include="BUL_GiayPhep.cs" />
     <Compile Include="BUL_HoaDonDoAn.cs" />
     <Compile Include="BUL_HoaDonVe.cs" />
     <Compile Include="BUL_HopDong.cs" />
     <Compile Include="BUL_KhachHang.cs" />
-    <Compile Include="BUL_Kho.cs" />
     <Compile Include="BUL_KhuyenMai.cs" />
     <Compile Include="BUL_LichChieu.cs" />
     <Compile Include="bul_MatHang.cs" />

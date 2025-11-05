@@ -23,11 +23,11 @@ namespace DTO
         //constructor không tham số
         public DTO_NhanVien() { }
             //constructor đầy đủ tham số
-            public DTO_NhanVien(int maNV,string nvid, string hoTen, string chucVu, string dienThoai,
+            public DTO_NhanVien(int maNV, string nvId, string hoTen, string chucVu, string dienThoai,
                                 string email, string matKhau, string trangThai, int maRap)
             {
                 MaNV = maNV;
-                NVID = nvid;
+                NVID = nvId;
                 HoTen = hoTen;
                 ChucVu = chucVu;
                 DienThoai = dienThoai;

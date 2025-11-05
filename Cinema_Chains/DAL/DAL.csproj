@@ -64,7 +64,6 @@
     <Compile Include="DAL_ChiTietHoaDonCombo.cs" />
     <Compile Include="DAL_ChiTietHoaDonDoAn.cs" />
     <Compile Include="DAL_ChiTietHoaDonVe.cs" />
-    <Compile Include="DAL_ChiTietPhieuNhap.cs" />
     <Compile Include="dal_Combo.cs" />
     <Compile Include="dal_GiayPhep.cs" />
     <Compile Include="DAL_HoaDonDoAn.cs" />
@@ -72,7 +71,6 @@
     <Compile Include="DAL_HopDong.cs" />
     <Compile Include="dal_KetNoi.cs" />
     <Compile Include="DAL_KhachHang.cs" />
-    <Compile Include="DAL_Kho.cs" />
     <Compile Include="DAL_KhuyenMai.cs" />
     <Compile Include="DAL_LichChieu.cs" />
     <Compile Include="DAL_MatHang.cs" />

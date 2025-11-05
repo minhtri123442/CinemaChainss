@@ -50,6 +50,7 @@ namespace Cinema_Chains
 
         private void btnNhapHang_Click(object sender, EventArgs e)
         {
+            OpenChildForm(new Frm_NhapHang());
         }
 
         private void panelMain_Paint(object sender, PaintEventArgs e)

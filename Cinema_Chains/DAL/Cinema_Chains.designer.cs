@@ -42,6 +42,9 @@ namespace DAL
     partial void InsertChiTietCombo(ChiTietCombo instance);
     partial void UpdateChiTietCombo(ChiTietCombo instance);
     partial void DeleteChiTietCombo(ChiTietCombo instance);
+    partial void InsertChiTietHoaDonCombo(ChiTietHoaDonCombo instance);
+    partial void UpdateChiTietHoaDonCombo(ChiTietHoaDonCombo instance);
+    partial void DeleteChiTietHoaDonCombo(ChiTietHoaDonCombo instance);
     partial void InsertChiTietHoaDonDoAn(ChiTietHoaDonDoAn instance);
     partial void UpdateChiTietHoaDonDoAn(ChiTietHoaDonDoAn instance);
     partial void DeleteChiTietHoaDonDoAn(ChiTietHoaDonDoAn instance);
@@ -117,7 +120,7 @@ namespace DAL
     #endregion
 		
 		public Cinema_ChainsDataContext() : 
-				base(global::DAL.Properties.Settings.Default.Cinema_ChainsConnectionString2, mappingSource)
+				base(global::DAL.Properties.Settings.Default.Cinema_ChainsConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
@@ -175,6 +178,14 @@ namespace DAL
 			get
 			{
 				return this.GetTable<ChiTietCombo>();
+			}
+		}
+		
+		public System.Data.Linq.Table<ChiTietHoaDonCombo> ChiTietHoaDonCombos
+		{
+			get
+			{
+				return this.GetTable<ChiTietHoaDonCombo>();
 			}
 		}
 		
@@ -375,41 +386,6 @@ namespace DAL
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
 			return ((ISingleResult<sp_LayDanhSachGiayPhepPhatHanhResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.sp_XoaKho")]
-		public int sp_XoaKho([global::System.Data.Linq.Mapping.ParameterAttribute(Name="MaKho", DbType="Int")] System.Nullable<int> maKho)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), maKho);
-			return ((int)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.sp_LayDanhSachKhoTheoRap")]
-		public ISingleResult<sp_LayDanhSachKhoTheoRapResult> sp_LayDanhSachKhoTheoRap([global::System.Data.Linq.Mapping.ParameterAttribute(Name="MaRap", DbType="Int")] System.Nullable<int> maRap)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), maRap);
-			return ((ISingleResult<sp_LayDanhSachKhoTheoRapResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.sp_LayLichChieuTheoPhim")]
-		public ISingleResult<sp_LayLichChieuTheoPhimResult> sp_LayLichChieuTheoPhim([global::System.Data.Linq.Mapping.ParameterAttribute(Name="MaPhim", DbType="Int")] System.Nullable<int> maPhim)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), maPhim);
-			return ((ISingleResult<sp_LayLichChieuTheoPhimResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.sp_LayLichChieuTheoPhim_TheoNgay")]
-		public ISingleResult<sp_LayLichChieuTheoPhim_TheoNgayResult> sp_LayLichChieuTheoPhim_TheoNgay([global::System.Data.Linq.Mapping.ParameterAttribute(Name="MaPhim", DbType="Int")] System.Nullable<int> maPhim, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="Ngay", DbType="Date")] System.Nullable<System.DateTime> ngay)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), maPhim, ngay);
-			return ((ISingleResult<sp_LayLichChieuTheoPhim_TheoNgayResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.sp_TimKiemKho")]
-		public ISingleResult<sp_TimKiemKhoResult> sp_TimKiemKho([global::System.Data.Linq.Mapping.ParameterAttribute(Name="MaRap", DbType="Int")] System.Nullable<int> maRap, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="TenHang", DbType="NVarChar(100)")] string tenHang)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), maRap, tenHang);
-			return ((ISingleResult<sp_TimKiemKhoResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -1213,6 +1189,246 @@ namespace DAL
 		}
 	}
 	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.ChiTietHoaDonCombo")]
+	public partial class ChiTietHoaDonCombo : INotifyPropertyChanging, INotifyPropertyChanged
+	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private int _MaCTCombo;
+		
+		private string _CTCOID;
+		
+		private int _MaHDDoAn;
+		
+		private int _MaCombo;
+		
+		private int _SoLuong;
+		
+		private EntityRef<Combo> _Combo;
+		
+		private EntityRef<HoaDonDoAn> _HoaDonDoAn;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnMaCTComboChanging(int value);
+    partial void OnMaCTComboChanged();
+    partial void OnCTCOIDChanging(string value);
+    partial void OnCTCOIDChanged();
+    partial void OnMaHDDoAnChanging(int value);
+    partial void OnMaHDDoAnChanged();
+    partial void OnMaComboChanging(int value);
+    partial void OnMaComboChanged();
+    partial void OnSoLuongChanging(int value);
+    partial void OnSoLuongChanged();
+    #endregion
+		
+		public ChiTietHoaDonCombo()
+		{
+			this._Combo = default(EntityRef<Combo>);
+			this._HoaDonDoAn = default(EntityRef<HoaDonDoAn>);
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaCTCombo", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
+		public int MaCTCombo
+		{
+			get
+			{
+				return this._MaCTCombo;
+			}
+			set
+			{
+				if ((this._MaCTCombo != value))
+				{
+					this.OnMaCTComboChanging(value);
+					this.SendPropertyChanging();
+					this._MaCTCombo = value;
+					this.SendPropertyChanged("MaCTCombo");
+					this.OnMaCTComboChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CTCOID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
+		public string CTCOID
+		{
+			get
+			{
+				return this._CTCOID;
+			}
+			set
+			{
+				if ((this._CTCOID != value))
+				{
+					this.OnCTCOIDChanging(value);
+					this.SendPropertyChanging();
+					this._CTCOID = value;
+					this.SendPropertyChanged("CTCOID");
+					this.OnCTCOIDChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaHDDoAn", DbType="Int NOT NULL")]
+		public int MaHDDoAn
+		{
+			get
+			{
+				return this._MaHDDoAn;
+			}
+			set
+			{
+				if ((this._MaHDDoAn != value))
+				{
+					if (this._HoaDonDoAn.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnMaHDDoAnChanging(value);
+					this.SendPropertyChanging();
+					this._MaHDDoAn = value;
+					this.SendPropertyChanged("MaHDDoAn");
+					this.OnMaHDDoAnChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaCombo", DbType="Int NOT NULL")]
+		public int MaCombo
+		{
+			get
+			{
+				return this._MaCombo;
+			}
+			set
+			{
+				if ((this._MaCombo != value))
+				{
+					if (this._Combo.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnMaComboChanging(value);
+					this.SendPropertyChanging();
+					this._MaCombo = value;
+					this.SendPropertyChanged("MaCombo");
+					this.OnMaComboChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SoLuong", DbType="Int NOT NULL")]
+		public int SoLuong
+		{
+			get
+			{
+				return this._SoLuong;
+			}
+			set
+			{
+				if ((this._SoLuong != value))
+				{
+					this.OnSoLuongChanging(value);
+					this.SendPropertyChanging();
+					this._SoLuong = value;
+					this.SendPropertyChanged("SoLuong");
+					this.OnSoLuongChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Combo_ChiTietHoaDonCombo", Storage="_Combo", ThisKey="MaCombo", OtherKey="MaCombo", IsForeignKey=true)]
+		public Combo Combo
+		{
+			get
+			{
+				return this._Combo.Entity;
+			}
+			set
+			{
+				Combo previousValue = this._Combo.Entity;
+				if (((previousValue != value) 
+							|| (this._Combo.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._Combo.Entity = null;
+						previousValue.ChiTietHoaDonCombos.Remove(this);
+					}
+					this._Combo.Entity = value;
+					if ((value != null))
+					{
+						value.ChiTietHoaDonCombos.Add(this);
+						this._MaCombo = value.MaCombo;
+					}
+					else
+					{
+						this._MaCombo = default(int);
+					}
+					this.SendPropertyChanged("Combo");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="HoaDonDoAn_ChiTietHoaDonCombo", Storage="_HoaDonDoAn", ThisKey="MaHDDoAn", OtherKey="MaHDDoAn", IsForeignKey=true)]
+		public HoaDonDoAn HoaDonDoAn
+		{
+			get
+			{
+				return this._HoaDonDoAn.Entity;
+			}
+			set
+			{
+				HoaDonDoAn previousValue = this._HoaDonDoAn.Entity;
+				if (((previousValue != value) 
+							|| (this._HoaDonDoAn.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._HoaDonDoAn.Entity = null;
+						previousValue.ChiTietHoaDonCombos.Remove(this);
+					}
+					this._HoaDonDoAn.Entity = value;
+					if ((value != null))
+					{
+						value.ChiTietHoaDonCombos.Add(this);
+						this._MaHDDoAn = value.MaHDDoAn;
+					}
+					else
+					{
+						this._MaHDDoAn = default(int);
+					}
+					this.SendPropertyChanged("HoaDonDoAn");
+				}
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
+		}
+	}
+	
 	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.ChiTietHoaDonDoAn")]
 	public partial class ChiTietHoaDonDoAn : INotifyPropertyChanging, INotifyPropertyChanged
 	{
@@ -1465,9 +1681,15 @@ namespace DAL
 		
 		private System.Nullable<int> _MaHDVe;
 		
-		private string _Ghe;
+		private System.Nullable<int> _MaLichChieu;
+		
+		private System.Nullable<int> _MaGhe;
+		
+		private EntityRef<Ghe> _Ghe;
 		
 		private EntityRef<HoaDonVe> _HoaDonVe;
+		
+		private EntityRef<LichChieu> _LichChieu;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -1479,13 +1701,17 @@ namespace DAL
     partial void OnCTVIDChanged();
     partial void OnMaHDVeChanging(System.Nullable<int> value);
     partial void OnMaHDVeChanged();
-    partial void OnGheChanging(string value);
-    partial void OnGheChanged();
+    partial void OnMaLichChieuChanging(System.Nullable<int> value);
+    partial void OnMaLichChieuChanged();
+    partial void OnMaGheChanging(System.Nullable<int> value);
+    partial void OnMaGheChanged();
     #endregion
 		
 		public ChiTietHoaDonVe()
 		{
+			this._Ghe = default(EntityRef<Ghe>);
 			this._HoaDonVe = default(EntityRef<HoaDonVe>);
+			this._LichChieu = default(EntityRef<LichChieu>);
 			OnCreated();
 		}
 		
@@ -1553,22 +1779,84 @@ namespace DAL
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Ghe", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string Ghe
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaLichChieu", DbType="Int")]
+		public System.Nullable<int> MaLichChieu
 		{
 			get
 			{
-				return this._Ghe;
+				return this._MaLichChieu;
 			}
 			set
 			{
-				if ((this._Ghe != value))
+				if ((this._MaLichChieu != value))
 				{
-					this.OnGheChanging(value);
+					if (this._LichChieu.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnMaLichChieuChanging(value);
 					this.SendPropertyChanging();
-					this._Ghe = value;
+					this._MaLichChieu = value;
+					this.SendPropertyChanged("MaLichChieu");
+					this.OnMaLichChieuChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaGhe", DbType="Int")]
+		public System.Nullable<int> MaGhe
+		{
+			get
+			{
+				return this._MaGhe;
+			}
+			set
+			{
+				if ((this._MaGhe != value))
+				{
+					if (this._Ghe.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnMaGheChanging(value);
+					this.SendPropertyChanging();
+					this._MaGhe = value;
+					this.SendPropertyChanged("MaGhe");
+					this.OnMaGheChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Ghe_ChiTietHoaDonVe", Storage="_Ghe", ThisKey="MaGhe", OtherKey="MaGhe", IsForeignKey=true)]
+		public Ghe Ghe
+		{
+			get
+			{
+				return this._Ghe.Entity;
+			}
+			set
+			{
+				Ghe previousValue = this._Ghe.Entity;
+				if (((previousValue != value) 
+							|| (this._Ghe.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._Ghe.Entity = null;
+						previousValue.ChiTietHoaDonVes.Remove(this);
+					}
+					this._Ghe.Entity = value;
+					if ((value != null))
+					{
+						value.ChiTietHoaDonVes.Add(this);
+						this._MaGhe = value.MaGhe;
+					}
+					else
+					{
+						this._MaGhe = default(Nullable<int>);
+					}
 					this.SendPropertyChanged("Ghe");
-					this.OnGheChanged();
 				}
 			}
 		}
@@ -1603,6 +1891,40 @@ namespace DAL
 						this._MaHDVe = default(Nullable<int>);
 					}
 					this.SendPropertyChanged("HoaDonVe");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="LichChieu_ChiTietHoaDonVe", Storage="_LichChieu", ThisKey="MaLichChieu", OtherKey="MaLichChieu", IsForeignKey=true)]
+		public LichChieu LichChieu
+		{
+			get
+			{
+				return this._LichChieu.Entity;
+			}
+			set
+			{
+				LichChieu previousValue = this._LichChieu.Entity;
+				if (((previousValue != value) 
+							|| (this._LichChieu.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._LichChieu.Entity = null;
+						previousValue.ChiTietHoaDonVes.Remove(this);
+					}
+					this._LichChieu.Entity = value;
+					if ((value != null))
+					{
+						value.ChiTietHoaDonVes.Add(this);
+						this._MaLichChieu = value.MaLichChieu;
+					}
+					else
+					{
+						this._MaLichChieu = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("LichChieu");
 				}
 			}
 		}
@@ -1890,7 +2212,7 @@ namespace DAL
 		
 		private EntitySet<ChiTietCombo> _ChiTietCombos;
 		
-		private EntitySet<HoaDonVe> _HoaDonVes;
+		private EntitySet<ChiTietHoaDonCombo> _ChiTietHoaDonCombos;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -1915,7 +2237,7 @@ namespace DAL
 		public Combo()
 		{
 			this._ChiTietCombos = new EntitySet<ChiTietCombo>(new Action<ChiTietCombo>(this.attach_ChiTietCombos), new Action<ChiTietCombo>(this.detach_ChiTietCombos));
-			this._HoaDonVes = new EntitySet<HoaDonVe>(new Action<HoaDonVe>(this.attach_HoaDonVes), new Action<HoaDonVe>(this.detach_HoaDonVes));
+			this._ChiTietHoaDonCombos = new EntitySet<ChiTietHoaDonCombo>(new Action<ChiTietHoaDonCombo>(this.attach_ChiTietHoaDonCombos), new Action<ChiTietHoaDonCombo>(this.detach_ChiTietHoaDonCombos));
 			OnCreated();
 		}
 		
@@ -2072,16 +2394,16 @@ namespace DAL
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Combo_HoaDonVe", Storage="_HoaDonVes", ThisKey="MaCombo", OtherKey="MaCombo")]
-		public EntitySet<HoaDonVe> HoaDonVes
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Combo_ChiTietHoaDonCombo", Storage="_ChiTietHoaDonCombos", ThisKey="MaCombo", OtherKey="MaCombo")]
+		public EntitySet<ChiTietHoaDonCombo> ChiTietHoaDonCombos
 		{
 			get
 			{
-				return this._HoaDonVes;
+				return this._ChiTietHoaDonCombos;
 			}
 			set
 			{
-				this._HoaDonVes.Assign(value);
+				this._ChiTietHoaDonCombos.Assign(value);
 			}
 		}
 		
@@ -2117,13 +2439,13 @@ namespace DAL
 			entity.Combo = null;
 		}
 		
-		private void attach_HoaDonVes(HoaDonVe entity)
+		private void attach_ChiTietHoaDonCombos(ChiTietHoaDonCombo entity)
 		{
 			this.SendPropertyChanging();
 			entity.Combo = this;
 		}
 		
-		private void detach_HoaDonVes(HoaDonVe entity)
+		private void detach_ChiTietHoaDonCombos(ChiTietHoaDonCombo entity)
 		{
 			this.SendPropertyChanging();
 			entity.Combo = null;
@@ -2146,6 +2468,8 @@ namespace DAL
 		
 		private string _TrangThai;
 		
+		private EntitySet<ChiTietHoaDonVe> _ChiTietHoaDonVes;
+		
 		private EntityRef<PhongChieu> _PhongChieu;
 		
     #region Extensibility Method Definitions
@@ -2166,6 +2490,7 @@ namespace DAL
 		
 		public Ghe()
 		{
+			this._ChiTietHoaDonVes = new EntitySet<ChiTietHoaDonVe>(new Action<ChiTietHoaDonVe>(this.attach_ChiTietHoaDonVes), new Action<ChiTietHoaDonVe>(this.detach_ChiTietHoaDonVes));
 			this._PhongChieu = default(EntityRef<PhongChieu>);
 			OnCreated();
 		}
@@ -2274,6 +2599,19 @@ namespace DAL
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Ghe_ChiTietHoaDonVe", Storage="_ChiTietHoaDonVes", ThisKey="MaGhe", OtherKey="MaGhe")]
+		public EntitySet<ChiTietHoaDonVe> ChiTietHoaDonVes
+		{
+			get
+			{
+				return this._ChiTietHoaDonVes;
+			}
+			set
+			{
+				this._ChiTietHoaDonVes.Assign(value);
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="PhongChieu_Ghe", Storage="_PhongChieu", ThisKey="MaPhong", OtherKey="MaPhong", IsForeignKey=true)]
 		public PhongChieu PhongChieu
 		{
@@ -2326,6 +2664,18 @@ namespace DAL
 			{
 				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
 			}
+		}
+		
+		private void attach_ChiTietHoaDonVes(ChiTietHoaDonVe entity)
+		{
+			this.SendPropertyChanging();
+			entity.Ghe = this;
+		}
+		
+		private void detach_ChiTietHoaDonVes(ChiTietHoaDonVe entity)
+		{
+			this.SendPropertyChanging();
+			entity.Ghe = null;
 		}
 	}
 	
@@ -2635,6 +2985,8 @@ namespace DAL
 		
 		private string _PhuongThucThanhToan;
 		
+		private EntitySet<ChiTietHoaDonCombo> _ChiTietHoaDonCombos;
+		
 		private EntitySet<ChiTietHoaDonDoAn> _ChiTietHoaDonDoAns;
 		
 		private EntityRef<KhachHang> _KhachHang;
@@ -2661,6 +3013,7 @@ namespace DAL
 		
 		public HoaDonDoAn()
 		{
+			this._ChiTietHoaDonCombos = new EntitySet<ChiTietHoaDonCombo>(new Action<ChiTietHoaDonCombo>(this.attach_ChiTietHoaDonCombos), new Action<ChiTietHoaDonCombo>(this.detach_ChiTietHoaDonCombos));
 			this._ChiTietHoaDonDoAns = new EntitySet<ChiTietHoaDonDoAn>(new Action<ChiTietHoaDonDoAn>(this.attach_ChiTietHoaDonDoAns), new Action<ChiTietHoaDonDoAn>(this.detach_ChiTietHoaDonDoAns));
 			this._KhachHang = default(EntityRef<KhachHang>);
 			this._NhanVien = default(EntityRef<NhanVien>);
@@ -2795,6 +3148,19 @@ namespace DAL
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="HoaDonDoAn_ChiTietHoaDonCombo", Storage="_ChiTietHoaDonCombos", ThisKey="MaHDDoAn", OtherKey="MaHDDoAn")]
+		public EntitySet<ChiTietHoaDonCombo> ChiTietHoaDonCombos
+		{
+			get
+			{
+				return this._ChiTietHoaDonCombos;
+			}
+			set
+			{
+				this._ChiTietHoaDonCombos.Assign(value);
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="HoaDonDoAn_ChiTietHoaDonDoAn", Storage="_ChiTietHoaDonDoAns", ThisKey="MaHDDoAn", OtherKey="MaHDDoAn")]
 		public EntitySet<ChiTietHoaDonDoAn> ChiTietHoaDonDoAns
 		{
@@ -2896,6 +3262,18 @@ namespace DAL
 			}
 		}
 		
+		private void attach_ChiTietHoaDonCombos(ChiTietHoaDonCombo entity)
+		{
+			this.SendPropertyChanging();
+			entity.HoaDonDoAn = this;
+		}
+		
+		private void detach_ChiTietHoaDonCombos(ChiTietHoaDonCombo entity)
+		{
+			this.SendPropertyChanging();
+			entity.HoaDonDoAn = null;
+		}
+		
 		private void attach_ChiTietHoaDonDoAns(ChiTietHoaDonDoAn entity)
 		{
 			this.SendPropertyChanging();
@@ -2919,8 +3297,6 @@ namespace DAL
 		
 		private string _HDVID;
 		
-		private System.Nullable<int> _MaLichChieu;
-		
 		private System.Nullable<int> _MaKH;
 		
 		private System.Nullable<int> _MaNV;
@@ -2929,15 +3305,9 @@ namespace DAL
 		
 		private string _PhuongThucThanhToan;
 		
-		private System.Nullable<int> _MaCombo;
-		
 		private EntitySet<ChiTietHoaDonVe> _ChiTietHoaDonVes;
 		
-		private EntityRef<Combo> _Combo;
-		
 		private EntityRef<KhachHang> _KhachHang;
-		
-		private EntityRef<LichChieu> _LichChieu;
 		
 		private EntityRef<NhanVien> _NhanVien;
 		
@@ -2949,8 +3319,6 @@ namespace DAL
     partial void OnMaHDVeChanged();
     partial void OnHDVIDChanging(string value);
     partial void OnHDVIDChanged();
-    partial void OnMaLichChieuChanging(System.Nullable<int> value);
-    partial void OnMaLichChieuChanged();
     partial void OnMaKHChanging(System.Nullable<int> value);
     partial void OnMaKHChanged();
     partial void OnMaNVChanging(System.Nullable<int> value);
@@ -2959,16 +3327,12 @@ namespace DAL
     partial void OnNgayLapChanged();
     partial void OnPhuongThucThanhToanChanging(string value);
     partial void OnPhuongThucThanhToanChanged();
-    partial void OnMaComboChanging(System.Nullable<int> value);
-    partial void OnMaComboChanged();
     #endregion
 		
 		public HoaDonVe()
 		{
 			this._ChiTietHoaDonVes = new EntitySet<ChiTietHoaDonVe>(new Action<ChiTietHoaDonVe>(this.attach_ChiTietHoaDonVes), new Action<ChiTietHoaDonVe>(this.detach_ChiTietHoaDonVes));
-			this._Combo = default(EntityRef<Combo>);
 			this._KhachHang = default(EntityRef<KhachHang>);
-			this._LichChieu = default(EntityRef<LichChieu>);
 			this._NhanVien = default(EntityRef<NhanVien>);
 			OnCreated();
 		}
@@ -3009,30 +3373,6 @@ namespace DAL
 					this._HDVID = value;
 					this.SendPropertyChanged("HDVID");
 					this.OnHDVIDChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaLichChieu", DbType="Int")]
-		public System.Nullable<int> MaLichChieu
-		{
-			get
-			{
-				return this._MaLichChieu;
-			}
-			set
-			{
-				if ((this._MaLichChieu != value))
-				{
-					if (this._LichChieu.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnMaLichChieuChanging(value);
-					this.SendPropertyChanging();
-					this._MaLichChieu = value;
-					this.SendPropertyChanged("MaLichChieu");
-					this.OnMaLichChieuChanged();
 				}
 			}
 		}
@@ -3125,30 +3465,6 @@ namespace DAL
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaCombo", DbType="Int")]
-		public System.Nullable<int> MaCombo
-		{
-			get
-			{
-				return this._MaCombo;
-			}
-			set
-			{
-				if ((this._MaCombo != value))
-				{
-					if (this._Combo.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnMaComboChanging(value);
-					this.SendPropertyChanging();
-					this._MaCombo = value;
-					this.SendPropertyChanged("MaCombo");
-					this.OnMaComboChanged();
-				}
-			}
-		}
-		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="HoaDonVe_ChiTietHoaDonVe", Storage="_ChiTietHoaDonVes", ThisKey="MaHDVe", OtherKey="MaHDVe")]
 		public EntitySet<ChiTietHoaDonVe> ChiTietHoaDonVes
 		{
@@ -3159,40 +3475,6 @@ namespace DAL
 			set
 			{
 				this._ChiTietHoaDonVes.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Combo_HoaDonVe", Storage="_Combo", ThisKey="MaCombo", OtherKey="MaCombo", IsForeignKey=true)]
-		public Combo Combo
-		{
-			get
-			{
-				return this._Combo.Entity;
-			}
-			set
-			{
-				Combo previousValue = this._Combo.Entity;
-				if (((previousValue != value) 
-							|| (this._Combo.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._Combo.Entity = null;
-						previousValue.HoaDonVes.Remove(this);
-					}
-					this._Combo.Entity = value;
-					if ((value != null))
-					{
-						value.HoaDonVes.Add(this);
-						this._MaCombo = value.MaCombo;
-					}
-					else
-					{
-						this._MaCombo = default(Nullable<int>);
-					}
-					this.SendPropertyChanged("Combo");
-				}
 			}
 		}
 		
@@ -3226,40 +3508,6 @@ namespace DAL
 						this._MaKH = default(Nullable<int>);
 					}
 					this.SendPropertyChanged("KhachHang");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="LichChieu_HoaDonVe", Storage="_LichChieu", ThisKey="MaLichChieu", OtherKey="MaLichChieu", IsForeignKey=true)]
-		public LichChieu LichChieu
-		{
-			get
-			{
-				return this._LichChieu.Entity;
-			}
-			set
-			{
-				LichChieu previousValue = this._LichChieu.Entity;
-				if (((previousValue != value) 
-							|| (this._LichChieu.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._LichChieu.Entity = null;
-						previousValue.HoaDonVes.Remove(this);
-					}
-					this._LichChieu.Entity = value;
-					if ((value != null))
-					{
-						value.HoaDonVes.Add(this);
-						this._MaLichChieu = value.MaLichChieu;
-					}
-					else
-					{
-						this._MaLichChieu = default(Nullable<int>);
-					}
-					this.SendPropertyChanged("LichChieu");
 				}
 			}
 		}
@@ -3644,8 +3892,6 @@ namespace DAL
 		
 		private string _Email;
 		
-		private string _TRANGTHAI;
-		
 		private System.Nullable<int> _DiemTichLuy;
 		
 		private EntitySet<HoaDonDoAn> _HoaDonDoAns;
@@ -3668,8 +3914,6 @@ namespace DAL
     partial void OnDienThoaiChanged();
     partial void OnEmailChanging(string value);
     partial void OnEmailChanged();
-    partial void OnTRANGTHAIChanging(string value);
-    partial void OnTRANGTHAIChanged();
     partial void OnDiemTichLuyChanging(System.Nullable<int> value);
     partial void OnDiemTichLuyChanged();
     #endregion
@@ -3801,26 +4045,6 @@ namespace DAL
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TRANGTHAI", DbType="NVarChar(10)")]
-		public string TRANGTHAI
-		{
-			get
-			{
-				return this._TRANGTHAI;
-			}
-			set
-			{
-				if ((this._TRANGTHAI != value))
-				{
-					this.OnTRANGTHAIChanging(value);
-					this.SendPropertyChanging();
-					this._TRANGTHAI = value;
-					this.SendPropertyChanged("TRANGTHAI");
-					this.OnTRANGTHAIChanged();
-				}
-			}
-		}
-		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DiemTichLuy", DbType="Int")]
 		public System.Nullable<int> DiemTichLuy
 		{
@@ -3922,15 +4146,11 @@ namespace DAL
 		
 		private string _KID;
 		
-		private int _MaRap;
-		
 		private int _MaHang;
 		
 		private int _SoLuongTon;
 		
 		private EntityRef<MatHang> _MatHang;
-		
-		private EntityRef<Rap> _Rap;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -3940,8 +4160,6 @@ namespace DAL
     partial void OnMaKhoChanged();
     partial void OnKIDChanging(string value);
     partial void OnKIDChanged();
-    partial void OnMaRapChanging(int value);
-    partial void OnMaRapChanged();
     partial void OnMaHangChanging(int value);
     partial void OnMaHangChanged();
     partial void OnSoLuongTonChanging(int value);
@@ -3951,7 +4169,6 @@ namespace DAL
 		public Kho()
 		{
 			this._MatHang = default(EntityRef<MatHang>);
-			this._Rap = default(EntityRef<Rap>);
 			OnCreated();
 		}
 		
@@ -3991,30 +4208,6 @@ namespace DAL
 					this._KID = value;
 					this.SendPropertyChanged("KID");
 					this.OnKIDChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaRap", DbType="Int NOT NULL")]
-		public int MaRap
-		{
-			get
-			{
-				return this._MaRap;
-			}
-			set
-			{
-				if ((this._MaRap != value))
-				{
-					if (this._Rap.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnMaRapChanging(value);
-					this.SendPropertyChanging();
-					this._MaRap = value;
-					this.SendPropertyChanged("MaRap");
-					this.OnMaRapChanged();
 				}
 			}
 		}
@@ -4093,40 +4286,6 @@ namespace DAL
 						this._MaHang = default(int);
 					}
 					this.SendPropertyChanged("MatHang");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Rap_Kho", Storage="_Rap", ThisKey="MaRap", OtherKey="MaRap", IsForeignKey=true)]
-		public Rap Rap
-		{
-			get
-			{
-				return this._Rap.Entity;
-			}
-			set
-			{
-				Rap previousValue = this._Rap.Entity;
-				if (((previousValue != value) 
-							|| (this._Rap.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._Rap.Entity = null;
-						previousValue.Khos.Remove(this);
-					}
-					this._Rap.Entity = value;
-					if ((value != null))
-					{
-						value.Khos.Add(this);
-						this._MaRap = value.MaRap;
-					}
-					else
-					{
-						this._MaRap = default(int);
-					}
-					this.SendPropertyChanged("Rap");
 				}
 			}
 		}
@@ -4578,7 +4737,7 @@ namespace DAL
 		
 		private System.Nullable<decimal> _GiaVe;
 		
-		private EntitySet<HoaDonVe> _HoaDonVes;
+		private EntitySet<ChiTietHoaDonVe> _ChiTietHoaDonVes;
 		
 		private EntityRef<Phim> _Phim;
 		
@@ -4610,7 +4769,7 @@ namespace DAL
 		
 		public LichChieu()
 		{
-			this._HoaDonVes = new EntitySet<HoaDonVe>(new Action<HoaDonVe>(this.attach_HoaDonVes), new Action<HoaDonVe>(this.detach_HoaDonVes));
+			this._ChiTietHoaDonVes = new EntitySet<ChiTietHoaDonVe>(new Action<ChiTietHoaDonVe>(this.attach_ChiTietHoaDonVes), new Action<ChiTietHoaDonVe>(this.detach_ChiTietHoaDonVes));
 			this._Phim = default(EntityRef<Phim>);
 			this._PhongChieu = default(EntityRef<PhongChieu>);
 			OnCreated();
@@ -4804,16 +4963,16 @@ namespace DAL
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="LichChieu_HoaDonVe", Storage="_HoaDonVes", ThisKey="MaLichChieu", OtherKey="MaLichChieu")]
-		public EntitySet<HoaDonVe> HoaDonVes
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="LichChieu_ChiTietHoaDonVe", Storage="_ChiTietHoaDonVes", ThisKey="MaLichChieu", OtherKey="MaLichChieu")]
+		public EntitySet<ChiTietHoaDonVe> ChiTietHoaDonVes
 		{
 			get
 			{
-				return this._HoaDonVes;
+				return this._ChiTietHoaDonVes;
 			}
 			set
 			{
-				this._HoaDonVes.Assign(value);
+				this._ChiTietHoaDonVes.Assign(value);
 			}
 		}
 		
@@ -4905,13 +5064,13 @@ namespace DAL
 			}
 		}
 		
-		private void attach_HoaDonVes(HoaDonVe entity)
+		private void attach_ChiTietHoaDonVes(ChiTietHoaDonVe entity)
 		{
 			this.SendPropertyChanging();
 			entity.LichChieu = this;
 		}
 		
-		private void detach_HoaDonVes(HoaDonVe entity)
+		private void detach_ChiTietHoaDonVes(ChiTietHoaDonVe entity)
 		{
 			this.SendPropertyChanging();
 			entity.LichChieu = null;
@@ -4932,7 +5091,9 @@ namespace DAL
 		
 		private string _LoaiHang;
 		
-		private string _DonVi;
+		private string _DonViNhap;
+		
+		private string _DonViBan;
 		
 		private decimal _GiaNhap;
 		
@@ -4941,8 +5102,6 @@ namespace DAL
 		private string _GhiChu;
 		
 		private string _HinhAnh;
-		
-		private int _TrangThai;
 		
 		private EntitySet<ChiTietCombo> _ChiTietCombos;
 		
@@ -4964,8 +5123,10 @@ namespace DAL
     partial void OnTenHangChanged();
     partial void OnLoaiHangChanging(string value);
     partial void OnLoaiHangChanged();
-    partial void OnDonViChanging(string value);
-    partial void OnDonViChanged();
+    partial void OnDonViNhapChanging(string value);
+    partial void OnDonViNhapChanged();
+    partial void OnDonViBanChanging(string value);
+    partial void OnDonViBanChanged();
     partial void OnGiaNhapChanging(decimal value);
     partial void OnGiaNhapChanged();
     partial void OnGiaBanChanging(decimal value);
@@ -4974,8 +5135,6 @@ namespace DAL
     partial void OnGhiChuChanged();
     partial void OnHinhAnhChanging(string value);
     partial void OnHinhAnhChanged();
-    partial void OnTrangThaiChanging(int value);
-    partial void OnTrangThaiChanged();
     #endregion
 		
 		public MatHang()
@@ -5067,22 +5226,42 @@ namespace DAL
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DonVi", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string DonVi
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DonViNhap", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string DonViNhap
 		{
 			get
 			{
-				return this._DonVi;
+				return this._DonViNhap;
 			}
 			set
 			{
-				if ((this._DonVi != value))
+				if ((this._DonViNhap != value))
 				{
-					this.OnDonViChanging(value);
+					this.OnDonViNhapChanging(value);
 					this.SendPropertyChanging();
-					this._DonVi = value;
-					this.SendPropertyChanged("DonVi");
-					this.OnDonViChanged();
+					this._DonViNhap = value;
+					this.SendPropertyChanged("DonViNhap");
+					this.OnDonViNhapChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DonViBan", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string DonViBan
+		{
+			get
+			{
+				return this._DonViBan;
+			}
+			set
+			{
+				if ((this._DonViBan != value))
+				{
+					this.OnDonViBanChanging(value);
+					this.SendPropertyChanging();
+					this._DonViBan = value;
+					this.SendPropertyChanged("DonViBan");
+					this.OnDonViBanChanged();
 				}
 			}
 		}
@@ -5163,26 +5342,6 @@ namespace DAL
 					this._HinhAnh = value;
 					this.SendPropertyChanged("HinhAnh");
 					this.OnHinhAnhChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TrangThai", DbType="Int NOT NULL")]
-		public int TrangThai
-		{
-			get
-			{
-				return this._TrangThai;
-			}
-			set
-			{
-				if ((this._TrangThai != value))
-				{
-					this.OnTrangThaiChanging(value);
-					this.SendPropertyChanging();
-					this._TrangThai = value;
-					this.SendPropertyChanged("TrangThai");
-					this.OnTrangThaiChanged();
 				}
 			}
 		}
@@ -6423,8 +6582,6 @@ namespace DAL
 		
 		private System.Nullable<int> _MaNV;
 		
-		private string _TrangThai;
-		
 		private EntitySet<ChiTietPhieuNhap> _ChiTietPhieuNhaps;
 		
 		private EntityRef<NhaCungCap> _NhaCungCap;
@@ -6445,8 +6602,6 @@ namespace DAL
     partial void OnMaNCCChanged();
     partial void OnMaNVChanging(System.Nullable<int> value);
     partial void OnMaNVChanged();
-    partial void OnTrangThaiChanging(string value);
-    partial void OnTrangThaiChanged();
     #endregion
 		
 		public PhieuNhap()
@@ -6561,26 +6716,6 @@ namespace DAL
 					this._MaNV = value;
 					this.SendPropertyChanged("MaNV");
 					this.OnMaNVChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TrangThai", DbType="NVarChar(10)")]
-		public string TrangThai
-		{
-			get
-			{
-				return this._TrangThai;
-			}
-			set
-			{
-				if ((this._TrangThai != value))
-				{
-					this.OnTrangThaiChanging(value);
-					this.SendPropertyChanging();
-					this._TrangThai = value;
-					this.SendPropertyChanged("TrangThai");
-					this.OnTrangThaiChanged();
 				}
 			}
 		}
@@ -6717,9 +6852,7 @@ namespace DAL
 		
 		private string _HinhAnh;
 		
-		private string _DaoDien;
-		
-		private string _DienVien;
+		private string _MoTa;
 		
 		private EntitySet<GiayPhepPhatHanh> _GiayPhepPhatHanhs;
 		
@@ -6747,10 +6880,8 @@ namespace DAL
     partial void OnTrangThaiChanged();
     partial void OnHinhAnhChanging(string value);
     partial void OnHinhAnhChanged();
-    partial void OnDaoDienChanging(string value);
-    partial void OnDaoDienChanged();
-    partial void OnDienVienChanging(string value);
-    partial void OnDienVienChanged();
+    partial void OnMoTaChanging(string value);
+    partial void OnMoTaChanged();
     #endregion
 		
 		public Phim()
@@ -6883,42 +7014,22 @@ namespace DAL
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DaoDien", DbType="NVarChar(100)")]
-		public string DaoDien
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MoTa", DbType="NVarChar(500)")]
+		public string MoTa
 		{
 			get
 			{
-				return this._DaoDien;
+				return this._MoTa;
 			}
 			set
 			{
-				if ((this._DaoDien != value))
+				if ((this._MoTa != value))
 				{
-					this.OnDaoDienChanging(value);
+					this.OnMoTaChanging(value);
 					this.SendPropertyChanging();
-					this._DaoDien = value;
-					this.SendPropertyChanged("DaoDien");
-					this.OnDaoDienChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DienVien", DbType="NVarChar(255)")]
-		public string DienVien
-		{
-			get
-			{
-				return this._DienVien;
-			}
-			set
-			{
-				if ((this._DienVien != value))
-				{
-					this.OnDienVienChanging(value);
-					this.SendPropertyChanging();
-					this._DienVien = value;
-					this.SendPropertyChanged("DienVien");
-					this.OnDienVienChanged();
+					this._MoTa = value;
+					this.SendPropertyChanged("MoTa");
+					this.OnMoTaChanged();
 				}
 			}
 		}
@@ -7249,7 +7360,7 @@ namespace DAL
 		
 		private string _TenPhong;
 		
-		private System.Nullable<int> _SucChua;
+		private System.Nullable<int> _SuaChua;
 		
 		private System.Nullable<int> _MaRap;
 		
@@ -7269,8 +7380,8 @@ namespace DAL
     partial void OnPCIDChanged();
     partial void OnTenPhongChanging(string value);
     partial void OnTenPhongChanged();
-    partial void OnSucChuaChanging(System.Nullable<int> value);
-    partial void OnSucChuaChanged();
+    partial void OnSuaChuaChanging(System.Nullable<int> value);
+    partial void OnSuaChuaChanged();
     partial void OnMaRapChanging(System.Nullable<int> value);
     partial void OnMaRapChanged();
     #endregion
@@ -7343,22 +7454,22 @@ namespace DAL
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SucChua", DbType="Int")]
-		public System.Nullable<int> SucChua
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SuaChua", DbType="Int")]
+		public System.Nullable<int> SuaChua
 		{
 			get
 			{
-				return this._SucChua;
+				return this._SuaChua;
 			}
 			set
 			{
-				if ((this._SucChua != value))
+				if ((this._SuaChua != value))
 				{
-					this.OnSucChuaChanging(value);
+					this.OnSuaChuaChanging(value);
 					this.SendPropertyChanging();
-					this._SucChua = value;
-					this.SendPropertyChanged("SucChua");
-					this.OnSucChuaChanged();
+					this._SuaChua = value;
+					this.SendPropertyChanged("SuaChua");
+					this.OnSuaChuaChanged();
 				}
 			}
 		}
@@ -7508,8 +7619,6 @@ namespace DAL
 		
 		private string _DienThoai;
 		
-		private EntitySet<Kho> _Khos;
-		
 		private EntitySet<NhanVien> _NhanViens;
 		
 		private EntitySet<PhanPhoiPhim> _PhanPhoiPhims;
@@ -7534,7 +7643,6 @@ namespace DAL
 		
 		public Rap()
 		{
-			this._Khos = new EntitySet<Kho>(new Action<Kho>(this.attach_Khos), new Action<Kho>(this.detach_Khos));
 			this._NhanViens = new EntitySet<NhanVien>(new Action<NhanVien>(this.attach_NhanViens), new Action<NhanVien>(this.detach_NhanViens));
 			this._PhanPhoiPhims = new EntitySet<PhanPhoiPhim>(new Action<PhanPhoiPhim>(this.attach_PhanPhoiPhims), new Action<PhanPhoiPhim>(this.detach_PhanPhoiPhims));
 			this._PhongChieus = new EntitySet<PhongChieu>(new Action<PhongChieu>(this.attach_PhongChieus), new Action<PhongChieu>(this.detach_PhongChieus));
@@ -7641,19 +7749,6 @@ namespace DAL
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Rap_Kho", Storage="_Khos", ThisKey="MaRap", OtherKey="MaRap")]
-		public EntitySet<Kho> Khos
-		{
-			get
-			{
-				return this._Khos;
-			}
-			set
-			{
-				this._Khos.Assign(value);
-			}
-		}
-		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Rap_NhanVien", Storage="_NhanViens", ThisKey="MaRap", OtherKey="MaRap")]
 		public EntitySet<NhanVien> NhanViens
 		{
@@ -7711,18 +7806,6 @@ namespace DAL
 			{
 				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
 			}
-		}
-		
-		private void attach_Khos(Kho entity)
-		{
-			this.SendPropertyChanging();
-			entity.Rap = this;
-		}
-		
-		private void detach_Khos(Kho entity)
-		{
-			this.SendPropertyChanging();
-			entity.Rap = null;
 		}
 		
 		private void attach_NhanViens(NhanVien entity)
@@ -7927,794 +8010,6 @@ namespace DAL
 				if ((this._TenNPP != value))
 				{
 					this._TenNPP = value;
-				}
-			}
-		}
-	}
-	
-	public partial class sp_LayDanhSachKhoTheoRapResult
-	{
-		
-		private int _MaKho;
-		
-		private string _KID;
-		
-		private int _MaRap;
-		
-		private string _TenRap;
-		
-		private int _MaHang;
-		
-		private string _TenHang;
-		
-		private decimal _GiaBan;
-		
-		private int _SoLuongTon;
-		
-		public sp_LayDanhSachKhoTheoRapResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaKho", DbType="Int NOT NULL")]
-		public int MaKho
-		{
-			get
-			{
-				return this._MaKho;
-			}
-			set
-			{
-				if ((this._MaKho != value))
-				{
-					this._MaKho = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_KID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string KID
-		{
-			get
-			{
-				return this._KID;
-			}
-			set
-			{
-				if ((this._KID != value))
-				{
-					this._KID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaRap", DbType="Int NOT NULL")]
-		public int MaRap
-		{
-			get
-			{
-				return this._MaRap;
-			}
-			set
-			{
-				if ((this._MaRap != value))
-				{
-					this._MaRap = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TenRap", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
-		public string TenRap
-		{
-			get
-			{
-				return this._TenRap;
-			}
-			set
-			{
-				if ((this._TenRap != value))
-				{
-					this._TenRap = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaHang", DbType="Int NOT NULL")]
-		public int MaHang
-		{
-			get
-			{
-				return this._MaHang;
-			}
-			set
-			{
-				if ((this._MaHang != value))
-				{
-					this._MaHang = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TenHang", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
-		public string TenHang
-		{
-			get
-			{
-				return this._TenHang;
-			}
-			set
-			{
-				if ((this._TenHang != value))
-				{
-					this._TenHang = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_GiaBan", DbType="Decimal(18,0) NOT NULL")]
-		public decimal GiaBan
-		{
-			get
-			{
-				return this._GiaBan;
-			}
-			set
-			{
-				if ((this._GiaBan != value))
-				{
-					this._GiaBan = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SoLuongTon", DbType="Int NOT NULL")]
-		public int SoLuongTon
-		{
-			get
-			{
-				return this._SoLuongTon;
-			}
-			set
-			{
-				if ((this._SoLuongTon != value))
-				{
-					this._SoLuongTon = value;
-				}
-			}
-		}
-	}
-	
-	public partial class sp_LayLichChieuTheoPhimResult
-	{
-		
-		private int _MaLichChieu;
-		
-		private string _LCID;
-		
-		private System.Nullable<int> _MaPhim;
-		
-		private string _TenPhim;
-		
-		private System.Nullable<System.DateTime> _NgayChieu;
-		
-		private System.Nullable<System.DateTime> _GioBatDau;
-		
-		private System.Nullable<System.DateTime> _GioKetThuc;
-		
-		private string _TrangThai;
-		
-		private System.Nullable<decimal> _GiaVe;
-		
-		private int _MaPhong;
-		
-		private string _TenPhong;
-		
-		private int _MaRap;
-		
-		private string _TenRap;
-		
-		public sp_LayLichChieuTheoPhimResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaLichChieu", DbType="Int NOT NULL")]
-		public int MaLichChieu
-		{
-			get
-			{
-				return this._MaLichChieu;
-			}
-			set
-			{
-				if ((this._MaLichChieu != value))
-				{
-					this._MaLichChieu = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LCID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string LCID
-		{
-			get
-			{
-				return this._LCID;
-			}
-			set
-			{
-				if ((this._LCID != value))
-				{
-					this._LCID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaPhim", DbType="Int")]
-		public System.Nullable<int> MaPhim
-		{
-			get
-			{
-				return this._MaPhim;
-			}
-			set
-			{
-				if ((this._MaPhim != value))
-				{
-					this._MaPhim = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TenPhim", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
-		public string TenPhim
-		{
-			get
-			{
-				return this._TenPhim;
-			}
-			set
-			{
-				if ((this._TenPhim != value))
-				{
-					this._TenPhim = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NgayChieu", DbType="DateTime")]
-		public System.Nullable<System.DateTime> NgayChieu
-		{
-			get
-			{
-				return this._NgayChieu;
-			}
-			set
-			{
-				if ((this._NgayChieu != value))
-				{
-					this._NgayChieu = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_GioBatDau", DbType="DateTime")]
-		public System.Nullable<System.DateTime> GioBatDau
-		{
-			get
-			{
-				return this._GioBatDau;
-			}
-			set
-			{
-				if ((this._GioBatDau != value))
-				{
-					this._GioBatDau = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_GioKetThuc", DbType="DateTime")]
-		public System.Nullable<System.DateTime> GioKetThuc
-		{
-			get
-			{
-				return this._GioKetThuc;
-			}
-			set
-			{
-				if ((this._GioKetThuc != value))
-				{
-					this._GioKetThuc = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TrangThai", DbType="NVarChar(50)")]
-		public string TrangThai
-		{
-			get
-			{
-				return this._TrangThai;
-			}
-			set
-			{
-				if ((this._TrangThai != value))
-				{
-					this._TrangThai = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_GiaVe", DbType="Decimal(18,0)")]
-		public System.Nullable<decimal> GiaVe
-		{
-			get
-			{
-				return this._GiaVe;
-			}
-			set
-			{
-				if ((this._GiaVe != value))
-				{
-					this._GiaVe = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaPhong", DbType="Int NOT NULL")]
-		public int MaPhong
-		{
-			get
-			{
-				return this._MaPhong;
-			}
-			set
-			{
-				if ((this._MaPhong != value))
-				{
-					this._MaPhong = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TenPhong", DbType="NVarChar(50)")]
-		public string TenPhong
-		{
-			get
-			{
-				return this._TenPhong;
-			}
-			set
-			{
-				if ((this._TenPhong != value))
-				{
-					this._TenPhong = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaRap", DbType="Int NOT NULL")]
-		public int MaRap
-		{
-			get
-			{
-				return this._MaRap;
-			}
-			set
-			{
-				if ((this._MaRap != value))
-				{
-					this._MaRap = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TenRap", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
-		public string TenRap
-		{
-			get
-			{
-				return this._TenRap;
-			}
-			set
-			{
-				if ((this._TenRap != value))
-				{
-					this._TenRap = value;
-				}
-			}
-		}
-	}
-	
-	public partial class sp_LayLichChieuTheoPhim_TheoNgayResult
-	{
-		
-		private int _MaLichChieu;
-		
-		private string _LCID;
-		
-		private System.Nullable<int> _MaPhim;
-		
-		private string _TenPhim;
-		
-		private System.Nullable<System.DateTime> _NgayChieu;
-		
-		private System.Nullable<System.DateTime> _GioBatDau;
-		
-		private System.Nullable<System.DateTime> _GioKetThuc;
-		
-		private string _TrangThai;
-		
-		private System.Nullable<decimal> _GiaVe;
-		
-		private int _MaPhong;
-		
-		private string _TenPhong;
-		
-		private int _MaRap;
-		
-		private string _TenRap;
-		
-		public sp_LayLichChieuTheoPhim_TheoNgayResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaLichChieu", DbType="Int NOT NULL")]
-		public int MaLichChieu
-		{
-			get
-			{
-				return this._MaLichChieu;
-			}
-			set
-			{
-				if ((this._MaLichChieu != value))
-				{
-					this._MaLichChieu = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LCID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string LCID
-		{
-			get
-			{
-				return this._LCID;
-			}
-			set
-			{
-				if ((this._LCID != value))
-				{
-					this._LCID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaPhim", DbType="Int")]
-		public System.Nullable<int> MaPhim
-		{
-			get
-			{
-				return this._MaPhim;
-			}
-			set
-			{
-				if ((this._MaPhim != value))
-				{
-					this._MaPhim = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TenPhim", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
-		public string TenPhim
-		{
-			get
-			{
-				return this._TenPhim;
-			}
-			set
-			{
-				if ((this._TenPhim != value))
-				{
-					this._TenPhim = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NgayChieu", DbType="DateTime")]
-		public System.Nullable<System.DateTime> NgayChieu
-		{
-			get
-			{
-				return this._NgayChieu;
-			}
-			set
-			{
-				if ((this._NgayChieu != value))
-				{
-					this._NgayChieu = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_GioBatDau", DbType="DateTime")]
-		public System.Nullable<System.DateTime> GioBatDau
-		{
-			get
-			{
-				return this._GioBatDau;
-			}
-			set
-			{
-				if ((this._GioBatDau != value))
-				{
-					this._GioBatDau = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_GioKetThuc", DbType="DateTime")]
-		public System.Nullable<System.DateTime> GioKetThuc
-		{
-			get
-			{
-				return this._GioKetThuc;
-			}
-			set
-			{
-				if ((this._GioKetThuc != value))
-				{
-					this._GioKetThuc = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TrangThai", DbType="NVarChar(50)")]
-		public string TrangThai
-		{
-			get
-			{
-				return this._TrangThai;
-			}
-			set
-			{
-				if ((this._TrangThai != value))
-				{
-					this._TrangThai = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_GiaVe", DbType="Decimal(18,0)")]
-		public System.Nullable<decimal> GiaVe
-		{
-			get
-			{
-				return this._GiaVe;
-			}
-			set
-			{
-				if ((this._GiaVe != value))
-				{
-					this._GiaVe = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaPhong", DbType="Int NOT NULL")]
-		public int MaPhong
-		{
-			get
-			{
-				return this._MaPhong;
-			}
-			set
-			{
-				if ((this._MaPhong != value))
-				{
-					this._MaPhong = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TenPhong", DbType="NVarChar(50)")]
-		public string TenPhong
-		{
-			get
-			{
-				return this._TenPhong;
-			}
-			set
-			{
-				if ((this._TenPhong != value))
-				{
-					this._TenPhong = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaRap", DbType="Int NOT NULL")]
-		public int MaRap
-		{
-			get
-			{
-				return this._MaRap;
-			}
-			set
-			{
-				if ((this._MaRap != value))
-				{
-					this._MaRap = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TenRap", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
-		public string TenRap
-		{
-			get
-			{
-				return this._TenRap;
-			}
-			set
-			{
-				if ((this._TenRap != value))
-				{
-					this._TenRap = value;
-				}
-			}
-		}
-	}
-	
-	public partial class sp_TimKiemKhoResult
-	{
-		
-		private int _MaKho;
-		
-		private string _KID;
-		
-		private int _MaRap;
-		
-		private string _TenRap;
-		
-		private int _MaHang;
-		
-		private string _TenHang;
-		
-		private decimal _GiaBan;
-		
-		private int _SoLuongTon;
-		
-		public sp_TimKiemKhoResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaKho", DbType="Int NOT NULL")]
-		public int MaKho
-		{
-			get
-			{
-				return this._MaKho;
-			}
-			set
-			{
-				if ((this._MaKho != value))
-				{
-					this._MaKho = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_KID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string KID
-		{
-			get
-			{
-				return this._KID;
-			}
-			set
-			{
-				if ((this._KID != value))
-				{
-					this._KID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaRap", DbType="Int NOT NULL")]
-		public int MaRap
-		{
-			get
-			{
-				return this._MaRap;
-			}
-			set
-			{
-				if ((this._MaRap != value))
-				{
-					this._MaRap = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TenRap", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
-		public string TenRap
-		{
-			get
-			{
-				return this._TenRap;
-			}
-			set
-			{
-				if ((this._TenRap != value))
-				{
-					this._TenRap = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaHang", DbType="Int NOT NULL")]
-		public int MaHang
-		{
-			get
-			{
-				return this._MaHang;
-			}
-			set
-			{
-				if ((this._MaHang != value))
-				{
-					this._MaHang = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TenHang", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
-		public string TenHang
-		{
-			get
-			{
-				return this._TenHang;
-			}
-			set
-			{
-				if ((this._TenHang != value))
-				{
-					this._TenHang = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_GiaBan", DbType="Decimal(18,0) NOT NULL")]
-		public decimal GiaBan
-		{
-			get
-			{
-				return this._GiaBan;
-			}
-			set
-			{
-				if ((this._GiaBan != value))
-				{
-					this._GiaBan = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SoLuongTon", DbType="Int NOT NULL")]
-		public int SoLuongTon
-		{
-			get
-			{
-				return this._SoLuongTon;
-			}
-			set
-			{
-				if ((this._SoLuongTon != value))
-				{
-					this._SoLuongTon = value;
 				}
 			}
 		}

@@ -269,8 +269,7 @@ namespace Cinema_Chains
             btnThem.BackColor = Color.Gainsboro;
             btnThem.Enabled = true;
             btnSua.Enabled = true;
-            txtDaoDien.Clear();
-            txtDienVien.Clear();
+            txtMoTa.Clear();
 
             for (int i = 0; i < CheckLBTheLoai.Items.Count; i++)
                 CheckLBTheLoai.SetItemChecked(i, false);
@@ -284,8 +283,7 @@ namespace Cinema_Chains
             txtThoiLuong.Enabled = enable;
             CheckLBTheLoai.Enabled = enable;
             btnChonAnh.Enabled = enable;
-            txtDaoDien.Enabled = enable;
-            txtDienVien.Enabled = enable;
+            txtMoTa.Enabled = enable;
         }
 
 
@@ -318,8 +316,7 @@ namespace Cinema_Chains
                 txtTenPhim.Text = row.Cells["TenPhim"].Value.ToString();
                 txtThoiLuong.Text = row.Cells["ThoiLuong"].Value.ToString();
                 txtHinhAnh.Text = row.Cells["HinhAnh"].Value.ToString();
-                txtDaoDien.Text = row.Cells["DaoDien"].Value.ToString();
-                txtDienVien.Text = row.Cells["DienVien"].Value.ToString();
+                    txtMoTa.Text = row.Cells["MoTa"].Value.ToString();
 
 
 
@@ -433,24 +430,15 @@ namespace Cinema_Chains
             if (string.IsNullOrWhiteSpace(txtHinhAnh.Text))
                 loi.Add("Vui lòng chọn hình ảnh cho phim!");
 
-            //kiểm tra đạo diễn
-            if (string.IsNullOrWhiteSpace(txtDaoDien.Text))
-                loi.Add("Vui lòng nhập tên đạo diễn!");
-            //kiểm tra giới hạn chữ trong text
-            else if (txtDaoDien.Text.Length > 100)
-                loi.Add("Tên đạo diễn không được vượt quá 100 ký tự!");
-            //chứa chữ, dấu cách, dấu phẩy, dấu chấm, dấu gạch nối hoặc dấu nháy
-            else if (Regex.IsMatch(txtDaoDien.Text, @"^[\p{L}\s\.\-',]+$"))
-                loi.Add("Tên đạo diễn phải có ít nhất một chữ cái!");
-            //kiểm tra diễn viên
-            if (string.IsNullOrWhiteSpace(txtDienVien.Text))
-                loi.Add("Vui lòng nhập tên diễn viên!");
-            //kiểm tra giới hạn chữ trong text
-            else if (txtDienVien.Text.Length > 100)
-                loi.Add("Tên diễn viên không được vượt quá 255 ký tự!");
-            //chứa chữ, dấu cách, dấu phẩy, dấu chấm, dấu gạch nối hoặc dấu nháy
-            else if (Regex.IsMatch(txtDienVien.Text, @"^[\p{L}\s\.\-',]+$"))
-                loi.Add("Tên diễn viên phải có ít nhất một chữ cái!");
+            if (txtMoTa.Text.Length > 255)
+            {
+                loi.Add("Mô tả không được vượt quá 255 ký tự.");
+            }
+
+            if (Regex.IsMatch(txtMoTa.Text, @"^[\d\s\p{P}]+$"))
+            {
+                loi.Add("Mô tả phải có ít nhất một chữ cái.");
+            }
 
             if (loi.Count > 0)
             {
@@ -505,8 +493,7 @@ namespace Cinema_Chains
                 TenPhim = tenPhimChuan,
                 ThoiLuong = int.Parse(txtThoiLuong.Text),
                 HinhAnh = txtHinhAnh.Text,
-                DaoDien = txtDaoDien.Text,
-                DienVien = txtDienVien.Text
+                MoTa = txtMoTa.Text
             };
 
             bool kq = false;

@@ -41,8 +41,9 @@
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.txt_lichChieuID = new System.Windows.Forms.TextBox();
             this.label5 = new System.Windows.Forms.Label();
-            this.txtTrangThai = new System.Windows.Forms.TextBox();
+            this.label7 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
             this.btnThem = new System.Windows.Forms.Button();
             this.btnXoa = new System.Windows.Forms.Button();
@@ -50,6 +51,7 @@
             this.btnXacNhan = new System.Windows.Forms.Button();
             this.btnSua = new System.Windows.Forms.Button();
             this.dgvLichChieu = new System.Windows.Forms.DataGridView();
+            this.cboTrangThai = new System.Windows.Forms.ComboBox();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvLichChieu)).BeginInit();
             this.SuspendLayout();
@@ -60,9 +62,10 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dtpGioKetThuc.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpGioKetThuc.Format = System.Windows.Forms.DateTimePickerFormat.Time;
-            this.dtpGioKetThuc.Location = new System.Drawing.Point(264, 220);
+            this.dtpGioKetThuc.Location = new System.Drawing.Point(264, 231);
             this.dtpGioKetThuc.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dtpGioKetThuc.Name = "dtpGioKetThuc";
+            this.dtpGioKetThuc.ShowUpDown = true;
             this.dtpGioKetThuc.Size = new System.Drawing.Size(380, 36);
             this.dtpGioKetThuc.TabIndex = 31;
             // 
@@ -72,9 +75,10 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dtpGioBatDau.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpGioBatDau.Format = System.Windows.Forms.DateTimePickerFormat.Time;
-            this.dtpGioBatDau.Location = new System.Drawing.Point(264, 175);
+            this.dtpGioBatDau.Location = new System.Drawing.Point(264, 186);
             this.dtpGioBatDau.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dtpGioBatDau.Name = "dtpGioBatDau";
+            this.dtpGioBatDau.ShowUpDown = true;
             this.dtpGioBatDau.Size = new System.Drawing.Size(380, 36);
             this.dtpGioBatDau.TabIndex = 31;
             // 
@@ -84,7 +88,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dtpNgayChieu.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpNgayChieu.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpNgayChieu.Location = new System.Drawing.Point(264, 129);
+            this.dtpNgayChieu.Location = new System.Drawing.Point(264, 140);
             this.dtpNgayChieu.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dtpNgayChieu.Name = "dtpNgayChieu";
             this.dtpNgayChieu.Size = new System.Drawing.Size(380, 36);
@@ -97,7 +101,7 @@
             this.cboPhong.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboPhong.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboPhong.FormattingEnabled = true;
-            this.cboPhong.Location = new System.Drawing.Point(264, 84);
+            this.cboPhong.Location = new System.Drawing.Point(264, 50);
             this.cboPhong.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cboPhong.Name = "cboPhong";
             this.cboPhong.Size = new System.Drawing.Size(380, 37);
@@ -110,7 +114,7 @@
             this.cboPhim.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboPhim.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboPhim.FormattingEnabled = true;
-            this.cboPhim.Location = new System.Drawing.Point(264, 38);
+            this.cboPhim.Location = new System.Drawing.Point(264, 4);
             this.cboPhim.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cboPhim.Name = "cboPhim";
             this.cboPhim.Size = new System.Drawing.Size(380, 37);
@@ -120,7 +124,7 @@
             // 
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.Location = new System.Drawing.Point(44, 135);
+            this.label8.Location = new System.Drawing.Point(44, 146);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(147, 29);
             this.label8.TabIndex = 29;
@@ -131,7 +135,7 @@
             this.txtGiaVe.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtGiaVe.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtGiaVe.Location = new System.Drawing.Point(264, 313);
+            this.txtGiaVe.Location = new System.Drawing.Point(264, 324);
             this.txtGiaVe.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtGiaVe.Name = "txtGiaVe";
             this.txtGiaVe.Size = new System.Drawing.Size(380, 36);
@@ -141,7 +145,7 @@
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(45, 313);
+            this.label6.Location = new System.Drawing.Point(45, 324);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(93, 29);
             this.label6.TabIndex = 27;
@@ -151,7 +155,7 @@
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(44, 226);
+            this.label4.Location = new System.Drawing.Point(44, 237);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(155, 29);
             this.label4.TabIndex = 26;
@@ -161,7 +165,7 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(44, 181);
+            this.label3.Location = new System.Drawing.Point(44, 192);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(150, 29);
             this.label3.TabIndex = 24;
@@ -171,7 +175,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(44, 87);
+            this.label2.Location = new System.Drawing.Point(44, 53);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(93, 29);
             this.label2.TabIndex = 22;
@@ -181,7 +185,7 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(44, 42);
+            this.label1.Location = new System.Drawing.Point(44, 8);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(79, 29);
             this.label1.TabIndex = 20;
@@ -193,11 +197,12 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
             this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel1.Controls.Add(this.cboTrangThai);
+            this.panel1.Controls.Add(this.txt_lichChieuID);
             this.panel1.Controls.Add(this.cboPhim);
             this.panel1.Controls.Add(this.label1);
             this.panel1.Controls.Add(this.label5);
             this.panel1.Controls.Add(this.label6);
-            this.panel1.Controls.Add(this.txtTrangThai);
             this.panel1.Controls.Add(this.txtGiaVe);
             this.panel1.Controls.Add(this.dtpGioKetThuc);
             this.panel1.Controls.Add(this.cboPhong);
@@ -206,6 +211,7 @@
             this.panel1.Controls.Add(this.label2);
             this.panel1.Controls.Add(this.dtpNgayChieu);
             this.panel1.Controls.Add(this.label3);
+            this.panel1.Controls.Add(this.label7);
             this.panel1.Controls.Add(this.label8);
             this.panel1.Location = new System.Drawing.Point(13, 63);
             this.panel1.Margin = new System.Windows.Forms.Padding(4);
@@ -213,26 +219,36 @@
             this.panel1.Size = new System.Drawing.Size(701, 369);
             this.panel1.TabIndex = 32;
             // 
+            // txt_lichChieuID
+            // 
+            this.txt_lichChieuID.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.txt_lichChieuID.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txt_lichChieuID.Location = new System.Drawing.Point(264, 96);
+            this.txt_lichChieuID.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.txt_lichChieuID.Name = "txt_lichChieuID";
+            this.txt_lichChieuID.Size = new System.Drawing.Size(380, 36);
+            this.txt_lichChieuID.TabIndex = 32;
+            // 
             // label5
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(45, 267);
+            this.label5.Location = new System.Drawing.Point(45, 278);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(133, 29);
             this.label5.TabIndex = 27;
             this.label5.Text = "Trạng thái:";
             // 
-            // txtTrangThai
+            // label7
             // 
-            this.txtTrangThai.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtTrangThai.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtTrangThai.Location = new System.Drawing.Point(264, 267);
-            this.txtTrangThai.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.txtTrangThai.Name = "txtTrangThai";
-            this.txtTrangThai.Size = new System.Drawing.Size(380, 36);
-            this.txtTrangThai.TabIndex = 28;
+            this.label7.AutoSize = true;
+            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label7.Location = new System.Drawing.Point(45, 103);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(166, 29);
+            this.label7.TabIndex = 29;
+            this.label7.Text = "Lịch chiếu ID:";
             // 
             // label9
             // 
@@ -336,6 +352,19 @@
             this.dgvLichChieu.TabIndex = 97;
             this.dgvLichChieu.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvLichChieu_CellClick);
             // 
+            // cboTrangThai
+            // 
+            this.cboTrangThai.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.cboTrangThai.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboTrangThai.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboTrangThai.FormattingEnabled = true;
+            this.cboTrangThai.Location = new System.Drawing.Point(264, 275);
+            this.cboTrangThai.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.cboTrangThai.Name = "cboTrangThai";
+            this.cboTrangThai.Size = new System.Drawing.Size(380, 37);
+            this.cboTrangThai.TabIndex = 33;
+            // 
             // Frm_QuanLyLichChieu
             // 
             this.AcceptButton = this.btnXacNhan;
@@ -386,6 +415,8 @@
         private System.Windows.Forms.Button btnSua;
         private System.Windows.Forms.DataGridView dgvLichChieu;
         private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.TextBox txtTrangThai;
+        private System.Windows.Forms.TextBox txt_lichChieuID;
+        private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.ComboBox cboTrangThai;
     }
 }

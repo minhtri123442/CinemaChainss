@@ -30,6 +30,7 @@ namespace Cinema_Chains
         private void LoadData()
         {
             dgvNhaPhanPhoi.DataSource = bulNPP.LayDanhSachNhaPhanPhoi();
+            dgvNhaPhanPhoi.Columns["MaNPP"].Visible = false;
         }
 
         private void LockInput()
@@ -44,7 +45,7 @@ namespace Cinema_Chains
 
         private void UnlockInput()
         {
-            txtMaNPP.Enabled = false;
+            txtMaNPP.Enabled = true;
             txtTenNPP.Enabled = true;
             txtDiaChi.Enabled = true;
             txtDienThoai.Enabled = true;
@@ -64,6 +65,7 @@ namespace Cinema_Chains
         {
             try
             {
+                string ppId = txtMaNPP.Text.Trim();
                 string ten = txtTenNPP.Text.Trim();
                 string diaChi = txtDiaChi.Text.Trim();
                 string dienThoai = txtDienThoai.Text.Trim();
@@ -86,12 +88,27 @@ namespace Cinema_Chains
                     return null;
                 }
 
-                if (bulNPP.KiemTraTrungTen(txtTenNPP.Text))
+                if (action == "add")
                 {
-                    MessageBox.Show("Tên nhà phân phối đã có!", "Lỗi nhập liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    txtTenNPP.Focus();
-                    return null;
+                    if (bulNPP.KiemTraTrungTen(txtTenNPP.Text))
+                    {
+                        MessageBox.Show("Tên nhà phân phối đã có!", "Lỗi nhập liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        txtTenNPP.Focus();
+                        return null;
+                    }
                 }
+                else if (action == "edit")
+                {
+                    // Lấy mã hiện tại
+                    int maHienTai = (int)dgvNhaPhanPhoi.SelectedRows[0].Cells["MaNPP"].Value;
+                    if (bulNPP.KiemTraTrungTenKhac(txtTenNPP.Text, maHienTai))
+                    {
+                        MessageBox.Show("Tên nhà phân phối đã có!", "Lỗi nhập liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        txtTenNPP.Focus();
+                        return null;
+                    }
+                }
+
 
                 if (string.IsNullOrWhiteSpace(diaChi))
                 {
@@ -118,8 +135,15 @@ namespace Cinema_Chains
                     txtDienThoai.Focus();
                     return null;
                 }
+                int ma = 0;
+                if (action == "edit" && dgvNhaPhanPhoi.SelectedRows.Count > 0)
+                {
+                    ma = (int)dgvNhaPhanPhoi.SelectedRows[0].Cells["MaNPP"].Value;
+                }
+
                 return new DTO_NhaPhanPhoi(
-                    0,
+                    ma,
+                    txtMaNPP.Text,
                     txtTenNPP.Text,
                     txtDiaChi.Text,
                     txtDienThoai.Text
@@ -137,6 +161,7 @@ namespace Cinema_Chains
             UnlockInput();
             ClearInput();
             action = "add";
+            txtMaNPP.Text = bulNPP.TaoMaPPIDTuDong();
         }
 
         private void btnSua_Click(object sender, EventArgs e)
@@ -215,7 +240,7 @@ namespace Cinema_Chains
             try
             {
                 // Lấy dữ liệu và gán vào control
-                txtMaNPP.Text = row.Cells["MaNPP"].Value.ToString();
+                txtMaNPP.Text = row.Cells["PPID"].Value.ToString();
                 txtTenNPP.Text = row.Cells["TenNPP"].Value.ToString();
                 txtDiaChi.Text = row.Cells["DiaChi"].Value.ToString();
                 txtDienThoai.Text = row.Cells["SoDienThoai"].Value.ToString();
@@ -225,5 +250,7 @@ namespace Cinema_Chains
                 MessageBox.Show("Không thể hiển thị dữ liệu: " + ex.Message);
             }
         }
+
+
     }
 }

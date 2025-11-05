@@ -52,7 +52,6 @@
     <Compile Include="DTO_ChiTietHoaDonCombo.cs" />
     <Compile Include="DTO_ChiTietHoaDonDoAn.cs" />
     <Compile Include="DTO_ChiTietHoaDonVe.cs" />
-    <Compile Include="DTO_ChiTietNhapHang.cs" />
     <Compile Include="DTO_HoaDonDoAn.cs" />
     <Compile Include="DTO_HoaDonVe.cs" />
     <Compile Include="DTO_MatHang.cs" />
@@ -72,7 +71,6 @@
     <Compile Include="DTO_PhanPhoiPhim.cs" />
     <Compile Include="DTO_Phim.cs" />
     <Compile Include="DTO_Phong.cs" />
-    <Compile Include="DTO_QuanLyKho.cs" />
     <Compile Include="DTO_Rap.cs" />
     <Compile Include="DTO_TheLoai.cs" />
     <Compile Include="Program.cs" />

@@ -42,6 +42,9 @@ namespace Cinema_Chains
     partial void InsertChiTietCombo(ChiTietCombo instance);
     partial void UpdateChiTietCombo(ChiTietCombo instance);
     partial void DeleteChiTietCombo(ChiTietCombo instance);
+    partial void InsertChiTietHoaDonCombo(ChiTietHoaDonCombo instance);
+    partial void UpdateChiTietHoaDonCombo(ChiTietHoaDonCombo instance);
+    partial void DeleteChiTietHoaDonCombo(ChiTietHoaDonCombo instance);
     partial void InsertChiTietHoaDonDoAn(ChiTietHoaDonDoAn instance);
     partial void UpdateChiTietHoaDonDoAn(ChiTietHoaDonDoAn instance);
     partial void DeleteChiTietHoaDonDoAn(ChiTietHoaDonDoAn instance);
@@ -54,6 +57,9 @@ namespace Cinema_Chains
     partial void InsertCombo(Combo instance);
     partial void UpdateCombo(Combo instance);
     partial void DeleteCombo(Combo instance);
+    partial void InsertDanhGia(DanhGia instance);
+    partial void UpdateDanhGia(DanhGia instance);
+    partial void DeleteDanhGia(DanhGia instance);
     partial void InsertGhe(Ghe instance);
     partial void UpdateGhe(Ghe instance);
     partial void DeleteGhe(Ghe instance);
@@ -178,6 +184,14 @@ namespace Cinema_Chains
 			}
 		}
 		
+		public System.Data.Linq.Table<ChiTietHoaDonCombo> ChiTietHoaDonCombos
+		{
+			get
+			{
+				return this.GetTable<ChiTietHoaDonCombo>();
+			}
+		}
+		
 		public System.Data.Linq.Table<ChiTietHoaDonDoAn> ChiTietHoaDonDoAns
 		{
 			get
@@ -207,6 +221,14 @@ namespace Cinema_Chains
 			get
 			{
 				return this.GetTable<Combo>();
+			}
+		}
+		
+		public System.Data.Linq.Table<DanhGia> DanhGias
+		{
+			get
+			{
+				return this.GetTable<DanhGia>();
 			}
 		}
 		
@@ -369,27 +391,6 @@ namespace Cinema_Chains
 				return this.GetTable<Rap>();
 			}
 		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.sp_LayDanhSachGiayPhepPhatHanh")]
-		public ISingleResult<sp_LayDanhSachGiayPhepPhatHanhResult> sp_LayDanhSachGiayPhepPhatHanh()
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
-			return ((ISingleResult<sp_LayDanhSachGiayPhepPhatHanhResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.sp_LayLichChieuTheoPhim_TheoNgay")]
-		public ISingleResult<sp_LayLichChieuTheoPhim_TheoNgayResult> sp_LayLichChieuTheoPhim_TheoNgay([global::System.Data.Linq.Mapping.ParameterAttribute(Name="MaPhim", DbType="Int")] System.Nullable<int> maPhim, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="Ngay", DbType="Date")] System.Nullable<System.DateTime> ngay)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), maPhim, ngay);
-			return ((ISingleResult<sp_LayLichChieuTheoPhim_TheoNgayResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.sp_LayLichChieuTheoPhim")]
-		public ISingleResult<sp_LayLichChieuTheoPhimResult> sp_LayLichChieuTheoPhim([global::System.Data.Linq.Mapping.ParameterAttribute(Name="MaPhim", DbType="Int")] System.Nullable<int> maPhim)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), maPhim);
-			return ((ISingleResult<sp_LayLichChieuTheoPhimResult>)(result.ReturnValue));
-		}
 	}
 	
 	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.BangLuong")]
@@ -399,8 +400,6 @@ namespace Cinema_Chains
 		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
 		
 		private int _MaLuong;
-		
-		private string _BLID;
 		
 		private int _MaNV;
 		
@@ -418,8 +417,6 @@ namespace Cinema_Chains
     partial void OnCreated();
     partial void OnMaLuongChanging(int value);
     partial void OnMaLuongChanged();
-    partial void OnBLIDChanging(string value);
-    partial void OnBLIDChanged();
     partial void OnMaNVChanging(int value);
     partial void OnMaNVChanged();
     partial void OnThangChanging(int value);
@@ -452,26 +449,6 @@ namespace Cinema_Chains
 					this._MaLuong = value;
 					this.SendPropertyChanged("MaLuong");
 					this.OnMaLuongChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BLID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string BLID
-		{
-			get
-			{
-				return this._BLID;
-			}
-			set
-			{
-				if ((this._BLID != value))
-				{
-					this.OnBLIDChanging(value);
-					this.SendPropertyChanging();
-					this._BLID = value;
-					this.SendPropertyChanged("BLID");
-					this.OnBLIDChanged();
 				}
 			}
 		}
@@ -623,8 +600,6 @@ namespace Cinema_Chains
 		
 		private int _MaTheLoai;
 		
-		private string _TLID;
-		
 		private string _TenTheLoai;
 		
 		private EntitySet<Phim_TheLoai> _Phim_TheLoais;
@@ -635,8 +610,6 @@ namespace Cinema_Chains
     partial void OnCreated();
     partial void OnMaTheLoaiChanging(int value);
     partial void OnMaTheLoaiChanged();
-    partial void OnTLIDChanging(string value);
-    partial void OnTLIDChanged();
     partial void OnTenTheLoaiChanging(string value);
     partial void OnTenTheLoaiChanged();
     #endregion
@@ -663,26 +636,6 @@ namespace Cinema_Chains
 					this._MaTheLoai = value;
 					this.SendPropertyChanged("MaTheLoai");
 					this.OnMaTheLoaiChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TLID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string TLID
-		{
-			get
-			{
-				return this._TLID;
-			}
-			set
-			{
-				if ((this._TLID != value))
-				{
-					this.OnTLIDChanging(value);
-					this.SendPropertyChanging();
-					this._TLID = value;
-					this.SendPropertyChanged("TLID");
-					this.OnTLIDChanged();
 				}
 			}
 		}
@@ -761,8 +714,6 @@ namespace Cinema_Chains
 		
 		private int _MaCC;
 		
-		private string _CCID;
-		
 		private int _MaNV;
 		
 		private System.DateTime _Ngay;
@@ -777,8 +728,6 @@ namespace Cinema_Chains
     partial void OnCreated();
     partial void OnMaCCChanging(int value);
     partial void OnMaCCChanged();
-    partial void OnCCIDChanging(string value);
-    partial void OnCCIDChanged();
     partial void OnMaNVChanging(int value);
     partial void OnMaNVChanged();
     partial void OnNgayChanging(System.DateTime value);
@@ -809,26 +758,6 @@ namespace Cinema_Chains
 					this._MaCC = value;
 					this.SendPropertyChanged("MaCC");
 					this.OnMaCCChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CCID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string CCID
-		{
-			get
-			{
-				return this._CCID;
-			}
-			set
-			{
-				if ((this._CCID != value))
-				{
-					this.OnCCIDChanging(value);
-					this.SendPropertyChanging();
-					this._CCID = value;
-					this.SendPropertyChanged("CCID");
-					this.OnCCIDChanged();
 				}
 			}
 		}
@@ -964,10 +893,6 @@ namespace Cinema_Chains
 		
 		private int _MaHang;
 		
-		private int _SoLuong;
-		
-		private string _HinhAnh;
-		
 		private EntityRef<Combo> _Combo;
 		
 		private EntityRef<MatHang> _MatHang;
@@ -982,10 +907,6 @@ namespace Cinema_Chains
     partial void OnMaComboChanged();
     partial void OnMaHangChanging(int value);
     partial void OnMaHangChanged();
-    partial void OnSoLuongChanging(int value);
-    partial void OnSoLuongChanged();
-    partial void OnHinhAnhChanging(string value);
-    partial void OnHinhAnhChanged();
     #endregion
 		
 		public ChiTietCombo()
@@ -1059,46 +980,6 @@ namespace Cinema_Chains
 					this._MaHang = value;
 					this.SendPropertyChanged("MaHang");
 					this.OnMaHangChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SoLuong", DbType="Int NOT NULL")]
-		public int SoLuong
-		{
-			get
-			{
-				return this._SoLuong;
-			}
-			set
-			{
-				if ((this._SoLuong != value))
-				{
-					this.OnSoLuongChanging(value);
-					this.SendPropertyChanging();
-					this._SoLuong = value;
-					this.SendPropertyChanged("SoLuong");
-					this.OnSoLuongChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HinhAnh", DbType="NVarChar(100)")]
-		public string HinhAnh
-		{
-			get
-			{
-				return this._HinhAnh;
-			}
-			set
-			{
-				if ((this._HinhAnh != value))
-				{
-					this.OnHinhAnhChanging(value);
-					this.SendPropertyChanging();
-					this._HinhAnh = value;
-					this.SendPropertyChanged("HinhAnh");
-					this.OnHinhAnhChanged();
 				}
 			}
 		}
@@ -1192,6 +1073,222 @@ namespace Cinema_Chains
 		}
 	}
 	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.ChiTietHoaDonCombo")]
+	public partial class ChiTietHoaDonCombo : INotifyPropertyChanging, INotifyPropertyChanged
+	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private int _MaCTCombo;
+		
+		private int _MaHDDoAn;
+		
+		private int _MaCombo;
+		
+		private int _SoLuong;
+		
+		private EntityRef<Combo> _Combo;
+		
+		private EntityRef<HoaDonDoAn> _HoaDonDoAn;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnMaCTComboChanging(int value);
+    partial void OnMaCTComboChanged();
+    partial void OnMaHDDoAnChanging(int value);
+    partial void OnMaHDDoAnChanged();
+    partial void OnMaComboChanging(int value);
+    partial void OnMaComboChanged();
+    partial void OnSoLuongChanging(int value);
+    partial void OnSoLuongChanged();
+    #endregion
+		
+		public ChiTietHoaDonCombo()
+		{
+			this._Combo = default(EntityRef<Combo>);
+			this._HoaDonDoAn = default(EntityRef<HoaDonDoAn>);
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaCTCombo", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
+		public int MaCTCombo
+		{
+			get
+			{
+				return this._MaCTCombo;
+			}
+			set
+			{
+				if ((this._MaCTCombo != value))
+				{
+					this.OnMaCTComboChanging(value);
+					this.SendPropertyChanging();
+					this._MaCTCombo = value;
+					this.SendPropertyChanged("MaCTCombo");
+					this.OnMaCTComboChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaHDDoAn", DbType="Int NOT NULL")]
+		public int MaHDDoAn
+		{
+			get
+			{
+				return this._MaHDDoAn;
+			}
+			set
+			{
+				if ((this._MaHDDoAn != value))
+				{
+					if (this._HoaDonDoAn.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnMaHDDoAnChanging(value);
+					this.SendPropertyChanging();
+					this._MaHDDoAn = value;
+					this.SendPropertyChanged("MaHDDoAn");
+					this.OnMaHDDoAnChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaCombo", DbType="Int NOT NULL")]
+		public int MaCombo
+		{
+			get
+			{
+				return this._MaCombo;
+			}
+			set
+			{
+				if ((this._MaCombo != value))
+				{
+					if (this._Combo.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnMaComboChanging(value);
+					this.SendPropertyChanging();
+					this._MaCombo = value;
+					this.SendPropertyChanged("MaCombo");
+					this.OnMaComboChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SoLuong", DbType="Int NOT NULL")]
+		public int SoLuong
+		{
+			get
+			{
+				return this._SoLuong;
+			}
+			set
+			{
+				if ((this._SoLuong != value))
+				{
+					this.OnSoLuongChanging(value);
+					this.SendPropertyChanging();
+					this._SoLuong = value;
+					this.SendPropertyChanged("SoLuong");
+					this.OnSoLuongChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Combo_ChiTietHoaDonCombo", Storage="_Combo", ThisKey="MaCombo", OtherKey="MaCombo", IsForeignKey=true)]
+		public Combo Combo
+		{
+			get
+			{
+				return this._Combo.Entity;
+			}
+			set
+			{
+				Combo previousValue = this._Combo.Entity;
+				if (((previousValue != value) 
+							|| (this._Combo.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._Combo.Entity = null;
+						previousValue.ChiTietHoaDonCombos.Remove(this);
+					}
+					this._Combo.Entity = value;
+					if ((value != null))
+					{
+						value.ChiTietHoaDonCombos.Add(this);
+						this._MaCombo = value.MaCombo;
+					}
+					else
+					{
+						this._MaCombo = default(int);
+					}
+					this.SendPropertyChanged("Combo");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="HoaDonDoAn_ChiTietHoaDonCombo", Storage="_HoaDonDoAn", ThisKey="MaHDDoAn", OtherKey="MaHDDoAn", IsForeignKey=true)]
+		public HoaDonDoAn HoaDonDoAn
+		{
+			get
+			{
+				return this._HoaDonDoAn.Entity;
+			}
+			set
+			{
+				HoaDonDoAn previousValue = this._HoaDonDoAn.Entity;
+				if (((previousValue != value) 
+							|| (this._HoaDonDoAn.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._HoaDonDoAn.Entity = null;
+						previousValue.ChiTietHoaDonCombos.Remove(this);
+					}
+					this._HoaDonDoAn.Entity = value;
+					if ((value != null))
+					{
+						value.ChiTietHoaDonCombos.Add(this);
+						this._MaHDDoAn = value.MaHDDoAn;
+					}
+					else
+					{
+						this._MaHDDoAn = default(int);
+					}
+					this.SendPropertyChanged("HoaDonDoAn");
+				}
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
+		}
+	}
+	
 	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.ChiTietHoaDonDoAn")]
 	public partial class ChiTietHoaDonDoAn : INotifyPropertyChanging, INotifyPropertyChanged
 	{
@@ -1199,8 +1296,6 @@ namespace Cinema_Chains
 		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
 		
 		private int _MaCTDoAn;
-		
-		private string _CTDAID;
 		
 		private System.Nullable<int> _MaHDDoAn;
 		
@@ -1218,8 +1313,6 @@ namespace Cinema_Chains
     partial void OnCreated();
     partial void OnMaCTDoAnChanging(int value);
     partial void OnMaCTDoAnChanged();
-    partial void OnCTDAIDChanging(string value);
-    partial void OnCTDAIDChanged();
     partial void OnMaHDDoAnChanging(System.Nullable<int> value);
     partial void OnMaHDDoAnChanged();
     partial void OnMaHangChanging(System.Nullable<int> value);
@@ -1251,26 +1344,6 @@ namespace Cinema_Chains
 					this._MaCTDoAn = value;
 					this.SendPropertyChanged("MaCTDoAn");
 					this.OnMaCTDoAnChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CTDAID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string CTDAID
-		{
-			get
-			{
-				return this._CTDAID;
-			}
-			set
-			{
-				if ((this._CTDAID != value))
-				{
-					this.OnCTDAIDChanging(value);
-					this.SendPropertyChanging();
-					this._CTDAID = value;
-					this.SendPropertyChanged("CTDAID");
-					this.OnCTDAIDChanged();
 				}
 			}
 		}
@@ -1440,8 +1513,6 @@ namespace Cinema_Chains
 		
 		private int _MaCTVe;
 		
-		private string _CTVID;
-		
 		private System.Nullable<int> _MaHDVe;
 		
 		private System.Nullable<int> _MaLichChieu;
@@ -1460,8 +1531,6 @@ namespace Cinema_Chains
     partial void OnCreated();
     partial void OnMaCTVeChanging(int value);
     partial void OnMaCTVeChanged();
-    partial void OnCTVIDChanging(string value);
-    partial void OnCTVIDChanged();
     partial void OnMaHDVeChanging(System.Nullable<int> value);
     partial void OnMaHDVeChanged();
     partial void OnMaLichChieuChanging(System.Nullable<int> value);
@@ -1494,26 +1563,6 @@ namespace Cinema_Chains
 					this._MaCTVe = value;
 					this.SendPropertyChanged("MaCTVe");
 					this.OnMaCTVeChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CTVID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string CTVID
-		{
-			get
-			{
-				return this._CTVID;
-			}
-			set
-			{
-				if ((this._CTVID != value))
-				{
-					this.OnCTVIDChanging(value);
-					this.SendPropertyChanging();
-					this._CTVID = value;
-					this.SendPropertyChanged("CTVID");
-					this.OnCTVIDChanged();
 				}
 			}
 		}
@@ -1721,8 +1770,6 @@ namespace Cinema_Chains
 		
 		private int _MaChiTietNhap;
 		
-		private string _CTPNID;
-		
 		private int _MaPhieuNhap;
 		
 		private int _MaHang;
@@ -1739,8 +1786,6 @@ namespace Cinema_Chains
     partial void OnCreated();
     partial void OnMaChiTietNhapChanging(int value);
     partial void OnMaChiTietNhapChanged();
-    partial void OnCTPNIDChanging(string value);
-    partial void OnCTPNIDChanged();
     partial void OnMaPhieuNhapChanging(int value);
     partial void OnMaPhieuNhapChanged();
     partial void OnMaHangChanging(int value);
@@ -1772,26 +1817,6 @@ namespace Cinema_Chains
 					this._MaChiTietNhap = value;
 					this.SendPropertyChanged("MaChiTietNhap");
 					this.OnMaChiTietNhapChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CTPNID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string CTPNID
-		{
-			get
-			{
-				return this._CTPNID;
-			}
-			set
-			{
-				if ((this._CTPNID != value))
-				{
-					this.OnCTPNIDChanging(value);
-					this.SendPropertyChanging();
-					this._CTPNID = value;
-					this.SendPropertyChanged("CTPNID");
-					this.OnCTPNIDChanged();
 				}
 			}
 		}
@@ -1961,19 +1986,15 @@ namespace Cinema_Chains
 		
 		private int _MaCombo;
 		
-		private string _CBID;
-		
 		private string _TenCombo;
 		
 		private decimal _Gia;
 		
 		private string _MoTa;
 		
-		private string _HinhAnh;
-		
-		private bool _TrangThai;
-		
 		private EntitySet<ChiTietCombo> _ChiTietCombos;
+		
+		private EntitySet<ChiTietHoaDonCombo> _ChiTietHoaDonCombos;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -1981,23 +2002,18 @@ namespace Cinema_Chains
     partial void OnCreated();
     partial void OnMaComboChanging(int value);
     partial void OnMaComboChanged();
-    partial void OnCBIDChanging(string value);
-    partial void OnCBIDChanged();
     partial void OnTenComboChanging(string value);
     partial void OnTenComboChanged();
     partial void OnGiaChanging(decimal value);
     partial void OnGiaChanged();
     partial void OnMoTaChanging(string value);
     partial void OnMoTaChanged();
-    partial void OnHinhAnhChanging(string value);
-    partial void OnHinhAnhChanged();
-    partial void OnTrangThaiChanging(bool value);
-    partial void OnTrangThaiChanged();
     #endregion
 		
 		public Combo()
 		{
 			this._ChiTietCombos = new EntitySet<ChiTietCombo>(new Action<ChiTietCombo>(this.attach_ChiTietCombos), new Action<ChiTietCombo>(this.detach_ChiTietCombos));
+			this._ChiTietHoaDonCombos = new EntitySet<ChiTietHoaDonCombo>(new Action<ChiTietHoaDonCombo>(this.attach_ChiTietHoaDonCombos), new Action<ChiTietHoaDonCombo>(this.detach_ChiTietHoaDonCombos));
 			OnCreated();
 		}
 		
@@ -2017,26 +2033,6 @@ namespace Cinema_Chains
 					this._MaCombo = value;
 					this.SendPropertyChanged("MaCombo");
 					this.OnMaComboChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CBID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string CBID
-		{
-			get
-			{
-				return this._CBID;
-			}
-			set
-			{
-				if ((this._CBID != value))
-				{
-					this.OnCBIDChanging(value);
-					this.SendPropertyChanging();
-					this._CBID = value;
-					this.SendPropertyChanged("CBID");
-					this.OnCBIDChanged();
 				}
 			}
 		}
@@ -2101,46 +2097,6 @@ namespace Cinema_Chains
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HinhAnh", DbType="NVarChar(100)")]
-		public string HinhAnh
-		{
-			get
-			{
-				return this._HinhAnh;
-			}
-			set
-			{
-				if ((this._HinhAnh != value))
-				{
-					this.OnHinhAnhChanging(value);
-					this.SendPropertyChanging();
-					this._HinhAnh = value;
-					this.SendPropertyChanged("HinhAnh");
-					this.OnHinhAnhChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TrangThai", DbType="Bit NOT NULL")]
-		public bool TrangThai
-		{
-			get
-			{
-				return this._TrangThai;
-			}
-			set
-			{
-				if ((this._TrangThai != value))
-				{
-					this.OnTrangThaiChanging(value);
-					this.SendPropertyChanging();
-					this._TrangThai = value;
-					this.SendPropertyChanged("TrangThai");
-					this.OnTrangThaiChanged();
-				}
-			}
-		}
-		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Combo_ChiTietCombo", Storage="_ChiTietCombos", ThisKey="MaCombo", OtherKey="MaCombo")]
 		public EntitySet<ChiTietCombo> ChiTietCombos
 		{
@@ -2151,6 +2107,19 @@ namespace Cinema_Chains
 			set
 			{
 				this._ChiTietCombos.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Combo_ChiTietHoaDonCombo", Storage="_ChiTietHoaDonCombos", ThisKey="MaCombo", OtherKey="MaCombo")]
+		public EntitySet<ChiTietHoaDonCombo> ChiTietHoaDonCombos
+		{
+			get
+			{
+				return this._ChiTietHoaDonCombos;
+			}
+			set
+			{
+				this._ChiTietHoaDonCombos.Assign(value);
 			}
 		}
 		
@@ -2185,6 +2154,282 @@ namespace Cinema_Chains
 			this.SendPropertyChanging();
 			entity.Combo = null;
 		}
+		
+		private void attach_ChiTietHoaDonCombos(ChiTietHoaDonCombo entity)
+		{
+			this.SendPropertyChanging();
+			entity.Combo = this;
+		}
+		
+		private void detach_ChiTietHoaDonCombos(ChiTietHoaDonCombo entity)
+		{
+			this.SendPropertyChanging();
+			entity.Combo = null;
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.DanhGia")]
+	public partial class DanhGia : INotifyPropertyChanging, INotifyPropertyChanged
+	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private int _MaDG;
+		
+		private System.Nullable<int> _MaKH;
+		
+		private System.Nullable<int> _MaPhim;
+		
+		private System.Nullable<int> _SoSao;
+		
+		private string _BinhLuan;
+		
+		private System.Nullable<System.DateTime> _NgayDanhGia;
+		
+		private EntityRef<KhachHang> _KhachHang;
+		
+		private EntityRef<Phim> _Phim;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnMaDGChanging(int value);
+    partial void OnMaDGChanged();
+    partial void OnMaKHChanging(System.Nullable<int> value);
+    partial void OnMaKHChanged();
+    partial void OnMaPhimChanging(System.Nullable<int> value);
+    partial void OnMaPhimChanged();
+    partial void OnSoSaoChanging(System.Nullable<int> value);
+    partial void OnSoSaoChanged();
+    partial void OnBinhLuanChanging(string value);
+    partial void OnBinhLuanChanged();
+    partial void OnNgayDanhGiaChanging(System.Nullable<System.DateTime> value);
+    partial void OnNgayDanhGiaChanged();
+    #endregion
+		
+		public DanhGia()
+		{
+			this._KhachHang = default(EntityRef<KhachHang>);
+			this._Phim = default(EntityRef<Phim>);
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaDG", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
+		public int MaDG
+		{
+			get
+			{
+				return this._MaDG;
+			}
+			set
+			{
+				if ((this._MaDG != value))
+				{
+					this.OnMaDGChanging(value);
+					this.SendPropertyChanging();
+					this._MaDG = value;
+					this.SendPropertyChanged("MaDG");
+					this.OnMaDGChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaKH", DbType="Int")]
+		public System.Nullable<int> MaKH
+		{
+			get
+			{
+				return this._MaKH;
+			}
+			set
+			{
+				if ((this._MaKH != value))
+				{
+					if (this._KhachHang.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnMaKHChanging(value);
+					this.SendPropertyChanging();
+					this._MaKH = value;
+					this.SendPropertyChanged("MaKH");
+					this.OnMaKHChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaPhim", DbType="Int")]
+		public System.Nullable<int> MaPhim
+		{
+			get
+			{
+				return this._MaPhim;
+			}
+			set
+			{
+				if ((this._MaPhim != value))
+				{
+					if (this._Phim.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnMaPhimChanging(value);
+					this.SendPropertyChanging();
+					this._MaPhim = value;
+					this.SendPropertyChanged("MaPhim");
+					this.OnMaPhimChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SoSao", DbType="Int")]
+		public System.Nullable<int> SoSao
+		{
+			get
+			{
+				return this._SoSao;
+			}
+			set
+			{
+				if ((this._SoSao != value))
+				{
+					this.OnSoSaoChanging(value);
+					this.SendPropertyChanging();
+					this._SoSao = value;
+					this.SendPropertyChanged("SoSao");
+					this.OnSoSaoChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BinhLuan", DbType="NVarChar(500)")]
+		public string BinhLuan
+		{
+			get
+			{
+				return this._BinhLuan;
+			}
+			set
+			{
+				if ((this._BinhLuan != value))
+				{
+					this.OnBinhLuanChanging(value);
+					this.SendPropertyChanging();
+					this._BinhLuan = value;
+					this.SendPropertyChanged("BinhLuan");
+					this.OnBinhLuanChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NgayDanhGia", DbType="DateTime")]
+		public System.Nullable<System.DateTime> NgayDanhGia
+		{
+			get
+			{
+				return this._NgayDanhGia;
+			}
+			set
+			{
+				if ((this._NgayDanhGia != value))
+				{
+					this.OnNgayDanhGiaChanging(value);
+					this.SendPropertyChanging();
+					this._NgayDanhGia = value;
+					this.SendPropertyChanged("NgayDanhGia");
+					this.OnNgayDanhGiaChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="KhachHang_DanhGia", Storage="_KhachHang", ThisKey="MaKH", OtherKey="MaKH", IsForeignKey=true)]
+		public KhachHang KhachHang
+		{
+			get
+			{
+				return this._KhachHang.Entity;
+			}
+			set
+			{
+				KhachHang previousValue = this._KhachHang.Entity;
+				if (((previousValue != value) 
+							|| (this._KhachHang.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._KhachHang.Entity = null;
+						previousValue.DanhGias.Remove(this);
+					}
+					this._KhachHang.Entity = value;
+					if ((value != null))
+					{
+						value.DanhGias.Add(this);
+						this._MaKH = value.MaKH;
+					}
+					else
+					{
+						this._MaKH = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("KhachHang");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Phim_DanhGia", Storage="_Phim", ThisKey="MaPhim", OtherKey="MaPhim", IsForeignKey=true)]
+		public Phim Phim
+		{
+			get
+			{
+				return this._Phim.Entity;
+			}
+			set
+			{
+				Phim previousValue = this._Phim.Entity;
+				if (((previousValue != value) 
+							|| (this._Phim.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._Phim.Entity = null;
+						previousValue.DanhGias.Remove(this);
+					}
+					this._Phim.Entity = value;
+					if ((value != null))
+					{
+						value.DanhGias.Add(this);
+						this._MaPhim = value.MaPhim;
+					}
+					else
+					{
+						this._MaPhim = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("Phim");
+				}
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
+		}
 	}
 	
 	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.Ghe")]
@@ -2194,8 +2439,6 @@ namespace Cinema_Chains
 		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
 		
 		private int _MaGhe;
-		
-		private string _GID;
 		
 		private System.Nullable<int> _MaPhong;
 		
@@ -2213,8 +2456,6 @@ namespace Cinema_Chains
     partial void OnCreated();
     partial void OnMaGheChanging(int value);
     partial void OnMaGheChanged();
-    partial void OnGIDChanging(string value);
-    partial void OnGIDChanged();
     partial void OnMaPhongChanging(System.Nullable<int> value);
     partial void OnMaPhongChanged();
     partial void OnSoGheChanging(string value);
@@ -2246,26 +2487,6 @@ namespace Cinema_Chains
 					this._MaGhe = value;
 					this.SendPropertyChanged("MaGhe");
 					this.OnMaGheChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_GID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string GID
-		{
-			get
-			{
-				return this._GID;
-			}
-			set
-			{
-				if ((this._GID != value))
-				{
-					this.OnGIDChanging(value);
-					this.SendPropertyChanging();
-					this._GID = value;
-					this.SendPropertyChanged("GID");
-					this.OnGIDChanged();
 				}
 			}
 		}
@@ -2710,8 +2931,6 @@ namespace Cinema_Chains
 		
 		private int _MaHDDoAn;
 		
-		private string _HDDAID;
-		
 		private System.Nullable<int> _MaKH;
 		
 		private System.Nullable<int> _MaNV;
@@ -2719,6 +2938,8 @@ namespace Cinema_Chains
 		private System.Nullable<System.DateTime> _NgayLap;
 		
 		private string _PhuongThucThanhToan;
+		
+		private EntitySet<ChiTietHoaDonCombo> _ChiTietHoaDonCombos;
 		
 		private EntitySet<ChiTietHoaDonDoAn> _ChiTietHoaDonDoAns;
 		
@@ -2732,8 +2953,6 @@ namespace Cinema_Chains
     partial void OnCreated();
     partial void OnMaHDDoAnChanging(int value);
     partial void OnMaHDDoAnChanged();
-    partial void OnHDDAIDChanging(string value);
-    partial void OnHDDAIDChanged();
     partial void OnMaKHChanging(System.Nullable<int> value);
     partial void OnMaKHChanged();
     partial void OnMaNVChanging(System.Nullable<int> value);
@@ -2746,6 +2965,7 @@ namespace Cinema_Chains
 		
 		public HoaDonDoAn()
 		{
+			this._ChiTietHoaDonCombos = new EntitySet<ChiTietHoaDonCombo>(new Action<ChiTietHoaDonCombo>(this.attach_ChiTietHoaDonCombos), new Action<ChiTietHoaDonCombo>(this.detach_ChiTietHoaDonCombos));
 			this._ChiTietHoaDonDoAns = new EntitySet<ChiTietHoaDonDoAn>(new Action<ChiTietHoaDonDoAn>(this.attach_ChiTietHoaDonDoAns), new Action<ChiTietHoaDonDoAn>(this.detach_ChiTietHoaDonDoAns));
 			this._KhachHang = default(EntityRef<KhachHang>);
 			this._NhanVien = default(EntityRef<NhanVien>);
@@ -2768,26 +2988,6 @@ namespace Cinema_Chains
 					this._MaHDDoAn = value;
 					this.SendPropertyChanged("MaHDDoAn");
 					this.OnMaHDDoAnChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HDDAID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string HDDAID
-		{
-			get
-			{
-				return this._HDDAID;
-			}
-			set
-			{
-				if ((this._HDDAID != value))
-				{
-					this.OnHDDAIDChanging(value);
-					this.SendPropertyChanging();
-					this._HDDAID = value;
-					this.SendPropertyChanged("HDDAID");
-					this.OnHDDAIDChanged();
 				}
 			}
 		}
@@ -2877,6 +3077,19 @@ namespace Cinema_Chains
 					this.SendPropertyChanged("PhuongThucThanhToan");
 					this.OnPhuongThucThanhToanChanged();
 				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="HoaDonDoAn_ChiTietHoaDonCombo", Storage="_ChiTietHoaDonCombos", ThisKey="MaHDDoAn", OtherKey="MaHDDoAn")]
+		public EntitySet<ChiTietHoaDonCombo> ChiTietHoaDonCombos
+		{
+			get
+			{
+				return this._ChiTietHoaDonCombos;
+			}
+			set
+			{
+				this._ChiTietHoaDonCombos.Assign(value);
 			}
 		}
 		
@@ -2981,6 +3194,18 @@ namespace Cinema_Chains
 			}
 		}
 		
+		private void attach_ChiTietHoaDonCombos(ChiTietHoaDonCombo entity)
+		{
+			this.SendPropertyChanging();
+			entity.HoaDonDoAn = this;
+		}
+		
+		private void detach_ChiTietHoaDonCombos(ChiTietHoaDonCombo entity)
+		{
+			this.SendPropertyChanging();
+			entity.HoaDonDoAn = null;
+		}
+		
 		private void attach_ChiTietHoaDonDoAns(ChiTietHoaDonDoAn entity)
 		{
 			this.SendPropertyChanging();
@@ -3002,8 +3227,6 @@ namespace Cinema_Chains
 		
 		private int _MaHDVe;
 		
-		private string _HDVID;
-		
 		private System.Nullable<int> _MaKH;
 		
 		private System.Nullable<int> _MaNV;
@@ -3024,8 +3247,6 @@ namespace Cinema_Chains
     partial void OnCreated();
     partial void OnMaHDVeChanging(int value);
     partial void OnMaHDVeChanged();
-    partial void OnHDVIDChanging(string value);
-    partial void OnHDVIDChanged();
     partial void OnMaKHChanging(System.Nullable<int> value);
     partial void OnMaKHChanged();
     partial void OnMaNVChanging(System.Nullable<int> value);
@@ -3060,26 +3281,6 @@ namespace Cinema_Chains
 					this._MaHDVe = value;
 					this.SendPropertyChanged("MaHDVe");
 					this.OnMaHDVeChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HDVID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string HDVID
-		{
-			get
-			{
-				return this._HDVID;
-			}
-			set
-			{
-				if ((this._HDVID != value))
-				{
-					this.OnHDVIDChanging(value);
-					this.SendPropertyChanging();
-					this._HDVID = value;
-					this.SendPropertyChanged("HDVID");
-					this.OnHDVIDChanged();
 				}
 			}
 		}
@@ -3294,8 +3495,6 @@ namespace Cinema_Chains
 		
 		private int _MaHDLD;
 		
-		private string _HDID;
-		
 		private int _MaNV;
 		
 		private string _LoaiHopDong;
@@ -3318,8 +3517,6 @@ namespace Cinema_Chains
     partial void OnCreated();
     partial void OnMaHDLDChanging(int value);
     partial void OnMaHDLDChanged();
-    partial void OnHDIDChanging(string value);
-    partial void OnHDIDChanged();
     partial void OnMaNVChanging(int value);
     partial void OnMaNVChanged();
     partial void OnLoaiHopDongChanging(string value);
@@ -3358,26 +3555,6 @@ namespace Cinema_Chains
 					this._MaHDLD = value;
 					this.SendPropertyChanged("MaHDLD");
 					this.OnMaHDLDChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HDID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string HDID
-		{
-			get
-			{
-				return this._HDID;
-			}
-			set
-			{
-				if ((this._HDID != value))
-				{
-					this.OnHDIDChanging(value);
-					this.SendPropertyChanging();
-					this._HDID = value;
-					this.SendPropertyChanged("HDID");
-					this.OnHDIDChanged();
 				}
 			}
 		}
@@ -3589,8 +3766,6 @@ namespace Cinema_Chains
 		
 		private int _MaKH;
 		
-		private string _KHID;
-		
 		private string _HoTen;
 		
 		private string _GioiTinh;
@@ -3599,9 +3774,9 @@ namespace Cinema_Chains
 		
 		private string _Email;
 		
-		private string _TRANGTHAI;
-		
 		private System.Nullable<int> _DiemTichLuy;
+		
+		private EntitySet<DanhGia> _DanhGias;
 		
 		private EntitySet<HoaDonDoAn> _HoaDonDoAns;
 		
@@ -3613,8 +3788,6 @@ namespace Cinema_Chains
     partial void OnCreated();
     partial void OnMaKHChanging(int value);
     partial void OnMaKHChanged();
-    partial void OnKHIDChanging(string value);
-    partial void OnKHIDChanged();
     partial void OnHoTenChanging(string value);
     partial void OnHoTenChanged();
     partial void OnGioiTinhChanging(string value);
@@ -3623,14 +3796,13 @@ namespace Cinema_Chains
     partial void OnDienThoaiChanged();
     partial void OnEmailChanging(string value);
     partial void OnEmailChanged();
-    partial void OnTRANGTHAIChanging(string value);
-    partial void OnTRANGTHAIChanged();
     partial void OnDiemTichLuyChanging(System.Nullable<int> value);
     partial void OnDiemTichLuyChanged();
     #endregion
 		
 		public KhachHang()
 		{
+			this._DanhGias = new EntitySet<DanhGia>(new Action<DanhGia>(this.attach_DanhGias), new Action<DanhGia>(this.detach_DanhGias));
 			this._HoaDonDoAns = new EntitySet<HoaDonDoAn>(new Action<HoaDonDoAn>(this.attach_HoaDonDoAns), new Action<HoaDonDoAn>(this.detach_HoaDonDoAns));
 			this._HoaDonVes = new EntitySet<HoaDonVe>(new Action<HoaDonVe>(this.attach_HoaDonVes), new Action<HoaDonVe>(this.detach_HoaDonVes));
 			OnCreated();
@@ -3652,26 +3824,6 @@ namespace Cinema_Chains
 					this._MaKH = value;
 					this.SendPropertyChanged("MaKH");
 					this.OnMaKHChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_KHID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string KHID
-		{
-			get
-			{
-				return this._KHID;
-			}
-			set
-			{
-				if ((this._KHID != value))
-				{
-					this.OnKHIDChanging(value);
-					this.SendPropertyChanging();
-					this._KHID = value;
-					this.SendPropertyChanged("KHID");
-					this.OnKHIDChanged();
 				}
 			}
 		}
@@ -3756,26 +3908,6 @@ namespace Cinema_Chains
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TRANGTHAI", DbType="NVarChar(10)")]
-		public string TRANGTHAI
-		{
-			get
-			{
-				return this._TRANGTHAI;
-			}
-			set
-			{
-				if ((this._TRANGTHAI != value))
-				{
-					this.OnTRANGTHAIChanging(value);
-					this.SendPropertyChanging();
-					this._TRANGTHAI = value;
-					this.SendPropertyChanged("TRANGTHAI");
-					this.OnTRANGTHAIChanged();
-				}
-			}
-		}
-		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DiemTichLuy", DbType="Int")]
 		public System.Nullable<int> DiemTichLuy
 		{
@@ -3793,6 +3925,19 @@ namespace Cinema_Chains
 					this.SendPropertyChanged("DiemTichLuy");
 					this.OnDiemTichLuyChanged();
 				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="KhachHang_DanhGia", Storage="_DanhGias", ThisKey="MaKH", OtherKey="MaKH")]
+		public EntitySet<DanhGia> DanhGias
+		{
+			get
+			{
+				return this._DanhGias;
+			}
+			set
+			{
+				this._DanhGias.Assign(value);
 			}
 		}
 		
@@ -3842,6 +3987,18 @@ namespace Cinema_Chains
 			}
 		}
 		
+		private void attach_DanhGias(DanhGia entity)
+		{
+			this.SendPropertyChanging();
+			entity.KhachHang = this;
+		}
+		
+		private void detach_DanhGias(DanhGia entity)
+		{
+			this.SendPropertyChanging();
+			entity.KhachHang = null;
+		}
+		
 		private void attach_HoaDonDoAns(HoaDonDoAn entity)
 		{
 			this.SendPropertyChanging();
@@ -3875,8 +4032,6 @@ namespace Cinema_Chains
 		
 		private int _MaKho;
 		
-		private string _KID;
-		
 		private int _MaHang;
 		
 		private int _SoLuongTon;
@@ -3889,8 +4044,6 @@ namespace Cinema_Chains
     partial void OnCreated();
     partial void OnMaKhoChanging(int value);
     partial void OnMaKhoChanged();
-    partial void OnKIDChanging(string value);
-    partial void OnKIDChanged();
     partial void OnMaHangChanging(int value);
     partial void OnMaHangChanged();
     partial void OnSoLuongTonChanging(int value);
@@ -3919,26 +4072,6 @@ namespace Cinema_Chains
 					this._MaKho = value;
 					this.SendPropertyChanged("MaKho");
 					this.OnMaKhoChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_KID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string KID
-		{
-			get
-			{
-				return this._KID;
-			}
-			set
-			{
-				if ((this._KID != value))
-				{
-					this.OnKIDChanging(value);
-					this.SendPropertyChanging();
-					this._KID = value;
-					this.SendPropertyChanged("KID");
-					this.OnKIDChanged();
 				}
 			}
 		}
@@ -4050,8 +4183,6 @@ namespace Cinema_Chains
 		
 		private int _MaKM;
 		
-		private string _KMID;
-		
 		private string _TieuDe;
 		
 		private string _MoTa;
@@ -4070,8 +4201,6 @@ namespace Cinema_Chains
     partial void OnCreated();
     partial void OnMaKMChanging(int value);
     partial void OnMaKMChanged();
-    partial void OnKMIDChanging(string value);
-    partial void OnKMIDChanged();
     partial void OnTieuDeChanging(string value);
     partial void OnTieuDeChanged();
     partial void OnMoTaChanging(string value);
@@ -4106,26 +4235,6 @@ namespace Cinema_Chains
 					this._MaKM = value;
 					this.SendPropertyChanged("MaKM");
 					this.OnMaKMChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_KMID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string KMID
-		{
-			get
-			{
-				return this._KMID;
-			}
-			set
-			{
-				if ((this._KMID != value))
-				{
-					this.OnKMIDChanging(value);
-					this.SendPropertyChanging();
-					this._KMID = value;
-					this.SendPropertyChanged("KMID");
-					this.OnKMIDChanged();
 				}
 			}
 		}
@@ -4452,13 +4561,11 @@ namespace Cinema_Chains
 		
 		private int _MaLichChieu;
 		
-		private string _LCID;
-		
 		private System.Nullable<int> _MaPhim;
 		
 		private System.Nullable<int> _MaPhong;
 		
-		private System.Nullable<System.DateTime> _NgayChieu;
+		private System.DateTime _NgayChieu;
 		
 		private System.Nullable<System.DateTime> _GioBatDau;
 		
@@ -4480,13 +4587,11 @@ namespace Cinema_Chains
     partial void OnCreated();
     partial void OnMaLichChieuChanging(int value);
     partial void OnMaLichChieuChanged();
-    partial void OnLCIDChanging(string value);
-    partial void OnLCIDChanged();
     partial void OnMaPhimChanging(System.Nullable<int> value);
     partial void OnMaPhimChanged();
     partial void OnMaPhongChanging(System.Nullable<int> value);
     partial void OnMaPhongChanged();
-    partial void OnNgayChieuChanging(System.Nullable<System.DateTime> value);
+    partial void OnNgayChieuChanging(System.DateTime value);
     partial void OnNgayChieuChanged();
     partial void OnGioBatDauChanging(System.Nullable<System.DateTime> value);
     partial void OnGioBatDauChanged();
@@ -4522,26 +4627,6 @@ namespace Cinema_Chains
 					this._MaLichChieu = value;
 					this.SendPropertyChanged("MaLichChieu");
 					this.OnMaLichChieuChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LCID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string LCID
-		{
-			get
-			{
-				return this._LCID;
-			}
-			set
-			{
-				if ((this._LCID != value))
-				{
-					this.OnLCIDChanging(value);
-					this.SendPropertyChanging();
-					this._LCID = value;
-					this.SendPropertyChanged("LCID");
-					this.OnLCIDChanged();
 				}
 			}
 		}
@@ -4594,8 +4679,8 @@ namespace Cinema_Chains
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NgayChieu", DbType="DateTime")]
-		public System.Nullable<System.DateTime> NgayChieu
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NgayChieu", DbType="DateTime NOT NULL")]
+		public System.DateTime NgayChieu
 		{
 			get
 			{
@@ -4816,13 +4901,13 @@ namespace Cinema_Chains
 		
 		private int _MaHang;
 		
-		private string _MHID;
-		
 		private string _TenHang;
 		
 		private string _LoaiHang;
 		
-		private string _DonVi;
+		private string _DonViNhap;
+		
+		private string _DonViBan;
 		
 		private decimal _GiaNhap;
 		
@@ -4831,8 +4916,6 @@ namespace Cinema_Chains
 		private string _GhiChu;
 		
 		private string _HinhAnh;
-		
-		private int _TrangThai;
 		
 		private EntitySet<ChiTietCombo> _ChiTietCombos;
 		
@@ -4848,14 +4931,14 @@ namespace Cinema_Chains
     partial void OnCreated();
     partial void OnMaHangChanging(int value);
     partial void OnMaHangChanged();
-    partial void OnMHIDChanging(string value);
-    partial void OnMHIDChanged();
     partial void OnTenHangChanging(string value);
     partial void OnTenHangChanged();
     partial void OnLoaiHangChanging(string value);
     partial void OnLoaiHangChanged();
-    partial void OnDonViChanging(string value);
-    partial void OnDonViChanged();
+    partial void OnDonViNhapChanging(string value);
+    partial void OnDonViNhapChanged();
+    partial void OnDonViBanChanging(string value);
+    partial void OnDonViBanChanged();
     partial void OnGiaNhapChanging(decimal value);
     partial void OnGiaNhapChanged();
     partial void OnGiaBanChanging(decimal value);
@@ -4864,8 +4947,6 @@ namespace Cinema_Chains
     partial void OnGhiChuChanged();
     partial void OnHinhAnhChanging(string value);
     partial void OnHinhAnhChanged();
-    partial void OnTrangThaiChanging(int value);
-    partial void OnTrangThaiChanged();
     #endregion
 		
 		public MatHang()
@@ -4893,26 +4974,6 @@ namespace Cinema_Chains
 					this._MaHang = value;
 					this.SendPropertyChanged("MaHang");
 					this.OnMaHangChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MHID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string MHID
-		{
-			get
-			{
-				return this._MHID;
-			}
-			set
-			{
-				if ((this._MHID != value))
-				{
-					this.OnMHIDChanging(value);
-					this.SendPropertyChanging();
-					this._MHID = value;
-					this.SendPropertyChanged("MHID");
-					this.OnMHIDChanged();
 				}
 			}
 		}
@@ -4957,22 +5018,42 @@ namespace Cinema_Chains
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DonVi", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string DonVi
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DonViNhap", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string DonViNhap
 		{
 			get
 			{
-				return this._DonVi;
+				return this._DonViNhap;
 			}
 			set
 			{
-				if ((this._DonVi != value))
+				if ((this._DonViNhap != value))
 				{
-					this.OnDonViChanging(value);
+					this.OnDonViNhapChanging(value);
 					this.SendPropertyChanging();
-					this._DonVi = value;
-					this.SendPropertyChanged("DonVi");
-					this.OnDonViChanged();
+					this._DonViNhap = value;
+					this.SendPropertyChanged("DonViNhap");
+					this.OnDonViNhapChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DonViBan", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string DonViBan
+		{
+			get
+			{
+				return this._DonViBan;
+			}
+			set
+			{
+				if ((this._DonViBan != value))
+				{
+					this.OnDonViBanChanging(value);
+					this.SendPropertyChanging();
+					this._DonViBan = value;
+					this.SendPropertyChanged("DonViBan");
+					this.OnDonViBanChanged();
 				}
 			}
 		}
@@ -5053,26 +5134,6 @@ namespace Cinema_Chains
 					this._HinhAnh = value;
 					this.SendPropertyChanged("HinhAnh");
 					this.OnHinhAnhChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TrangThai", DbType="Int NOT NULL")]
-		public int TrangThai
-		{
-			get
-			{
-				return this._TrangThai;
-			}
-			set
-			{
-				if ((this._TrangThai != value))
-				{
-					this.OnTrangThaiChanging(value);
-					this.SendPropertyChanging();
-					this._TrangThai = value;
-					this.SendPropertyChanged("TrangThai");
-					this.OnTrangThaiChanged();
 				}
 			}
 		}
@@ -5206,8 +5267,6 @@ namespace Cinema_Chains
 		
 		private int _MaNCC;
 		
-		private string _CCID;
-		
 		private string _TenNCC;
 		
 		private string _DiaChi;
@@ -5224,8 +5283,6 @@ namespace Cinema_Chains
     partial void OnCreated();
     partial void OnMaNCCChanging(int value);
     partial void OnMaNCCChanged();
-    partial void OnCCIDChanging(string value);
-    partial void OnCCIDChanged();
     partial void OnTenNCCChanging(string value);
     partial void OnTenNCCChanged();
     partial void OnDiaChiChanging(string value);
@@ -5258,26 +5315,6 @@ namespace Cinema_Chains
 					this._MaNCC = value;
 					this.SendPropertyChanged("MaNCC");
 					this.OnMaNCCChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CCID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string CCID
-		{
-			get
-			{
-				return this._CCID;
-			}
-			set
-			{
-				if ((this._CCID != value))
-				{
-					this.OnCCIDChanging(value);
-					this.SendPropertyChanging();
-					this._CCID = value;
-					this.SendPropertyChanged("CCID");
-					this.OnCCIDChanged();
 				}
 			}
 		}
@@ -5416,8 +5453,6 @@ namespace Cinema_Chains
 		
 		private int _MaNV;
 		
-		private string _NVID;
-		
 		private string _HoTen;
 		
 		private string _ChucVu;
@@ -5452,8 +5487,6 @@ namespace Cinema_Chains
     partial void OnCreated();
     partial void OnMaNVChanging(int value);
     partial void OnMaNVChanged();
-    partial void OnNVIDChanging(string value);
-    partial void OnNVIDChanged();
     partial void OnHoTenChanging(string value);
     partial void OnHoTenChanged();
     partial void OnChucVuChanging(string value);
@@ -5498,26 +5531,6 @@ namespace Cinema_Chains
 					this._MaNV = value;
 					this.SendPropertyChanged("MaNV");
 					this.OnMaNVChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NVID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string NVID
-		{
-			get
-			{
-				return this._NVID;
-			}
-			set
-			{
-				if ((this._NVID != value))
-				{
-					this.OnNVIDChanging(value);
-					this.SendPropertyChanging();
-					this._NVID = value;
-					this.SendPropertyChanged("NVID");
-					this.OnNVIDChanged();
 				}
 			}
 		}
@@ -5879,8 +5892,6 @@ namespace Cinema_Chains
 		
 		private int _MaNPP;
 		
-		private string _PPID;
-		
 		private string _TenNPP;
 		
 		private string _DiaChi;
@@ -5889,14 +5900,14 @@ namespace Cinema_Chains
 		
 		private EntitySet<GiayPhepPhatHanh> _GiayPhepPhatHanhs;
 		
+		private EntitySet<Phim> _Phims;
+		
     #region Extensibility Method Definitions
     partial void OnLoaded();
     partial void OnValidate(System.Data.Linq.ChangeAction action);
     partial void OnCreated();
     partial void OnMaNPPChanging(int value);
     partial void OnMaNPPChanged();
-    partial void OnPPIDChanging(string value);
-    partial void OnPPIDChanged();
     partial void OnTenNPPChanging(string value);
     partial void OnTenNPPChanged();
     partial void OnDiaChiChanging(string value);
@@ -5908,6 +5919,7 @@ namespace Cinema_Chains
 		public NhaPhanPhoi()
 		{
 			this._GiayPhepPhatHanhs = new EntitySet<GiayPhepPhatHanh>(new Action<GiayPhepPhatHanh>(this.attach_GiayPhepPhatHanhs), new Action<GiayPhepPhatHanh>(this.detach_GiayPhepPhatHanhs));
+			this._Phims = new EntitySet<Phim>(new Action<Phim>(this.attach_Phims), new Action<Phim>(this.detach_Phims));
 			OnCreated();
 		}
 		
@@ -5927,26 +5939,6 @@ namespace Cinema_Chains
 					this._MaNPP = value;
 					this.SendPropertyChanged("MaNPP");
 					this.OnMaNPPChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PPID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string PPID
-		{
-			get
-			{
-				return this._PPID;
-			}
-			set
-			{
-				if ((this._PPID != value))
-				{
-					this.OnPPIDChanging(value);
-					this.SendPropertyChanging();
-					this._PPID = value;
-					this.SendPropertyChanged("PPID");
-					this.OnPPIDChanged();
 				}
 			}
 		}
@@ -6024,6 +6016,19 @@ namespace Cinema_Chains
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="NhaPhanPhoi_Phim", Storage="_Phims", ThisKey="MaNPP", OtherKey="MaNPP")]
+		public EntitySet<Phim> Phims
+		{
+			get
+			{
+				return this._Phims;
+			}
+			set
+			{
+				this._Phims.Assign(value);
+			}
+		}
+		
 		public event PropertyChangingEventHandler PropertyChanging;
 		
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -6055,6 +6060,18 @@ namespace Cinema_Chains
 			this.SendPropertyChanging();
 			entity.NhaPhanPhoi = null;
 		}
+		
+		private void attach_Phims(Phim entity)
+		{
+			this.SendPropertyChanging();
+			entity.NhaPhanPhoi = this;
+		}
+		
+		private void detach_Phims(Phim entity)
+		{
+			this.SendPropertyChanging();
+			entity.NhaPhanPhoi = null;
+		}
 	}
 	
 	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.PhanPhoiPhim")]
@@ -6062,8 +6079,6 @@ namespace Cinema_Chains
 	{
 		
 		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-		
-		private int _MaPhanPhoi;
 		
 		private int _MaPhim;
 		
@@ -6081,8 +6096,6 @@ namespace Cinema_Chains
     partial void OnLoaded();
     partial void OnValidate(System.Data.Linq.ChangeAction action);
     partial void OnCreated();
-    partial void OnMaPhanPhoiChanging(int value);
-    partial void OnMaPhanPhoiChanged();
     partial void OnMaPhimChanging(int value);
     partial void OnMaPhimChanged();
     partial void OnMaRapChanging(int value);
@@ -6100,27 +6113,7 @@ namespace Cinema_Chains
 			OnCreated();
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaPhanPhoi", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
-		public int MaPhanPhoi
-		{
-			get
-			{
-				return this._MaPhanPhoi;
-			}
-			set
-			{
-				if ((this._MaPhanPhoi != value))
-				{
-					this.OnMaPhanPhoiChanging(value);
-					this.SendPropertyChanging();
-					this._MaPhanPhoi = value;
-					this.SendPropertyChanged("MaPhanPhoi");
-					this.OnMaPhanPhoiChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaPhim", DbType="Int NOT NULL")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaPhim", DbType="Int NOT NULL", IsPrimaryKey=true)]
 		public int MaPhim
 		{
 			get
@@ -6144,7 +6137,7 @@ namespace Cinema_Chains
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaRap", DbType="Int NOT NULL")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaRap", DbType="Int NOT NULL", IsPrimaryKey=true)]
 		public int MaRap
 		{
 			get
@@ -6305,15 +6298,11 @@ namespace Cinema_Chains
 		
 		private int _MaPhieuNhap;
 		
-		private string _PNID;
-		
 		private System.DateTime _NgayNhap;
 		
 		private int _MaNCC;
 		
 		private System.Nullable<int> _MaNV;
-		
-		private string _TrangThai;
 		
 		private EntitySet<ChiTietPhieuNhap> _ChiTietPhieuNhaps;
 		
@@ -6327,16 +6316,12 @@ namespace Cinema_Chains
     partial void OnCreated();
     partial void OnMaPhieuNhapChanging(int value);
     partial void OnMaPhieuNhapChanged();
-    partial void OnPNIDChanging(string value);
-    partial void OnPNIDChanged();
     partial void OnNgayNhapChanging(System.DateTime value);
     partial void OnNgayNhapChanged();
     partial void OnMaNCCChanging(int value);
     partial void OnMaNCCChanged();
     partial void OnMaNVChanging(System.Nullable<int> value);
     partial void OnMaNVChanged();
-    partial void OnTrangThaiChanging(string value);
-    partial void OnTrangThaiChanged();
     #endregion
 		
 		public PhieuNhap()
@@ -6363,26 +6348,6 @@ namespace Cinema_Chains
 					this._MaPhieuNhap = value;
 					this.SendPropertyChanged("MaPhieuNhap");
 					this.OnMaPhieuNhapChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PNID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string PNID
-		{
-			get
-			{
-				return this._PNID;
-			}
-			set
-			{
-				if ((this._PNID != value))
-				{
-					this.OnPNIDChanging(value);
-					this.SendPropertyChanging();
-					this._PNID = value;
-					this.SendPropertyChanged("PNID");
-					this.OnPNIDChanged();
 				}
 			}
 		}
@@ -6451,26 +6416,6 @@ namespace Cinema_Chains
 					this._MaNV = value;
 					this.SendPropertyChanged("MaNV");
 					this.OnMaNVChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TrangThai", DbType="NVarChar(10)")]
-		public string TrangThai
-		{
-			get
-			{
-				return this._TrangThai;
-			}
-			set
-			{
-				if ((this._TrangThai != value))
-				{
-					this.OnTrangThaiChanging(value);
-					this.SendPropertyChanging();
-					this._TrangThai = value;
-					this.SendPropertyChanged("TrangThai");
-					this.OnTrangThaiChanged();
 				}
 			}
 		}
@@ -6597,8 +6542,6 @@ namespace Cinema_Chains
 		
 		private int _MaPhim;
 		
-		private string _PMID;
-		
 		private string _TenPhim;
 		
 		private System.Nullable<int> _ThoiLuong;
@@ -6607,9 +6550,11 @@ namespace Cinema_Chains
 		
 		private string _HinhAnh;
 		
-		private string _DaoDien;
+		private string _MoTa;
 		
-		private string _DienVien;
+		private int _MaNPP;
+		
+		private EntitySet<DanhGia> _DanhGias;
 		
 		private EntitySet<GiayPhepPhatHanh> _GiayPhepPhatHanhs;
 		
@@ -6621,14 +6566,14 @@ namespace Cinema_Chains
 		
 		private EntitySet<Phim_TheLoai> _Phim_TheLoais;
 		
+		private EntityRef<NhaPhanPhoi> _NhaPhanPhoi;
+		
     #region Extensibility Method Definitions
     partial void OnLoaded();
     partial void OnValidate(System.Data.Linq.ChangeAction action);
     partial void OnCreated();
     partial void OnMaPhimChanging(int value);
     partial void OnMaPhimChanged();
-    partial void OnPMIDChanging(string value);
-    partial void OnPMIDChanged();
     partial void OnTenPhimChanging(string value);
     partial void OnTenPhimChanged();
     partial void OnThoiLuongChanging(System.Nullable<int> value);
@@ -6637,19 +6582,21 @@ namespace Cinema_Chains
     partial void OnTrangThaiChanged();
     partial void OnHinhAnhChanging(string value);
     partial void OnHinhAnhChanged();
-    partial void OnDaoDienChanging(string value);
-    partial void OnDaoDienChanged();
-    partial void OnDienVienChanging(string value);
-    partial void OnDienVienChanged();
+    partial void OnMoTaChanging(string value);
+    partial void OnMoTaChanged();
+    partial void OnMaNPPChanging(int value);
+    partial void OnMaNPPChanged();
     #endregion
 		
 		public Phim()
 		{
+			this._DanhGias = new EntitySet<DanhGia>(new Action<DanhGia>(this.attach_DanhGias), new Action<DanhGia>(this.detach_DanhGias));
 			this._GiayPhepPhatHanhs = new EntitySet<GiayPhepPhatHanh>(new Action<GiayPhepPhatHanh>(this.attach_GiayPhepPhatHanhs), new Action<GiayPhepPhatHanh>(this.detach_GiayPhepPhatHanhs));
 			this._KhuyenMai_Phims = new EntitySet<KhuyenMai_Phim>(new Action<KhuyenMai_Phim>(this.attach_KhuyenMai_Phims), new Action<KhuyenMai_Phim>(this.detach_KhuyenMai_Phims));
 			this._LichChieus = new EntitySet<LichChieu>(new Action<LichChieu>(this.attach_LichChieus), new Action<LichChieu>(this.detach_LichChieus));
 			this._PhanPhoiPhims = new EntitySet<PhanPhoiPhim>(new Action<PhanPhoiPhim>(this.attach_PhanPhoiPhims), new Action<PhanPhoiPhim>(this.detach_PhanPhoiPhims));
 			this._Phim_TheLoais = new EntitySet<Phim_TheLoai>(new Action<Phim_TheLoai>(this.attach_Phim_TheLoais), new Action<Phim_TheLoai>(this.detach_Phim_TheLoais));
+			this._NhaPhanPhoi = default(EntityRef<NhaPhanPhoi>);
 			OnCreated();
 		}
 		
@@ -6669,26 +6616,6 @@ namespace Cinema_Chains
 					this._MaPhim = value;
 					this.SendPropertyChanged("MaPhim");
 					this.OnMaPhimChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PMID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string PMID
-		{
-			get
-			{
-				return this._PMID;
-			}
-			set
-			{
-				if ((this._PMID != value))
-				{
-					this.OnPMIDChanging(value);
-					this.SendPropertyChanging();
-					this._PMID = value;
-					this.SendPropertyChanged("PMID");
-					this.OnPMIDChanged();
 				}
 			}
 		}
@@ -6773,43 +6700,60 @@ namespace Cinema_Chains
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DaoDien", DbType="NVarChar(100)")]
-		public string DaoDien
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MoTa", DbType="NVarChar(500)")]
+		public string MoTa
 		{
 			get
 			{
-				return this._DaoDien;
+				return this._MoTa;
 			}
 			set
 			{
-				if ((this._DaoDien != value))
+				if ((this._MoTa != value))
 				{
-					this.OnDaoDienChanging(value);
+					this.OnMoTaChanging(value);
 					this.SendPropertyChanging();
-					this._DaoDien = value;
-					this.SendPropertyChanged("DaoDien");
-					this.OnDaoDienChanged();
+					this._MoTa = value;
+					this.SendPropertyChanged("MoTa");
+					this.OnMoTaChanged();
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DienVien", DbType="NVarChar(255)")]
-		public string DienVien
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaNPP", DbType="Int NOT NULL")]
+		public int MaNPP
 		{
 			get
 			{
-				return this._DienVien;
+				return this._MaNPP;
 			}
 			set
 			{
-				if ((this._DienVien != value))
+				if ((this._MaNPP != value))
 				{
-					this.OnDienVienChanging(value);
+					if (this._NhaPhanPhoi.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnMaNPPChanging(value);
 					this.SendPropertyChanging();
-					this._DienVien = value;
-					this.SendPropertyChanged("DienVien");
-					this.OnDienVienChanged();
+					this._MaNPP = value;
+					this.SendPropertyChanged("MaNPP");
+					this.OnMaNPPChanged();
 				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Phim_DanhGia", Storage="_DanhGias", ThisKey="MaPhim", OtherKey="MaPhim")]
+		public EntitySet<DanhGia> DanhGias
+		{
+			get
+			{
+				return this._DanhGias;
+			}
+			set
+			{
+				this._DanhGias.Assign(value);
 			}
 		}
 		
@@ -6878,6 +6822,40 @@ namespace Cinema_Chains
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="NhaPhanPhoi_Phim", Storage="_NhaPhanPhoi", ThisKey="MaNPP", OtherKey="MaNPP", IsForeignKey=true)]
+		public NhaPhanPhoi NhaPhanPhoi
+		{
+			get
+			{
+				return this._NhaPhanPhoi.Entity;
+			}
+			set
+			{
+				NhaPhanPhoi previousValue = this._NhaPhanPhoi.Entity;
+				if (((previousValue != value) 
+							|| (this._NhaPhanPhoi.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._NhaPhanPhoi.Entity = null;
+						previousValue.Phims.Remove(this);
+					}
+					this._NhaPhanPhoi.Entity = value;
+					if ((value != null))
+					{
+						value.Phims.Add(this);
+						this._MaNPP = value.MaNPP;
+					}
+					else
+					{
+						this._MaNPP = default(int);
+					}
+					this.SendPropertyChanged("NhaPhanPhoi");
+				}
+			}
+		}
+		
 		public event PropertyChangingEventHandler PropertyChanging;
 		
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -6896,6 +6874,18 @@ namespace Cinema_Chains
 			{
 				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
 			}
+		}
+		
+		private void attach_DanhGias(DanhGia entity)
+		{
+			this.SendPropertyChanging();
+			entity.Phim = this;
+		}
+		
+		private void detach_DanhGias(DanhGia entity)
+		{
+			this.SendPropertyChanging();
+			entity.Phim = null;
 		}
 		
 		private void attach_GiayPhepPhatHanhs(GiayPhepPhatHanh entity)
@@ -7135,8 +7125,6 @@ namespace Cinema_Chains
 		
 		private int _MaPhong;
 		
-		private string _PCID;
-		
 		private string _TenPhong;
 		
 		private System.Nullable<int> _SuaChua;
@@ -7155,8 +7143,6 @@ namespace Cinema_Chains
     partial void OnCreated();
     partial void OnMaPhongChanging(int value);
     partial void OnMaPhongChanged();
-    partial void OnPCIDChanging(string value);
-    partial void OnPCIDChanged();
     partial void OnTenPhongChanging(string value);
     partial void OnTenPhongChanged();
     partial void OnSuaChuaChanging(System.Nullable<int> value);
@@ -7189,26 +7175,6 @@ namespace Cinema_Chains
 					this._MaPhong = value;
 					this.SendPropertyChanged("MaPhong");
 					this.OnMaPhongChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PCID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string PCID
-		{
-			get
-			{
-				return this._PCID;
-			}
-			set
-			{
-				if ((this._PCID != value))
-				{
-					this.OnPCIDChanging(value);
-					this.SendPropertyChanging();
-					this._PCID = value;
-					this.SendPropertyChanged("PCID");
-					this.OnPCIDChanged();
 				}
 			}
 		}
@@ -7390,8 +7356,6 @@ namespace Cinema_Chains
 		
 		private int _MaRap;
 		
-		private string _RPID;
-		
 		private string _TenRap;
 		
 		private string _DiaChi;
@@ -7410,8 +7374,6 @@ namespace Cinema_Chains
     partial void OnCreated();
     partial void OnMaRapChanging(int value);
     partial void OnMaRapChanged();
-    partial void OnRPIDChanging(string value);
-    partial void OnRPIDChanged();
     partial void OnTenRapChanging(string value);
     partial void OnTenRapChanged();
     partial void OnDiaChiChanging(string value);
@@ -7444,26 +7406,6 @@ namespace Cinema_Chains
 					this._MaRap = value;
 					this.SendPropertyChanged("MaRap");
 					this.OnMaRapChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RPID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string RPID
-		{
-			get
-			{
-				return this._RPID;
-			}
-			set
-			{
-				if ((this._RPID != value))
-				{
-					this.OnRPIDChanging(value);
-					this.SendPropertyChanging();
-					this._RPID = value;
-					this.SendPropertyChanged("RPID");
-					this.OnRPIDChanged();
 				}
 			}
 		}
@@ -7621,624 +7563,6 @@ namespace Cinema_Chains
 		{
 			this.SendPropertyChanging();
 			entity.Rap = null;
-		}
-	}
-	
-	public partial class sp_LayDanhSachGiayPhepPhatHanhResult
-	{
-		
-		private int _MaGiayPhep;
-		
-		private string _SoGiayPhep;
-		
-		private System.Nullable<System.DateTime> _NgayCap;
-		
-		private System.Nullable<System.DateTime> _HanSuDung;
-		
-		private string _CoQuanCap;
-		
-		private int _MaPhim;
-		
-		private string _TenPhim;
-		
-		private int _MaNPP;
-		
-		private string _TenNPP;
-		
-		public sp_LayDanhSachGiayPhepPhatHanhResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaGiayPhep", DbType="Int NOT NULL")]
-		public int MaGiayPhep
-		{
-			get
-			{
-				return this._MaGiayPhep;
-			}
-			set
-			{
-				if ((this._MaGiayPhep != value))
-				{
-					this._MaGiayPhep = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SoGiayPhep", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string SoGiayPhep
-		{
-			get
-			{
-				return this._SoGiayPhep;
-			}
-			set
-			{
-				if ((this._SoGiayPhep != value))
-				{
-					this._SoGiayPhep = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NgayCap", DbType="Date")]
-		public System.Nullable<System.DateTime> NgayCap
-		{
-			get
-			{
-				return this._NgayCap;
-			}
-			set
-			{
-				if ((this._NgayCap != value))
-				{
-					this._NgayCap = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HanSuDung", DbType="Date")]
-		public System.Nullable<System.DateTime> HanSuDung
-		{
-			get
-			{
-				return this._HanSuDung;
-			}
-			set
-			{
-				if ((this._HanSuDung != value))
-				{
-					this._HanSuDung = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CoQuanCap", DbType="NVarChar(100)")]
-		public string CoQuanCap
-		{
-			get
-			{
-				return this._CoQuanCap;
-			}
-			set
-			{
-				if ((this._CoQuanCap != value))
-				{
-					this._CoQuanCap = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaPhim", DbType="Int NOT NULL")]
-		public int MaPhim
-		{
-			get
-			{
-				return this._MaPhim;
-			}
-			set
-			{
-				if ((this._MaPhim != value))
-				{
-					this._MaPhim = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TenPhim", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
-		public string TenPhim
-		{
-			get
-			{
-				return this._TenPhim;
-			}
-			set
-			{
-				if ((this._TenPhim != value))
-				{
-					this._TenPhim = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaNPP", DbType="Int NOT NULL")]
-		public int MaNPP
-		{
-			get
-			{
-				return this._MaNPP;
-			}
-			set
-			{
-				if ((this._MaNPP != value))
-				{
-					this._MaNPP = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TenNPP", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
-		public string TenNPP
-		{
-			get
-			{
-				return this._TenNPP;
-			}
-			set
-			{
-				if ((this._TenNPP != value))
-				{
-					this._TenNPP = value;
-				}
-			}
-		}
-	}
-	
-	public partial class sp_LayLichChieuTheoPhim_TheoNgayResult
-	{
-		
-		private string _LCID;
-		
-		private System.Nullable<int> _MaPhim;
-		
-		private string _TenPhim;
-		
-		private System.Nullable<System.DateTime> _NgayChieu;
-		
-		private System.Nullable<System.DateTime> _GioBatDau;
-		
-		private System.Nullable<System.DateTime> _GioKetThuc;
-		
-		private string _TrangThai;
-		
-		private System.Nullable<decimal> _GiaVe;
-		
-		private int _MaPhong;
-		
-		private string _TenPhong;
-		
-		private int _MaRap;
-		
-		private string _TenRap;
-		
-		public sp_LayLichChieuTheoPhim_TheoNgayResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LCID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string LCID
-		{
-			get
-			{
-				return this._LCID;
-			}
-			set
-			{
-				if ((this._LCID != value))
-				{
-					this._LCID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaPhim", DbType="Int")]
-		public System.Nullable<int> MaPhim
-		{
-			get
-			{
-				return this._MaPhim;
-			}
-			set
-			{
-				if ((this._MaPhim != value))
-				{
-					this._MaPhim = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TenPhim", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
-		public string TenPhim
-		{
-			get
-			{
-				return this._TenPhim;
-			}
-			set
-			{
-				if ((this._TenPhim != value))
-				{
-					this._TenPhim = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NgayChieu", DbType="DateTime")]
-		public System.Nullable<System.DateTime> NgayChieu
-		{
-			get
-			{
-				return this._NgayChieu;
-			}
-			set
-			{
-				if ((this._NgayChieu != value))
-				{
-					this._NgayChieu = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_GioBatDau", DbType="DateTime")]
-		public System.Nullable<System.DateTime> GioBatDau
-		{
-			get
-			{
-				return this._GioBatDau;
-			}
-			set
-			{
-				if ((this._GioBatDau != value))
-				{
-					this._GioBatDau = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_GioKetThuc", DbType="DateTime")]
-		public System.Nullable<System.DateTime> GioKetThuc
-		{
-			get
-			{
-				return this._GioKetThuc;
-			}
-			set
-			{
-				if ((this._GioKetThuc != value))
-				{
-					this._GioKetThuc = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TrangThai", DbType="NVarChar(50)")]
-		public string TrangThai
-		{
-			get
-			{
-				return this._TrangThai;
-			}
-			set
-			{
-				if ((this._TrangThai != value))
-				{
-					this._TrangThai = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_GiaVe", DbType="Decimal(18,0)")]
-		public System.Nullable<decimal> GiaVe
-		{
-			get
-			{
-				return this._GiaVe;
-			}
-			set
-			{
-				if ((this._GiaVe != value))
-				{
-					this._GiaVe = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaPhong", DbType="Int NOT NULL")]
-		public int MaPhong
-		{
-			get
-			{
-				return this._MaPhong;
-			}
-			set
-			{
-				if ((this._MaPhong != value))
-				{
-					this._MaPhong = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TenPhong", DbType="NVarChar(50)")]
-		public string TenPhong
-		{
-			get
-			{
-				return this._TenPhong;
-			}
-			set
-			{
-				if ((this._TenPhong != value))
-				{
-					this._TenPhong = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaRap", DbType="Int NOT NULL")]
-		public int MaRap
-		{
-			get
-			{
-				return this._MaRap;
-			}
-			set
-			{
-				if ((this._MaRap != value))
-				{
-					this._MaRap = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TenRap", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
-		public string TenRap
-		{
-			get
-			{
-				return this._TenRap;
-			}
-			set
-			{
-				if ((this._TenRap != value))
-				{
-					this._TenRap = value;
-				}
-			}
-		}
-	}
-	
-	public partial class sp_LayLichChieuTheoPhimResult
-	{
-		
-		private string _LCID;
-		
-		private System.Nullable<int> _MaPhim;
-		
-		private string _TenPhim;
-		
-		private System.Nullable<System.DateTime> _NgayChieu;
-		
-		private System.Nullable<System.DateTime> _GioBatDau;
-		
-		private System.Nullable<System.DateTime> _GioKetThuc;
-		
-		private string _TrangThai;
-		
-		private System.Nullable<decimal> _GiaVe;
-		
-		private int _MaPhong;
-		
-		private string _TenPhong;
-		
-		private int _MaRap;
-		
-		private string _TenRap;
-		
-		public sp_LayLichChieuTheoPhimResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LCID", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
-		public string LCID
-		{
-			get
-			{
-				return this._LCID;
-			}
-			set
-			{
-				if ((this._LCID != value))
-				{
-					this._LCID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaPhim", DbType="Int")]
-		public System.Nullable<int> MaPhim
-		{
-			get
-			{
-				return this._MaPhim;
-			}
-			set
-			{
-				if ((this._MaPhim != value))
-				{
-					this._MaPhim = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TenPhim", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
-		public string TenPhim
-		{
-			get
-			{
-				return this._TenPhim;
-			}
-			set
-			{
-				if ((this._TenPhim != value))
-				{
-					this._TenPhim = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NgayChieu", DbType="DateTime")]
-		public System.Nullable<System.DateTime> NgayChieu
-		{
-			get
-			{
-				return this._NgayChieu;
-			}
-			set
-			{
-				if ((this._NgayChieu != value))
-				{
-					this._NgayChieu = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_GioBatDau", DbType="DateTime")]
-		public System.Nullable<System.DateTime> GioBatDau
-		{
-			get
-			{
-				return this._GioBatDau;
-			}
-			set
-			{
-				if ((this._GioBatDau != value))
-				{
-					this._GioBatDau = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_GioKetThuc", DbType="DateTime")]
-		public System.Nullable<System.DateTime> GioKetThuc
-		{
-			get
-			{
-				return this._GioKetThuc;
-			}
-			set
-			{
-				if ((this._GioKetThuc != value))
-				{
-					this._GioKetThuc = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TrangThai", DbType="NVarChar(50)")]
-		public string TrangThai
-		{
-			get
-			{
-				return this._TrangThai;
-			}
-			set
-			{
-				if ((this._TrangThai != value))
-				{
-					this._TrangThai = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_GiaVe", DbType="Decimal(18,0)")]
-		public System.Nullable<decimal> GiaVe
-		{
-			get
-			{
-				return this._GiaVe;
-			}
-			set
-			{
-				if ((this._GiaVe != value))
-				{
-					this._GiaVe = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaPhong", DbType="Int NOT NULL")]
-		public int MaPhong
-		{
-			get
-			{
-				return this._MaPhong;
-			}
-			set
-			{
-				if ((this._MaPhong != value))
-				{
-					this._MaPhong = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TenPhong", DbType="NVarChar(50)")]
-		public string TenPhong
-		{
-			get
-			{
-				return this._TenPhong;
-			}
-			set
-			{
-				if ((this._TenPhong != value))
-				{
-					this._TenPhong = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MaRap", DbType="Int NOT NULL")]
-		public int MaRap
-		{
-			get
-			{
-				return this._MaRap;
-			}
-			set
-			{
-				if ((this._MaRap != value))
-				{
-					this._MaRap = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TenRap", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
-		public string TenRap
-		{
-			get
-			{
-				return this._TenRap;
-			}
-			set
-			{
-				if ((this._TenRap != value))
-				{
-					this._TenRap = value;
-				}
-			}
 		}
 	}
 }

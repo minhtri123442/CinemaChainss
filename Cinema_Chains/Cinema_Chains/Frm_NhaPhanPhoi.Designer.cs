@@ -154,7 +154,7 @@
             this.panel1.Controls.Add(this.lbDiaChi);
             this.panel1.Controls.Add(this.txtDiaChi);
             this.panel1.Location = new System.Drawing.Point(16, 82);
-            this.panel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panel1.Margin = new System.Windows.Forms.Padding(4);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(666, 350);
             this.panel1.TabIndex = 76;

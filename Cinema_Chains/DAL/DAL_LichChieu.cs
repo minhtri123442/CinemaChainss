@@ -19,6 +19,7 @@ namespace DAL
                             lc.MaLichChieu,
                             lc.MaPhim,
                             lc.MaPhong,
+                            lc.LCID,
                             lc.NgayChieu,
                             lc.GioBatDau,
                             lc.GioKetThuc,
@@ -38,6 +39,7 @@ namespace DAL
                 {
                     MaPhim = lichChieu.maPhim,
                     MaPhong = lichChieu.maPhong,
+                    LCID = lichChieu.lichChieuID,
                     NgayChieu = lichChieu.ngayChieu,
                     GioBatDau = lichChieu.gioBatDau,
                     GioKetThuc = lichChieu.gioKetThuc,
@@ -64,6 +66,7 @@ namespace DAL
 
                 lc.MaPhim = lichChieu.maPhim;
                 lc.MaPhong = lichChieu.maPhong;
+                lc.LCID = lichChieu.lichChieuID;
                 lc.NgayChieu = lichChieu.ngayChieu;
                 lc.GioBatDau = lichChieu.gioBatDau;
                 lc.GioKetThuc = lichChieu.gioKetThuc;
@@ -103,6 +106,7 @@ namespace DAL
             try
             {
                 var trungLich = db.LichChieus.Any(lc =>
+                    lc.MaLichChieu != lichChieu.maLichChieu && // loại trừ chính nó
                     lc.MaPhong == lichChieu.maPhong &&
                     lc.NgayChieu.HasValue && lichChieu.ngayChieu.HasValue &&
                     lc.NgayChieu.Value.Date == lichChieu.ngayChieu.Value.Date &&

@@ -84,11 +84,11 @@ namespace Cinema_Chains
             string email = txt_EmailDangNhap.Text.Trim();
             string matKhau = txt_MKDangNhap.Text.Trim();
 
-            // Ẩn tất cả lỗi trước khi kiểm tra
+            // 🔹 Ẩn tất cả lỗi trước khi kiểm tra
             lbLoiEmail.Visible = false;
             lbLoiMK.Visible = false;
 
-            //Kiểm tra trống
+            // 🔹 Kiểm tra trống
             if (string.IsNullOrEmpty(email))
             {
                 lbLoiEmail.Text = "Vui lòng nhập email!";
@@ -108,7 +108,9 @@ namespace Cinema_Chains
                 lbLoiMK.Visible = false;
 
                 Frm_GiaoDienAdmin frm = new Frm_GiaoDienAdmin();
-                frm.Show();
+                this.Hide();
+                frm.ShowDialog();
+                this.Close();
                 return;
             }
 
@@ -134,7 +136,9 @@ namespace Cinema_Chains
                 lbLoiMK.Visible = false;
 
                 Frm_GiaoDienKhachHang f = new Frm_GiaoDienKhachHang(nv);
-                f.Show();
+                this.Hide();
+                f.ShowDialog();
+                this.Close();
             }
             else
             {
@@ -143,6 +147,10 @@ namespace Cinema_Chains
                 lbLoiEmail.Visible = true;
                 lbLoiMK.Visible = true;
             }
+
+
+
+
         }
 
 

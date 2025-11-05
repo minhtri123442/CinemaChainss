@@ -1,404 +1,417 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 17, 34.625" name="Cinema_Chains">
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 17.25, 31.125" name="Cinema_Chains">
   <DataContextMoniker Name="/Cinema_ChainsDataContext" />
   <nestedChildShapes>
-    <classShape Id="96838892-117c-400f-af5c-33a36cf9d58f" absoluteBounds="6.25, 20.75, 2, 1.9631982421875023">
+    <classShape Id="eebbe91b-5f04-456a-9eda-d5d6c2247d1e" absoluteBounds="6.25, 20.25, 2, 1.9631982421875023">
       <DataClassMoniker Name="/Cinema_ChainsDataContext/BangLuong" />
       <nestedChildShapes>
-        <elementListCompartment Id="f6e621a0-a2eb-4051-847d-42b0ea3b60f0" absoluteBounds="6.265, 21.21, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="99a65515-a6ee-4198-a565-4a8f90d06db1" absoluteBounds="6.265, 20.71, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="d76e7f7c-c6e4-45e1-9188-aedacf66196a" absoluteBounds="3.75, 7.125, 2, 1.3862939453124996">
+    <classShape Id="743a15c8-49dc-4dea-88de-bb2a9bb45ab5" absoluteBounds="0.75, 4.625, 2, 1.3862939453125005">
       <DataClassMoniker Name="/Cinema_ChainsDataContext/TheLoai" />
       <nestedChildShapes>
-        <elementListCompartment Id="44da039e-e46d-40de-a5fe-e43f89fc6c37" absoluteBounds="3.765, 7.585, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="ef281929-3b46-47c0-99e0-0b6af0cb8b68" absoluteBounds="0.765, 5.085, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="ca2ebcc0-9124-4b54-accb-b35ea8acba14" absoluteBounds="6.25, 18.125, 2, 1.7708968098958309">
+    <classShape Id="ffaca55e-6973-4d04-b59b-9dda1ba87553" absoluteBounds="6.25, 15.25, 2, 1.7708968098958326">
       <DataClassMoniker Name="/Cinema_ChainsDataContext/ChamCong" />
       <nestedChildShapes>
-        <elementListCompartment Id="021e18a7-1157-465a-b26a-56a7d04c3c35" absoluteBounds="6.265, 18.585, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="711ffd4e-4645-430c-9bff-4a718a7f95e7" absoluteBounds="6.265, 15.71, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="2f4540eb-85a2-4c6c-81b9-3bf3cab5e709" absoluteBounds="12, 12.25, 2, 1.7708968098958344">
+    <classShape Id="9431a435-12b5-4c4f-b682-acbca515eb8c" absoluteBounds="12, 6.375, 2, 1.7708968098958335">
       <DataClassMoniker Name="/Cinema_ChainsDataContext/ChiTietCombo" />
       <nestedChildShapes>
-        <elementListCompartment Id="c7632809-c713-4eed-8612-e358e1997317" absoluteBounds="12.015, 12.71, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="dd843ced-8a60-4b71-baa8-e50b1d76b3d8" absoluteBounds="12.015, 6.835, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="9f98538f-f10d-468e-b66b-4e0c79a9279e" absoluteBounds="9, 24.125, 2, 1.7708968098958309">
+    <classShape Id="7e797cc6-78b7-47ba-ae09-449d40947ac5" absoluteBounds="12, 15.25, 2, 1.7708968098958326">
+      <DataClassMoniker Name="/Cinema_ChainsDataContext/ChiTietHoaDonCombo" />
+      <nestedChildShapes>
+        <elementListCompartment Id="3ae4513e-66f9-4845-a1c5-82bf21406c61" absoluteBounds="12.015, 15.71, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="e3fac566-a955-461a-8317-9e8b7f88cef5" absoluteBounds="12, 12.25, 2, 1.7708968098958344">
       <DataClassMoniker Name="/Cinema_ChainsDataContext/ChiTietHoaDonDoAn" />
       <nestedChildShapes>
-        <elementListCompartment Id="a0d96cc5-2995-4dc0-8deb-bcc7395d64a8" absoluteBounds="9.015, 24.585, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="c11d4fd0-6185-4fc6-939a-100b3db2e663" absoluteBounds="12.015, 12.71, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="2ea586d8-d8db-4061-8a0d-357fb36312ae" absoluteBounds="14.75, 18.5, 2, 1.5785953776041666">
+    <classShape Id="5ff8ea37-f760-4780-8838-2d2281676d69" absoluteBounds="15, 15.375, 2, 1.7708968098958326">
       <DataClassMoniker Name="/Cinema_ChainsDataContext/ChiTietHoaDonVe" />
       <nestedChildShapes>
-        <elementListCompartment Id="2566b4da-3d12-4f0e-9f25-817569c0a714" absoluteBounds="14.765, 18.96, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="2de74c65-3f45-4e0f-9562-5115e72bff3d" absoluteBounds="15.015, 15.835, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="11118a14-232f-4717-9403-2e6b3f1c794d" absoluteBounds="12, 22.125, 2, 1.7708968098958309">
+    <classShape Id="9f42fc1b-c885-44b3-8f9c-45effba21600" absoluteBounds="12, 18.25, 2, 1.7708968098958309">
       <DataClassMoniker Name="/Cinema_ChainsDataContext/ChiTietPhieuNhap" />
       <nestedChildShapes>
-        <elementListCompartment Id="52560d63-ba25-4319-b828-2cf0fa24b9f0" absoluteBounds="12.015, 22.585, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="37bda981-fc7f-4fbe-9925-40e0a40a3621" absoluteBounds="12.015, 18.71, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="917d0fbe-abd5-4c66-9ac7-b05a17ebe9b8" absoluteBounds="9.25, 11.625, 2, 2.1554996744791666">
+    <classShape Id="28d18811-3a02-4fc7-a079-0ee84ea400df" absoluteBounds="9.25, 7, 2, 2.1554996744791666">
       <DataClassMoniker Name="/Cinema_ChainsDataContext/Combo" />
       <nestedChildShapes>
-        <elementListCompartment Id="afd826c4-793a-4ada-b3b3-6a5fcad29130" absoluteBounds="9.265, 12.085, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="8bee97ee-4c74-40a9-b701-c14806182d83" absoluteBounds="9.265, 7.46, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="f04bd974-4bdc-4572-a8f6-bc1da2c57c4e" absoluteBounds="6.25, 15.625, 2, 1.7708968098958326">
+    <classShape Id="60c0a7f3-f3b5-4ac4-a482-116e0d096b7c" absoluteBounds="6.25, 12.75, 2, 1.7708968098958344">
       <DataClassMoniker Name="/Cinema_ChainsDataContext/Ghe" />
       <nestedChildShapes>
-        <elementListCompartment Id="8dd47cc4-dce2-4e0a-a7b6-031854ca693c" absoluteBounds="6.265, 16.085, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="e7485ac0-648e-4bf6-8e92-df518651e4f7" absoluteBounds="6.265, 13.21, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="53e5fa82-192c-472b-bbc5-bdfee6f53adc" absoluteBounds="9.5, 8.625, 2, 2.1554996744791666">
+    <classShape Id="99001012-95ca-4561-830d-cf6e0ed5bf09" absoluteBounds="6.5, 3.25, 2, 2.1554996744791666">
       <DataClassMoniker Name="/Cinema_ChainsDataContext/GiayPhepPhatHanh" />
       <nestedChildShapes>
-        <elementListCompartment Id="d620b433-1d4a-42df-9e51-9f037955381b" absoluteBounds="9.515, 9.085, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="d8b7830d-967e-4121-8b0d-fac6fc7d8e2a" absoluteBounds="6.515, 3.71, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="a9dc10df-ca22-45d5-9648-9647b921aa98" absoluteBounds="6.25, 24.125, 2, 1.9631982421875023">
+    <classShape Id="e102149e-956f-46bc-9637-73859b4654d1" absoluteBounds="9.25, 15.125, 2, 1.9631982421875005">
       <DataClassMoniker Name="/Cinema_ChainsDataContext/HoaDonDoAn" />
       <nestedChildShapes>
-        <elementListCompartment Id="f0fdf55f-3a4a-4343-ade9-a37c5799924e" absoluteBounds="6.265, 24.585, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="c4982278-1080-4b36-9675-0f0a04dec244" absoluteBounds="9.265, 15.585, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="f1597e56-0853-466d-b7cd-344bd748168f" absoluteBounds="12, 18.125, 2, 2.3478011067708309">
+    <classShape Id="caa7c468-a162-4f82-b046-7797674c9f41" absoluteBounds="9.25, 21.125, 2, 1.9631982421875023">
       <DataClassMoniker Name="/Cinema_ChainsDataContext/HoaDonVe" />
       <nestedChildShapes>
-        <elementListCompartment Id="9382cc7b-173a-47df-8066-18f597748674" absoluteBounds="12.015, 18.585, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="d9a54dc9-0209-46bd-8734-9183949d4a29" absoluteBounds="9.265, 21.585, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="f923d665-ea0b-439b-a485-be1510dfa98f" absoluteBounds="6.25, 31.875, 2, 2.5401025390625023">
+    <classShape Id="c05b1fc4-26f9-4b93-9af1-af6a567a697c" absoluteBounds="6.25, 28.375, 2, 2.5401025390625023">
       <DataClassMoniker Name="/Cinema_ChainsDataContext/HopDong" />
       <nestedChildShapes>
-        <elementListCompartment Id="2c6323a4-1c5c-412a-8f30-6584043558c6" absoluteBounds="6.265, 32.335, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="bc82795b-63d2-4638-a518-1a5c05147836" absoluteBounds="6.265, 28.835, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="9a4f01f0-f6d4-486a-952d-96ffbf401eb1" absoluteBounds="9.25, 27.625, 2, 2.3478011067708309">
+    <classShape Id="7eb93f6f-1f46-4bfd-a56b-41c36bb6a042" absoluteBounds="6.5, 23, 2, 2.1554996744791666">
       <DataClassMoniker Name="/Cinema_ChainsDataContext/KhachHang" />
       <nestedChildShapes>
-        <elementListCompartment Id="7a2e7ec6-cec9-4bca-b1e9-e445c3eae46f" absoluteBounds="9.265, 28.085, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="43614c4a-3bef-43f3-b890-4b901ca7a431" absoluteBounds="6.515, 23.46, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="f0eebcd9-edc7-40f2-b069-dc3b9e7c66e6" absoluteBounds="3.5, 12.875, 2, 1.7708968098958344">
+    <classShape Id="674b0bd1-4715-4bab-bf79-93e154f820c8" absoluteBounds="12, 9.375, 2, 1.5785953776041666">
       <DataClassMoniker Name="/Cinema_ChainsDataContext/Kho" />
       <nestedChildShapes>
-        <elementListCompartment Id="f113b291-26d6-4905-bc16-33026ad93bfc" absoluteBounds="3.515, 13.335, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="f2fd2c3b-7dfb-4af3-9a9d-0d543b2968e6" absoluteBounds="12.015, 9.835, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="4cb83c3b-3afe-4d4f-b3b2-3ae4156418a5" absoluteBounds="3.75, 3.625, 2, 2.1554996744791666">
+    <classShape Id="a2860176-f413-4c7f-84ac-36414cb89e20" absoluteBounds="0.75, 1.25, 2, 2.1554996744791666">
       <DataClassMoniker Name="/Cinema_ChainsDataContext/KhuyenMai" />
       <nestedChildShapes>
-        <elementListCompartment Id="48223d49-4d51-411e-9243-b0eb6648a839" absoluteBounds="3.765, 4.085, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="f07190c2-c794-4d32-a7de-c08d59748dda" absoluteBounds="0.765, 1.71, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="e93da097-8bf2-4a3b-82c5-372eb51a82f6" absoluteBounds="6.5, 10.125, 2, 1.1939925130208344">
+    <classShape Id="f1979682-2376-412f-8409-fb96a2f005f0" absoluteBounds="3.5, 6.75, 2, 1.1939925130208344">
       <DataClassMoniker Name="/Cinema_ChainsDataContext/KhuyenMai_Phim" />
       <nestedChildShapes>
-        <elementListCompartment Id="33450d5a-d393-427a-adf5-0b6c6f626f34" absoluteBounds="6.515, 10.585, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="6ddae5cf-a2a8-488c-9acf-388c875618df" absoluteBounds="3.515, 7.21, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="f481b087-eff3-42c0-a7e5-76aeb7315d28" absoluteBounds="9.25, 15.25, 2, 2.5401025390625005">
+    <classShape Id="384e326b-79ed-415b-999d-febd64a163ee" absoluteBounds="6.25, 9.375, 2, 2.5401025390624987">
       <DataClassMoniker Name="/Cinema_ChainsDataContext/LichChieu" />
       <nestedChildShapes>
-        <elementListCompartment Id="0a3487b0-0260-46af-a9cd-ad4ca18ca443" absoluteBounds="9.265, 15.71, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="33211698-42ad-4b23-bdfd-7274246cae94" absoluteBounds="6.265, 9.835, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="04385ffe-8578-40b6-9239-10f59cd9c084" absoluteBounds="0.75, 10.375, 2, 2.7324039713541666">
+    <classShape Id="643b6c8f-24fc-4600-a7fb-af1d1dbd0ca5" absoluteBounds="9.25, 10.75, 2, 2.7324039713541666">
       <DataClassMoniker Name="/Cinema_ChainsDataContext/MatHang" />
       <nestedChildShapes>
-        <elementListCompartment Id="989329a3-7c5e-4f4e-a98b-e5f8e6910e13" absoluteBounds="0.765, 10.835, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="614d30cf-089d-4321-9b18-5462aff3f8c6" absoluteBounds="9.265, 11.21, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="78e6d1af-0206-4024-ab7c-b3eaa06fd759" absoluteBounds="6.5, 27.125, 2, 1.9631982421875023">
+    <classShape Id="30c05a24-d68d-483b-92a6-4df4604317b4" absoluteBounds="6.5, 6.125, 2, 1.9631982421874996">
       <DataClassMoniker Name="/Cinema_ChainsDataContext/NhaCungCap" />
       <nestedChildShapes>
-        <elementListCompartment Id="29a5595f-e9c2-459a-9357-1500158a5cf9" absoluteBounds="6.515, 27.585, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="096d7437-4037-4bb1-9d28-cda11e2df40a" absoluteBounds="6.515, 6.585, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="5fc42e1f-841f-4a90-b822-33ecf60ce64d" absoluteBounds="3.5, 20.75, 2, 2.5401025390625023">
+    <classShape Id="c75961ba-6522-46c6-9874-8514ee5e1d97" absoluteBounds="3.5, 17.875, 2, 2.5401025390625023">
       <DataClassMoniker Name="/Cinema_ChainsDataContext/NhanVien" />
       <nestedChildShapes>
-        <elementListCompartment Id="4000fe0a-a7b1-4194-b662-1293b81001d7" absoluteBounds="3.515, 21.21, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="baeac843-51bb-457a-8bf7-a6d5854bfc65" absoluteBounds="3.515, 18.335, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="5b64fc0a-3caa-4d08-9436-0dee4594d38b" absoluteBounds="6.75, 4.875, 2, 1.7708968098958326">
+    <classShape Id="a97c9b31-8501-4256-a543-5cefa598f776" absoluteBounds="3.75, 1.5, 2, 1.7708968098958329">
       <DataClassMoniker Name="/Cinema_ChainsDataContext/NhaPhanPhoi" />
       <nestedChildShapes>
-        <elementListCompartment Id="434f17d3-19f0-460a-af4e-143c4624c051" absoluteBounds="6.765, 5.335, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="86786f44-3c39-4e8b-8d7f-688927e4b401" absoluteBounds="3.765, 1.96, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="77071b15-5c68-44ba-80bc-ab576eedc83a" absoluteBounds="6.5, 12.875, 2, 1.7708968098958344">
+    <classShape Id="6c6afd96-ff04-454c-94e6-85db2524674f" absoluteBounds="3.5, 9.5, 2, 1.7708968098958344">
       <DataClassMoniker Name="/Cinema_ChainsDataContext/PhanPhoiPhim" />
       <nestedChildShapes>
-        <elementListCompartment Id="4ab4c371-aab5-40ea-bb5c-6d8be8f09e88" absoluteBounds="6.515, 13.335, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="358b1134-ccef-4cee-9e92-f9b837e1edd7" absoluteBounds="3.515, 9.96, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="cbebc781-d006-4d8c-897d-4e607fcbe828" absoluteBounds="9.25, 21.125, 2, 1.9631982421875023">
+    <classShape Id="bb036a48-c6e8-4bbe-86e2-74cd426a20e0" absoluteBounds="9.25, 18.25, 2, 1.7708968098958309">
       <DataClassMoniker Name="/Cinema_ChainsDataContext/PhieuNhap" />
       <nestedChildShapes>
-        <elementListCompartment Id="95d779b8-4a81-435b-9e54-9c80377c8738" absoluteBounds="9.265, 21.585, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="f86ceed9-b26a-46c0-9931-35828ef69901" absoluteBounds="9.265, 18.71, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="ada6267e-c0d7-48da-8400-e4ed7125efbc" absoluteBounds="3.75, 9.625, 2, 2.3478011067708344">
+    <classShape Id="a10295be-dfd0-4401-b126-fe09688ad6cb" absoluteBounds="0.75, 9.25, 2, 2.1554996744791666">
       <DataClassMoniker Name="/Cinema_ChainsDataContext/Phim" />
       <nestedChildShapes>
-        <elementListCompartment Id="f6df1b2b-a212-472c-ac51-f27f92cd6305" absoluteBounds="3.765, 10.085, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="11cb0eab-9ab3-4e87-b656-52c497cd1f12" absoluteBounds="0.765, 9.71, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="f9d247ed-212e-442f-835c-d554e6ec8a2f" absoluteBounds="6.5, 8.125, 2, 1.1939925130208344">
+    <classShape Id="a6f6248a-afd6-4af4-9696-661631484713" absoluteBounds="3.5, 4.75, 2, 1.1939925130208344">
       <DataClassMoniker Name="/Cinema_ChainsDataContext/Phim_TheLoai" />
       <nestedChildShapes>
-        <elementListCompartment Id="72ee5fcf-efd1-4967-8c64-1dca5b5791d3" absoluteBounds="6.515, 8.585, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="f1dfc9f6-c3b7-4dc6-a05b-aad9503563f1" absoluteBounds="3.515, 5.21, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="b49bbd75-a19f-4693-814f-4cbfec70817b" absoluteBounds="3.5, 15.625, 2, 1.7708968098958326">
+    <classShape Id="1d3482bb-8a65-45cd-b941-0e4acaa497f9" absoluteBounds="3.5, 12.75, 2, 1.7708968098958344">
       <DataClassMoniker Name="/Cinema_ChainsDataContext/PhongChieu" />
       <nestedChildShapes>
-        <elementListCompartment Id="5224d2f8-0a3b-4396-ba1a-83cee89e9aeb" absoluteBounds="3.515, 16.085, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="7bbce2b5-a42a-4e65-a42a-3ce0b8c67886" absoluteBounds="3.515, 13.21, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="073059fb-dd9e-4176-abea-84d2c6b6310e" absoluteBounds="0.75, 14.875, 2, 1.7708968098958344">
+    <classShape Id="add0b8f0-6c4d-46fe-b7f6-62fd1dc34a22" absoluteBounds="0.75, 14.5, 2, 1.7708968098958344">
       <DataClassMoniker Name="/Cinema_ChainsDataContext/Rap" />
       <nestedChildShapes>
-        <elementListCompartment Id="dc3e6b85-d3c5-4b33-a9fb-534cf4057776" absoluteBounds="0.765, 15.335, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="dfcadf3a-2fbb-4877-97ac-0a348054e982" absoluteBounds="0.765, 14.96, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <associationConnector edgePoints="[(11.25 : 13.0152498372396); (12 : 13.0152498372396)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(11.25 : 7.57294840494792); (11.7291666666667 : 7.57294840494792 : JumpStart); (11.8958333333333 : 7.57294840494792 : JumpEnd); (12 : 7.57294840494792)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/Combo/Combo_ChiTietCombo" />
       <nodes>
-        <classShapeMoniker Id="917d0fbe-abd5-4c66-9ac7-b05a17ebe9b8" />
-        <classShapeMoniker Id="2f4540eb-85a2-4c6c-81b9-3bf3cab5e709" />
+        <classShapeMoniker Id="28d18811-3a02-4fc7-a079-0ee84ea400df" />
+        <classShapeMoniker Id="9431a435-12b5-4c4f-b682-acbca515eb8c" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(8.25 : 25.0104484049479); (8.32291666666667 : 25.0104484049479 : JumpStart); (8.48958333333333 : 25.0104484049479 : JumpEnd); (9 : 25.0104484049479)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(11.25 : 9.15549967447917); (11.625 : 9.53049967447917); (11.625 : 16.1354484049479); (12 : 16.1354484049479)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+      <AssociationMoniker Name="/Cinema_ChainsDataContext/Combo/Combo_ChiTietHoaDonCombo" />
+      <nodes>
+        <classShapeMoniker Id="28d18811-3a02-4fc7-a079-0ee84ea400df" />
+        <classShapeMoniker Id="7e797cc6-78b7-47ba-ae09-449d40947ac5" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 14.3021468098958); (8.36979166666667 : 14.3021468098958 : JumpStart); (8.53645833333333 : 14.3021468098958 : JumpEnd); (11.5416666666667 : 14.3021468098958 : JumpStart); (11.8958333333333 : 14.3021468098958 : JumpEnd); (15.3854146666667 : 14.3021468098958 : JumpStart); (15.5520813333333 : 14.3021468098958 : JumpEnd); (16 : 14.3021468098958); (16 : 15.375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/Cinema_ChainsDataContext/Ghe/Ghe_ChiTietHoaDonVe" />
+      <nodes>
+        <classShapeMoniker Id="60c0a7f3-f3b5-4ac4-a482-116e0d096b7c" />
+        <classShapeMoniker Id="5ff8ea37-f760-4780-8838-2d2281676d69" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.25 : 15.630224202474); (11.5416666666667 : 15.630224202474 : JumpStart); (11.7708333333333 : 15.630224202474 : JumpEnd); (12 : 15.630224202474)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/Cinema_ChainsDataContext/HoaDonDoAn/HoaDonDoAn_ChiTietHoaDonCombo" />
+      <nodes>
+        <classShapeMoniker Id="e102149e-956f-46bc-9637-73859b4654d1" />
+        <classShapeMoniker Id="7e797cc6-78b7-47ba-ae09-449d40947ac5" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.25 : 15.1869152522536); (11.5660744349011 : 14.8708408173525 : JumpStart); (11.7464255650989 : 14.6904896871547 : JumpEnd); (11.8125 : 14.6244152522536); (11.8125 : 13.1354484049479); (12 : 13.1354484049479)]" fixedFrom="NotFixed" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/HoaDonDoAn/HoaDonDoAn_ChiTietHoaDonDoAn" />
       <nodes>
-        <classShapeMoniker Id="a9dc10df-ca22-45d5-9648-9647b921aa98" />
-        <classShapeMoniker Id="9f98538f-f10d-468e-b66b-4e0c79a9279e" />
+        <classShapeMoniker Id="e102149e-956f-46bc-9637-73859b4654d1" />
+        <classShapeMoniker Id="e3fac566-a955-461a-8317-9e8b7f88cef5" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(14 : 19.2892976888021); (14.75 : 19.2892976888021)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(11.25 : 22.1065991210938); (16 : 22.1065991210938); (16 : 17.1458968098958)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/HoaDonVe/HoaDonVe_ChiTietHoaDonVe" />
       <nodes>
-        <classShapeMoniker Id="f1597e56-0853-466d-b7cd-344bd748168f" />
-        <classShapeMoniker Id="2ea586d8-d8db-4061-8a0d-357fb36312ae" />
+        <classShapeMoniker Id="caa7c468-a162-4f82-b046-7797674c9f41" />
+        <classShapeMoniker Id="5ff8ea37-f760-4780-8838-2d2281676d69" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(11.25 : 13.7804996744792); (11.625 : 14.1554996744792); (11.625 : 19.2989005533854); (11.7916666666667 : 19.2989005533854 : JumpStart); (11.9583333333333 : 19.2989005533854 : JumpEnd); (12 : 19.2989005533854)]" fixedFrom="NotFixed" fixedTo="Algorithm">
-      <AssociationMoniker Name="/Cinema_ChainsDataContext/Combo/Combo_HoaDonVe" />
-      <nodes>
-        <classShapeMoniker Id="917d0fbe-abd5-4c66-9ac7-b05a17ebe9b8" />
-        <classShapeMoniker Id="f1597e56-0853-466d-b7cd-344bd748168f" />
-      </nodes>
-    </associationConnector>
-    <associationConnector edgePoints="[(11.15625 : 27.625); (11.15625 : 26.0232975260417); (8.48958333333333 : 26.0232975260417 : JumpStart); (8.32291666666667 : 26.0232975260417 : JumpEnd); (8.25 : 26.0232975260417)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(8.40625 : 23); (8.40625 : 15.15625); (9.25 : 15.15625)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/KhachHang/KhachHang_HoaDonDoAn" />
       <nodes>
-        <classShapeMoniker Id="9a4f01f0-f6d4-486a-952d-96ffbf401eb1" />
-        <classShapeMoniker Id="a9dc10df-ca22-45d5-9648-9647b921aa98" />
+        <classShapeMoniker Id="7eb93f6f-1f46-4bfd-a56b-41c36bb6a042" />
+        <classShapeMoniker Id="e102149e-956f-46bc-9637-73859b4654d1" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(11.25 : 27.6865374615385); (11.6875 : 27.2490374615385); (11.6875 : 19.9171028300781); (11.7916666666667 : 19.9171028300781 : JumpStart); (11.9583333333333 : 19.9171028300781 : JumpEnd); (12 : 19.9171028300781)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(8.5 : 24.1218494583333); (10.25 : 24.1218494583333); (10.25 : 23.0881982421875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/KhachHang/KhachHang_HoaDonVe" />
       <nodes>
-        <classShapeMoniker Id="9a4f01f0-f6d4-486a-952d-96ffbf401eb1" />
-        <classShapeMoniker Id="f1597e56-0853-466d-b7cd-344bd748168f" />
+        <classShapeMoniker Id="7eb93f6f-1f46-4bfd-a56b-41c36bb6a042" />
+        <classShapeMoniker Id="caa7c468-a162-4f82-b046-7797674c9f41" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.75 : 5.78049967447917); (6.125 : 6.15549967447917); (6.125 : 10.7219962565104); (6.5 : 10.7219962565104)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(2.75 : 3.40549967447917); (3.125 : 3.78049967447917); (3.125 : 7.34699625651042); (3.22916666666667 : 7.34699625651042 : JumpStart); (3.39583333333333 : 7.34699625651042 : JumpEnd); (3.5 : 7.34699625651042)]" fixedFrom="NotFixed" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/KhuyenMai/KhuyenMai_KhuyenMai_Phim" />
       <nodes>
-        <classShapeMoniker Id="4cb83c3b-3afe-4d4f-b3b2-3ae4156418a5" />
-        <classShapeMoniker Id="e93da097-8bf2-4a3b-82c5-372eb51a82f6" />
+        <classShapeMoniker Id="a2860176-f413-4c7f-84ac-36414cb89e20" />
+        <classShapeMoniker Id="f1979682-2376-412f-8409-fb96a2f005f0" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(11.25 : 16.5200512695313); (11.5416666666667 : 16.5200512695313 : JumpStart); (11.7083333333333 : 16.5200512695313 : JumpEnd); (11.7916666666667 : 16.5200512695313 : JumpStart); (11.9583333333333 : 16.5200512695313 : JumpEnd); (13 : 16.5200512695313); (13 : 18.125)]" fixedFrom="Algorithm" fixedTo="Algorithm">
-      <AssociationMoniker Name="/Cinema_ChainsDataContext/LichChieu/LichChieu_HoaDonVe" />
+    <associationConnector edgePoints="[(8.25 : 10.6450512695312); (8.36979166666667 : 10.6450512695312 : JumpStart); (8.53645833333333 : 10.6450512695312 : JumpEnd); (9 : 10.6450512695312); (9 : 14.1458968098958); (11.5416666666667 : 14.1458968098958 : JumpStart); (11.8958333333333 : 14.1458968098958 : JumpEnd); (15.468748 : 14.1458968098958); (15.468748 : 15.375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/Cinema_ChainsDataContext/LichChieu/LichChieu_ChiTietHoaDonVe" />
       <nodes>
-        <classShapeMoniker Id="f481b087-eff3-42c0-a7e5-76aeb7315d28" />
-        <classShapeMoniker Id="f1597e56-0853-466d-b7cd-344bd748168f" />
+        <classShapeMoniker Id="384e326b-79ed-415b-999d-febd64a163ee" />
+        <classShapeMoniker Id="5ff8ea37-f760-4780-8838-2d2281676d69" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(2.75 : 11.6249995); (3.16666666666667 : 11.6249995 : JumpStart); (3.33333333333333 : 11.6249995 : JumpEnd); (3.5 : 11.6249995); (3.5 : 12.2228011067708); (5.57291666666667 : 12.2228011067708 : JumpStart); (5.73958333333333 : 12.2228011067708 : JumpEnd); (5.91666666666667 : 12.2228011067708 : JumpStart); (6.08333333333333 : 12.2228011067708 : JumpEnd); (9 : 12.2228011067708); (9 : 11.375); (13 : 11.375); (13 : 12.25)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(11.25 : 10.8115374615385); (11.5660744349011 : 10.4954630266373 : JumpStart); (11.6839255650989 : 10.3776118964396 : JumpEnd); (11.8125 : 10.2490374615385); (11.8125 : 6.94272220247396); (12 : 6.94272220247396)]" fixedFrom="NotFixed" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/MatHang/MatHang_ChiTietCombo" />
       <nodes>
-        <classShapeMoniker Id="04385ffe-8578-40b6-9239-10f59cd9c084" />
-        <classShapeMoniker Id="2f4540eb-85a2-4c6c-81b9-3bf3cab5e709" />
+        <classShapeMoniker Id="643b6c8f-24fc-4600-a7fb-af1d1dbd0ca5" />
+        <classShapeMoniker Id="9431a435-12b5-4c4f-b682-acbca515eb8c" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(2.75 : 13.1074039713542); (3.125 : 13.4824039713542); (3.125 : 23.75); (4.41666666666667 : 23.75 : JumpStart); (4.58333333333333 : 23.75 : JumpEnd); (4.94791916666667 : 23.75 : JumpStart); (5.11458583333333 : 23.75 : JumpEnd); (8.32291666666667 : 23.75 : JumpStart); (8.48958333333333 : 23.75 : JumpEnd); (8.625 : 23.75); (9 : 24.125)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(11.25 : 12.630224202474); (11.5416666666667 : 12.630224202474 : JumpStart); (11.7083333333333 : 12.630224202474 : JumpEnd); (12 : 12.630224202474)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/MatHang/MatHang_ChiTietHoaDonDoAn" />
       <nodes>
-        <classShapeMoniker Id="04385ffe-8578-40b6-9239-10f59cd9c084" />
-        <classShapeMoniker Id="9f98538f-f10d-468e-b66b-4e0c79a9279e" />
+        <classShapeMoniker Id="643b6c8f-24fc-4600-a7fb-af1d1dbd0ca5" />
+        <classShapeMoniker Id="e3fac566-a955-461a-8317-9e8b7f88cef5" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(2.75 : 10.96874775); (3.25 : 10.96874775); (3.25 : 12.4728011067708); (3.51041666666667 : 12.4728011067708 : JumpStart); (3.67708333333333 : 12.4728011067708 : JumpEnd); (5.57291666666667 : 12.4728011067708 : JumpStart); (5.73958333333333 : 12.4728011067708 : JumpEnd); (6.04166666666667 : 12.4728011067708 : JumpStart); (6.20833333333333 : 12.4728011067708 : JumpEnd); (9 : 12.4728011067708); (9 : 14.2708968098958); (11.5416666666667 : 14.2708968098958 : JumpStart); (11.7083333333333 : 14.2708968098958 : JumpEnd); (11.875 : 14.2708968098958); (11.875 : 21.75); (13 : 21.75); (13 : 22.125)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(11.25 : 13.4208645098157); (11.5660744349011 : 13.7369389447168 : JumpStart); (11.6839255650989 : 13.8547900749146 : JumpEnd); (11.6875 : 13.8583645098157); (11.6875 : 19.1354484049479); (12 : 19.1354484049479)]" fixedFrom="NotFixed" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/MatHang/MatHang_ChiTietPhieuNhap" />
       <nodes>
-        <classShapeMoniker Id="04385ffe-8578-40b6-9239-10f59cd9c084" />
-        <classShapeMoniker Id="11118a14-232f-4717-9403-2e6b3f1c794d" />
+        <classShapeMoniker Id="643b6c8f-24fc-4600-a7fb-af1d1dbd0ca5" />
+        <classShapeMoniker Id="9f42fc1b-c885-44b3-8f9c-45effba21600" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(2.75 : 12.3478011067708); (3.16666666666667 : 12.3478011067708 : JumpStart); (3.33333333333333 : 12.3478011067708 : JumpEnd); (3.59375 : 12.3478011067708); (3.59375 : 12.875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(10.25 : 10.75); (10.25 : 10.0624995); (11.5416666666667 : 10.0624995 : JumpStart); (11.7083333333333 : 10.0624995 : JumpEnd); (11.7291666666667 : 10.0624995 : JumpStart); (11.8958333333333 : 10.0624995 : JumpEnd); (12 : 10.0624995)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/MatHang/MatHang_Kho" />
       <nodes>
-        <classShapeMoniker Id="04385ffe-8578-40b6-9239-10f59cd9c084" />
-        <classShapeMoniker Id="f0eebcd9-edc7-40f2-b069-dc3b9e7c66e6" />
+        <classShapeMoniker Id="643b6c8f-24fc-4600-a7fb-af1d1dbd0ca5" />
+        <classShapeMoniker Id="674b0bd1-4715-4bab-bf79-93e154f820c8" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.5 : 21.7315991210938); (6.25 : 21.7315991210938)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(5.5 : 19.0624995); (7.25 : 19.0624995); (7.25 : 20.25)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/NhanVien/NhanVien_BangLuong" />
       <nodes>
-        <classShapeMoniker Id="5fc42e1f-841f-4a90-b822-33ecf60ce64d" />
-        <classShapeMoniker Id="96838892-117c-400f-af5c-33a36cf9d58f" />
+        <classShapeMoniker Id="c75961ba-6522-46c6-9874-8514ee5e1d97" />
+        <classShapeMoniker Id="eebbe91b-5f04-456a-9eda-d5d6c2247d1e" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(4.5 : 20.75); (4.5 : 19.0104484049479); (6.25 : 19.0104484049479)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(4.5 : 17.875); (4.5 : 16.1354484049479); (4.94791916666667 : 16.1354484049479 : JumpStart); (5.11458583333333 : 16.1354484049479 : JumpEnd); (6.25 : 16.1354484049479)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/NhanVien/NhanVien_ChamCong" />
       <nodes>
-        <classShapeMoniker Id="5fc42e1f-841f-4a90-b822-33ecf60ce64d" />
-        <classShapeMoniker Id="ca2ebcc0-9124-4b54-accb-b35ea8acba14" />
+        <classShapeMoniker Id="c75961ba-6522-46c6-9874-8514ee5e1d97" />
+        <classShapeMoniker Id="ffaca55e-6973-4d04-b59b-9dda1ba87553" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(4.5 : 23.2901025390625); (4.5 : 25.1065991210938); (4.94791916666667 : 25.1065991210938 : JumpStart); (5.11458583333333 : 25.1065991210938 : JumpEnd); (6.25 : 25.1065991210938)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(5.0312525 : 17.875); (5.0312525 : 15.171875); (8.36979166666667 : 15.171875 : JumpStart); (8.53645833333333 : 15.171875 : JumpEnd); (9.25 : 15.171875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/NhanVien/NhanVien_HoaDonDoAn" />
       <nodes>
-        <classShapeMoniker Id="5fc42e1f-841f-4a90-b822-33ecf60ce64d" />
-        <classShapeMoniker Id="a9dc10df-ca22-45d5-9648-9647b921aa98" />
+        <classShapeMoniker Id="c75961ba-6522-46c6-9874-8514ee5e1d97" />
+        <classShapeMoniker Id="e102149e-956f-46bc-9637-73859b4654d1" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.0312525 : 20.75); (5.0312525 : 20.2155989583333); (11.6041666666667 : 20.2155989583333 : JumpStart); (11.7708333333333 : 20.2155989583333 : JumpEnd); (11.7916666666667 : 20.2155989583333 : JumpStart); (11.9583333333333 : 20.2155989583333 : JumpEnd); (12 : 20.2155989583333)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(4.5 : 20.4151025390625); (4.5 : 22.6065991210938); (4.94791916666667 : 22.6065991210938 : JumpStart); (5.11458583333333 : 22.6065991210938 : JumpEnd); (8.32291666666667 : 22.6065991210938 : JumpStart); (8.48958333333333 : 22.6065991210938 : JumpEnd); (9.25 : 22.6065991210938)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/NhanVien/NhanVien_HoaDonVe" />
       <nodes>
-        <classShapeMoniker Id="5fc42e1f-841f-4a90-b822-33ecf60ce64d" />
-        <classShapeMoniker Id="f1597e56-0853-466d-b7cd-344bd748168f" />
+        <classShapeMoniker Id="c75961ba-6522-46c6-9874-8514ee5e1d97" />
+        <classShapeMoniker Id="caa7c468-a162-4f82-b046-7797674c9f41" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.0312525 : 23.2901025390625); (5.0312525 : 33.1450512695313); (6.25 : 33.1450512695313)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(5.0312525 : 20.4151025390625); (5.0312525 : 29.6450512695313); (6.25 : 29.6450512695313)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/NhanVien/NhanVien_HopDong" />
       <nodes>
-        <classShapeMoniker Id="5fc42e1f-841f-4a90-b822-33ecf60ce64d" />
-        <classShapeMoniker Id="f923d665-ea0b-439b-a485-be1510dfa98f" />
+        <classShapeMoniker Id="c75961ba-6522-46c6-9874-8514ee5e1d97" />
+        <classShapeMoniker Id="c05b1fc4-26f9-4b93-9af1-af6a567a697c" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(8.65625 : 6.64589680989583); (8.65625 : 9.72199625651042); (9.5 : 9.72199625651042)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(5.75 : 2.3749995); (7.5 : 2.3749995); (7.5 : 3.25)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/NhaPhanPhoi/NhaPhanPhoi_GiayPhepPhatHanh" />
       <nodes>
-        <classShapeMoniker Id="5b64fc0a-3caa-4d08-9436-0dee4594d38b" />
-        <classShapeMoniker Id="53e5fa82-192c-472b-bbc5-bdfee6f53adc" />
+        <classShapeMoniker Id="a97c9b31-8501-4256-a543-5cefa598f776" />
+        <classShapeMoniker Id="99001012-95ca-4561-830d-cf6e0ed5bf09" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(11.25 : 22.6065991210938); (11.6041666666667 : 22.6065991210938 : JumpStart); (11.7708333333333 : 22.6065991210938 : JumpEnd); (12 : 22.6065991210938)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(11.25 : 18.630224202474); (11.6041666666667 : 18.630224202474 : JumpStart); (11.7708333333333 : 18.630224202474 : JumpEnd); (12 : 18.630224202474)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/PhieuNhap/PhieuNhap_ChiTietPhieuNhap" />
       <nodes>
-        <classShapeMoniker Id="cbebc781-d006-4d8c-897d-4e607fcbe828" />
-        <classShapeMoniker Id="11118a14-232f-4717-9403-2e6b3f1c794d" />
+        <classShapeMoniker Id="bb036a48-c6e8-4bbe-86e2-74cd426a20e0" />
+        <classShapeMoniker Id="9f42fc1b-c885-44b3-8f9c-45effba21600" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(8.40625 : 27.125); (8.40625 : 22.9319482421875); (9.25 : 22.9319482421875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(8.453125 : 8.0881982421875); (8.453125 : 19.5416981549479); (9.25 : 19.5416981549479)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/NhaCungCap/NhaCungCap_PhieuNhap" />
       <nodes>
-        <classShapeMoniker Id="78e6d1af-0206-4024-ab7c-b3eaa06fd759" />
-        <classShapeMoniker Id="cbebc781-d006-4d8c-897d-4e607fcbe828" />
+        <classShapeMoniker Id="30c05a24-d68d-483b-92a6-4df4604317b4" />
+        <classShapeMoniker Id="bb036a48-c6e8-4bbe-86e2-74cd426a20e0" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.5 : 22.7913232421875); (9.25 : 22.7913232421875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(5.5 : 18.59374975); (8.32291666666667 : 18.59374975 : JumpStart); (8.53645833333333 : 18.59374975 : JumpEnd); (9.25 : 18.59374975)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/NhanVien/NhanVien_PhieuNhap" />
       <nodes>
-        <classShapeMoniker Id="5fc42e1f-841f-4a90-b822-33ecf60ce64d" />
-        <classShapeMoniker Id="cbebc781-d006-4d8c-897d-4e607fcbe828" />
+        <classShapeMoniker Id="c75961ba-6522-46c6-9874-8514ee5e1d97" />
+        <classShapeMoniker Id="bb036a48-c6e8-4bbe-86e2-74cd426a20e0" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.75 : 9.95474812825521); (6.04166666666667 : 9.95474812825521 : JumpStart); (6.20833333333333 : 9.95474812825521 : JumpEnd); (9.5 : 9.95474812825521)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(2.71769230769231 : 9.25); (3.12857443490112 : 8.83911787279118 : JumpStart); (3.24642556509888 : 8.72126674259343 : JumpEnd); (3.3125 : 8.65519230769231); (3.3125 : 4.01044840494792); (6.5 : 4.01044840494792)]" fixedFrom="NotFixed" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/Phim/Phim_GiayPhepPhatHanh" />
       <nodes>
-        <classShapeMoniker Id="ada6267e-c0d7-48da-8400-e4ed7125efbc" />
-        <classShapeMoniker Id="53e5fa82-192c-472b-bbc5-bdfee6f53adc" />
+        <classShapeMoniker Id="a10295be-dfd0-4401-b126-fe09688ad6cb" />
+        <classShapeMoniker Id="99001012-95ca-4561-830d-cf6e0ed5bf09" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.75 : 10.3609981282552); (6.04166666666667 : 10.3609981282552 : JumpStart); (6.20833333333333 : 10.3609981282552 : JumpEnd); (6.5 : 10.3609981282552)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(1.75 : 9.25); (1.75 : 7.67674688476563); (3.10416666666667 : 7.67674688476562 : JumpStart); (3.39583333333333 : 7.67674688476563 : JumpEnd); (3.5 : 7.67674688476563)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/Phim/Phim_KhuyenMai_Phim" />
       <nodes>
-        <classShapeMoniker Id="ada6267e-c0d7-48da-8400-e4ed7125efbc" />
-        <classShapeMoniker Id="e93da097-8bf2-4a3b-82c5-372eb51a82f6" />
+        <classShapeMoniker Id="a10295be-dfd0-4401-b126-fe09688ad6cb" />
+        <classShapeMoniker Id="f1979682-2376-412f-8409-fb96a2f005f0" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.65625 : 11.9728011067708); (5.65625 : 17.6242496744792); (9.25 : 17.6242496744792)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(2.75 : 11.3694482421875); (3.04166666666667 : 11.3694482421875 : JumpStart); (3.20833333333333 : 11.3694482421875 : JumpEnd); (5.79166666666667 : 11.3694482421875 : JumpStart); (5.95833333333333 : 11.3694482421875 : JumpEnd); (6.25 : 11.3694482421875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/Phim/Phim_LichChieu" />
       <nodes>
-        <classShapeMoniker Id="ada6267e-c0d7-48da-8400-e4ed7125efbc" />
-        <classShapeMoniker Id="f481b087-eff3-42c0-a7e5-76aeb7315d28" />
+        <classShapeMoniker Id="a10295be-dfd0-4401-b126-fe09688ad6cb" />
+        <classShapeMoniker Id="384e326b-79ed-415b-999d-febd64a163ee" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.75 : 11.9728011067708); (6.125 : 12.3478011067708); (6.125 : 13.7604484049479); (6.5 : 13.7604484049479)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(2.75 : 10.3854484049479); (3.5 : 10.3854484049479)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/Phim/Phim_PhanPhoiPhim" />
       <nodes>
-        <classShapeMoniker Id="ada6267e-c0d7-48da-8400-e4ed7125efbc" />
-        <classShapeMoniker Id="77071b15-5c68-44ba-80bc-ab576eedc83a" />
+        <classShapeMoniker Id="a10295be-dfd0-4401-b126-fe09688ad6cb" />
+        <classShapeMoniker Id="6c6afd96-ff04-454c-94e6-85db2524674f" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.75 : 9.68653746153846); (6.06607443490112 : 9.37046302663734 : JumpStart); (6.18392556509888 : 9.25261189643958 : JumpEnd); (6.3125 : 9.12403746153846); (6.3125 : 9.50649251302083); (6.5 : 9.31899251302083)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(2.75 : 9.34692207692308); (3.1875 : 8.90942207692308); (3.1875 : 5.34699625651042); (3.22916666666667 : 5.34699625651042 : JumpStart); (3.39583333333333 : 5.34699625651042 : JumpEnd); (3.5 : 5.34699625651042)]" fixedFrom="NotFixed" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/Phim/Phim_Phim_TheLoai" />
       <nodes>
-        <classShapeMoniker Id="ada6267e-c0d7-48da-8400-e4ed7125efbc" />
-        <classShapeMoniker Id="f9d247ed-212e-442f-835c-d554e6ec8a2f" />
+        <classShapeMoniker Id="a10295be-dfd0-4401-b126-fe09688ad6cb" />
+        <classShapeMoniker Id="a6f6248a-afd6-4af4-9696-661631484713" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.75 : 8.31814697265625); (6.04166666666667 : 8.31814697265625 : JumpStart); (6.20833333333333 : 8.31814697265625 : JumpEnd); (6.5 : 8.31814697265625)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(2.75 : 4.98599812825521); (3.04166666666667 : 4.98599812825521 : JumpStart); (3.20833333333333 : 4.98599812825521 : JumpEnd); (3.22916666666667 : 4.98599812825521 : JumpStart); (3.39583333333333 : 4.98599812825521 : JumpEnd); (3.5 : 4.98599812825521)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/TheLoai/TheLoai_Phim_TheLoai" />
       <nodes>
-        <classShapeMoniker Id="d76e7f7c-c6e4-45e1-9188-aedacf66196a" />
-        <classShapeMoniker Id="f9d247ed-212e-442f-835c-d554e6ec8a2f" />
+        <classShapeMoniker Id="743a15c8-49dc-4dea-88de-bb2a9bb45ab5" />
+        <classShapeMoniker Id="a6f6248a-afd6-4af4-9696-661631484713" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(5.5 : 16.5104484049479); (5.57291666666667 : 16.5104484049479 : JumpStart); (5.73958333333333 : 16.5104484049479 : JumpEnd); (6.25 : 16.5104484049479)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(5.5 : 13.6354484049479); (6.25 : 13.6354484049479)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/PhongChieu/PhongChieu_Ghe" />
       <nodes>
-        <classShapeMoniker Id="b49bbd75-a19f-4693-814f-4cbfec70817b" />
-        <classShapeMoniker Id="f04bd974-4bdc-4572-a8f6-bc1da2c57c4e" />
+        <classShapeMoniker Id="1d3482bb-8a65-45cd-b941-0e4acaa497f9" />
+        <classShapeMoniker Id="60c0a7f3-f3b5-4ac4-a482-116e0d096b7c" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(4.5 : 17.3958968098958); (4.5 : 17.7384286067708); (9.25 : 17.7384286067708)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(5.5 : 12.7513612283153); (5.875 : 12.3763612283153); (5.875 : 10.3409721210937); (6.25 : 10.3409721210937)]" fixedFrom="NotFixed" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/PhongChieu/PhongChieu_LichChieu" />
       <nodes>
-        <classShapeMoniker Id="b49bbd75-a19f-4693-814f-4cbfec70817b" />
-        <classShapeMoniker Id="f481b087-eff3-42c0-a7e5-76aeb7315d28" />
+        <classShapeMoniker Id="1d3482bb-8a65-45cd-b941-0e4acaa497f9" />
+        <classShapeMoniker Id="384e326b-79ed-415b-999d-febd64a163ee" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(2.75 : 14.937661502504); (3.06607443490112 : 14.6215870676029 : JumpStart); (3.18392556509888 : 14.5037359374051 : JumpEnd); (3.3125 : 14.375161502504); (3.3125 : 14.8347580382111); (3.5013612283153 : 14.6458968098958)]" fixedFrom="NotFixed" fixedTo="NotFixed">
-      <AssociationMoniker Name="/Cinema_ChainsDataContext/Rap/Rap_Kho" />
-      <nodes>
-        <classShapeMoniker Id="073059fb-dd9e-4176-abea-84d2c6b6310e" />
-        <classShapeMoniker Id="f0eebcd9-edc7-40f2-b069-dc3b9e7c66e6" />
-      </nodes>
-    </associationConnector>
-    <associationConnector edgePoints="[(1.75 : 16.6458968098958); (1.75 : 22.0200512695313); (3.04166666666667 : 22.0200512695313 : JumpStart); (3.20833333333333 : 22.0200512695313 : JumpEnd); (3.5 : 22.0200512695313)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(1.75 : 16.2708968098958); (1.75 : 19.1450512695313); (3.5 : 19.1450512695313)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/Rap/Rap_NhanVien" />
       <nodes>
-        <classShapeMoniker Id="073059fb-dd9e-4176-abea-84d2c6b6310e" />
-        <classShapeMoniker Id="5fc42e1f-841f-4a90-b822-33ecf60ce64d" />
+        <classShapeMoniker Id="add0b8f0-6c4d-46fe-b7f6-62fd1dc34a22" />
+        <classShapeMoniker Id="c75961ba-6522-46c6-9874-8514ee5e1d97" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(2.75 : 15.281333251252); (3.04166666666667 : 15.281333251252 : JumpStart); (3.20833333333333 : 15.281333251252 : JumpEnd); (5.57291666666667 : 15.281333251252 : JumpStart); (5.73958333333333 : 15.281333251252 : JumpEnd); (8.40625 : 15.281333251252); (8.40625 : 14.6458968098958)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(2.75 : 14.5013612283153); (3.125 : 14.1263612283153); (3.125 : 10.8594246074219); (3.5 : 10.8594246074219)]" fixedFrom="NotFixed" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/Rap/Rap_PhanPhoiPhim" />
       <nodes>
-        <classShapeMoniker Id="073059fb-dd9e-4176-abea-84d2c6b6310e" />
-        <classShapeMoniker Id="77071b15-5c68-44ba-80bc-ab576eedc83a" />
+        <classShapeMoniker Id="add0b8f0-6c4d-46fe-b7f6-62fd1dc34a22" />
+        <classShapeMoniker Id="6c6afd96-ff04-454c-94e6-85db2524674f" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(2.75 : 16.1354484049479); (3.04166666666667 : 16.1354484049479 : JumpStart); (3.20833333333333 : 16.1354484049479 : JumpEnd); (3.5 : 16.1354484049479)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(2.75 : 15.653661702474); (4 : 15.653661702474); (4 : 14.5208968098958)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/Cinema_ChainsDataContext/Rap/Rap_PhongChieu" />
       <nodes>
-        <classShapeMoniker Id="073059fb-dd9e-4176-abea-84d2c6b6310e" />
-        <classShapeMoniker Id="b49bbd75-a19f-4693-814f-4cbfec70817b" />
+        <classShapeMoniker Id="add0b8f0-6c4d-46fe-b7f6-62fd1dc34a22" />
+        <classShapeMoniker Id="1d3482bb-8a65-45cd-b941-0e4acaa497f9" />
       </nodes>
     </associationConnector>
   </nestedChildShapes>
